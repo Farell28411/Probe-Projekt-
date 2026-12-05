@@ -57,9 +57,43 @@
   }
   #overlay.hidden { display: none; }
   #version { font-size: 12px; color: #888; }
-  #pcount { display: flex; gap: 8px; align-items: center; font-size: 16px; }
-  #pcount .smallbtn { min-width: 44px; min-height: 40px; font-size: 18px; }
-  #pcount .smallbtn.sel { background: #f5c542; color: #111; border-color: #f5c542; font-weight: bold; }
+  .ovbtns { display: flex; gap: 12px; align-items: center; }
+
+  #menu {
+    position: fixed; inset: 0; z-index: 8; background: #14161d; overflow-y: auto;
+    touch-action: pan-y; -webkit-overflow-scrolling: touch;
+    padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  }
+  #menu.hidden { display: none; }
+  #menu h1 { font-size: 24px; margin-bottom: 6px; }
+  .mcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; max-width: 900px; }
+  .mlabel { font-size: 13px; color: #9aa; margin: 8px 0 4px; }
+  .seg { display: flex; flex-wrap: wrap; gap: 6px; }
+  .seg button {
+    min-width: 44px; min-height: 40px; padding: 4px 12px; font-size: 16px;
+    background: #2a2a2a; color: #ddd; border: 1px solid #555; border-radius: 8px; touch-action: manipulation;
+  }
+  .seg button.sel { background: #f5c542; color: #111; border-color: #f5c542; font-weight: bold; }
+  .names { display: grid; gap: 6px; }
+  .names label { display: flex; align-items: center; gap: 8px; }
+  .names .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
+  .names input {
+    flex: 1; min-width: 0; font-size: 16px; padding: 7px 10px; border-radius: 8px;
+    border: 1px solid #555; background: #1f222b; color: #eee;
+  }
+  .names label.off { display: none; }
+  .mhint { font-size: 12px; color: #888; margin-top: 4px; }
+  .mstart { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  @media (max-height: 500px) {
+    #menu h1 { font-size: 18px; margin-bottom: 0; }
+    .mlabel { margin: 5px 0 3px; font-size: 12px; }
+    .seg { gap: 5px; }
+    .seg button { min-height: 34px; padding: 2px 10px; font-size: 15px; }
+    .names { gap: 4px; }
+    .names input { padding: 5px 8px; }
+    .mstart { margin-top: 8px; }
+    .mstart .bigbtn { padding: 8px 22px; font-size: 18px; }
+  }
   #overlay h2 { font-size: 24px; }
   .bigbtn {
     background: #f5c542; color: #111; border: 0; border-radius: 12px;
@@ -92,14 +126,37 @@
   <div id="field">
     <canvas id="cv"></canvas>
     <div id="overlay"><div id="ovtext"></div>
-      <div id="pcount">Spieler: <button class="smallbtn" data-n="2">2</button><button class="smallbtn" data-n="3">3</button><button class="smallbtn" data-n="4">4</button></div>
-      <button class="bigbtn" id="ovbtn">Start</button>
-      <div id="version">Version: Schritt 3</div></div>
+      <div class="ovbtns"><button class="smallbtn" id="menubtn">Menü</button><button class="bigbtn" id="ovbtn">Start</button></div>
+    </div>
   </div>
   <div class="side">
     <div class="slot" id="slot-tr"></div>
     <div class="mid"><div id="timer"></div></div>
     <div class="slot" id="slot-br"></div>
+  </div>
+</div>
+
+<div id="menu">
+  <h1>Fangspiel</h1>
+  <div class="mcols">
+    <div>
+      <div class="mlabel">Spielerzahl</div>
+      <div class="seg" id="m-count"></div>
+      <div class="mlabel">Namen</div>
+      <div class="names" id="m-names"></div>
+      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 4</span></div>
+    </div>
+    <div>
+      <div class="mlabel">Fänger</div>
+      <div class="seg" id="m-catcher"></div>
+      <div class="mlabel">Karte</div>
+      <div class="seg" id="m-map"></div>
+      <div class="mlabel">Rundenzeit</div>
+      <div class="seg" id="m-time"></div>
+      <div class="mlabel">Rundenzahl</div>
+      <div class="seg" id="m-rounds"></div>
+      <div class="mhint" id="m-roundhint"></div>
+    </div>
   </div>
 </div>
 
@@ -110,7 +167,8 @@
 
 // ---------- Karte ----------
 // '#' Wand, '.' Weg, '1'-'4' Startfelder
-const MAP = [
+const MAPS = [
+  { name: 'Klassik', grid: [
   '#################',
   '#3..#.......#..2#',
   '#.#.#.###.#.#.#.#',
@@ -124,8 +182,14 @@ const MAP = [
   '#.#.#.#.###.#.#.#',
   '#1..#.......#..4#',
   '#################',
+  ] },
 ];
-const COLS = MAP[0].length, ROWS = MAP.length;
+let MAP = MAPS[0].grid, COLS = MAP[0].length, ROWS = MAP.length;
+function setMap(i) {
+  MAP = MAPS[i].grid;
+  COLS = MAP[0].length;
+  ROWS = MAP.length;
+}
 
 function isWall(c, r) {
   return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAP[r][c] === '#';
@@ -146,7 +210,6 @@ const SPEED = 4.5;        // Felder pro Sekunde
 const CATCHER_BONUS = 1.12; // Fänger ist etwas schneller, sonst kann man im Kreis endlos fliehen
 const QUEUE_MS = 300;     // so lange wird ein kurzer Tipp gemerkt
 const CATCH_DIST = 0.6;   // Abstand in Feldern, ab dem gefangen wird
-const ROUND_TIME = 60;    // Sekunden
 const HEADSTART = 5;      // Sekunden Vorsprung
 
 // slot = Ecke des Steuerkreuzes, start = Startfeld auf der Karte ('1'..'4')
@@ -326,7 +389,7 @@ function releaseEverything() {
 }
 
 document.addEventListener('pointerdown', e => {
-  if (e.target.closest('button')) return;
+  if (e.target.closest('button, input, #menu')) return;
   e.preventDefault();
   setPointer(e.pointerId, keyAt(e.clientX, e.clientY));
 }, { passive: false });
@@ -339,7 +402,12 @@ document.addEventListener('pointerup', e => endPointer(e.pointerId));
 document.addEventListener('pointercancel', e => endPointer(e.pointerId));
 
 // Zoom, Scrollen, Kontextmenü unterbinden
-const block = e => { if (!(e.target.closest && e.target.closest('button'))) e.preventDefault(); };
+const block = e => {
+  const t = e.target;
+  if (t.closest && t.closest('button, input')) return;
+  if (t.closest && t.closest('#menu') && e.type !== 'dblclick' && !e.type.startsWith('gesture')) return; // Menü darf scrollen
+  e.preventDefault();
+};
 ['touchstart', 'touchmove', 'touchend', 'gesturestart', 'gesturechange', 'dblclick', 'contextmenu']
   .forEach(t => document.addEventListener(t, block, { passive: false }));
 window.addEventListener('blur', releaseEverything);
@@ -348,6 +416,7 @@ document.addEventListener('visibilitychange', () => { if (document.hidden) relea
 // Tastatur zum Testen am PC
 const keyHeld = new Set();
 document.addEventListener('keydown', e => {
+  if (e.target.closest && e.target.closest('input')) return;
   for (const p of players) {
     const dir = p.keys[e.key] || p.keys[e.key.toLowerCase()];
     if (dir) {
@@ -370,7 +439,12 @@ document.addEventListener('keyup', e => {
 function setPlayers(n) {
   releaseEverything();
   keyHeld.clear();
-  players = PLAYER_DEFS.slice(0, n).map((d, i) => new Player(i, d));
+  players = PLAYER_DEFS.slice(0, n).map((d, i) => {
+    const p = new Player(i, d);
+    const nm = (settings.names[i] || '').trim();
+    if (nm) p.name = nm;
+    return p;
+  });
   buildPads();
 }
 
@@ -449,7 +523,7 @@ function draw() {
 }
 
 // ---------- Spielablauf ----------
-const game = { state: 'ready', timeLeft: ROUND_TIME, headLeft: HEADSTART };
+const game = { state: 'menu', timeLeft: 60, headLeft: HEADSTART };
 const overlay = document.getElementById('overlay');
 const ovtext = document.getElementById('ovtext');
 const ovbtn = document.getElementById('ovbtn');
@@ -472,13 +546,14 @@ function showOverlay(title, sub, color, btnText) {
   overlay.classList.remove('hidden');
 }
 function newRound() {
-  const catcher = players[Math.floor(Math.random() * players.length)];
+  const catcher = settings.catcher === 'random'
+    ? players[Math.floor(Math.random() * players.length)]
+    : players[settings.catcher];
   for (const p of players) { p.reset(); p.isCatcher = p === catcher; }
   game.state = 'ready';
-  game.timeLeft = ROUND_TIME;
+  game.timeLeft = settings.time;
   game.headLeft = HEADSTART;
   updatePads();
-  markCount();
   showOverlay('Fänger: ' + catcher.name, `Die anderen haben ${HEADSTART} Sekunden Vorsprung.`, catcher.color, 'Start');
 }
 function startRound() {
@@ -489,22 +564,13 @@ function endRound(catcherWon) {
   game.state = 'over';
   const catcher = players.find(p => p.isCatcher);
   if (catcherWon) {
-    showOverlay(catcher.name + ' gewinnt!', 'Alle gefangen nach ' + fmt(ROUND_TIME - game.timeLeft) + '.', catcher.color, 'Nochmal');
+    showOverlay(catcher.name + ' gewinnt!', 'Alle gefangen nach ' + fmt(settings.time - game.timeLeft) + '.', catcher.color, 'Nochmal');
   } else {
     const left = players.filter(p => !p.isCatcher && !p.caught).map(p => p.name).join(', ');
     showOverlay('Die Flüchtenden gewinnen!', 'Zeit abgelaufen. Übrig: ' + left, null, 'Nochmal');
   }
 }
-const pcount = document.getElementById('pcount');
-function markCount() {
-  pcount.querySelectorAll('button').forEach(b => b.classList.toggle('sel', +b.dataset.n === players.length));
-}
-pcount.addEventListener('click', e => {
-  const b = e.target.closest('button');
-  if (!b || game.state === 'headstart' || game.state === 'play') return;
-  setPlayers(+b.dataset.n);
-  newRound();
-});
+document.getElementById('menubtn').addEventListener('click', openMenu);
 ovbtn.addEventListener('click', () => {
   if (game.state === 'ready') startRound();
   else if (game.state === 'over') newRound();
@@ -532,11 +598,95 @@ function step(dt, now) {
   }
   // Zeitanzeige
   let html, warn = false;
-  if (game.state === 'headstart') html = '<small>Vorsprung</small>' + Math.ceil(game.headLeft);
+  if (game.state === 'menu') html = '';
+  else if (game.state === 'headstart') html = '<small>Vorsprung</small>' + Math.ceil(game.headLeft);
   else { html = '<small>Zeit</small>' + fmt(game.timeLeft); warn = game.state === 'play' && game.timeLeft <= 10; }
   if (html !== timerShown) { timerEl.innerHTML = html; timerShown = html; }
   timerEl.classList.toggle('warn', warn);
 }
+
+// ---------- Menü ----------
+const TIME_OPTIONS = [30, 60, 90, 120, 180];
+const ROUND_OPTIONS = [1, 2, 3, 4, 6, 8];
+const settings = { count: 4, names: ['', '', '', ''], catcher: 'random', map: 0, time: 60, rounds: 4 };
+try {
+  const saved = JSON.parse(localStorage.getItem('fangspiel-settings') || 'null');
+  if (saved) Object.assign(settings, saved);
+} catch (_) { /* kein Speicher verfügbar */ }
+if (!(settings.map < MAPS.length)) settings.map = 0;
+function saveSettings() {
+  try { localStorage.setItem('fangspiel-settings', JSON.stringify(settings)); } catch (_) {}
+}
+
+const menuEl = document.getElementById('menu');
+function seg(id, options, current, onPick) {
+  const box = document.getElementById(id);
+  box.textContent = '';
+  for (const o of options) {
+    const b = document.createElement('button');
+    b.textContent = o.label;
+    if (o.value === current) b.className = 'sel';
+    b.addEventListener('click', () => { onPick(o.value); saveSettings(); renderMenu(); });
+    box.appendChild(b);
+  }
+}
+function playerName(i) {
+  return (settings.names[i] || '').trim() || PLAYER_DEFS[i].name;
+}
+function buildNameInputs() {
+  const box = document.getElementById('m-names');
+  box.textContent = '';
+  PLAYER_DEFS.forEach((d, i) => {
+    const lab = document.createElement('label');
+    const dot = document.createElement('span');
+    dot.className = 'dot';
+    dot.style.background = d.color;
+    const inp = document.createElement('input');
+    inp.type = 'text';
+    inp.maxLength = 12;
+    inp.placeholder = d.name;
+    inp.value = settings.names[i] || '';
+    inp.autocomplete = 'off';
+    inp.addEventListener('input', () => { settings.names[i] = inp.value; saveSettings(); renderCatcher(); });
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+    lab.append(dot, inp);
+    box.appendChild(lab);
+  });
+}
+function renderCatcher() {
+  if (settings.catcher !== 'random' && settings.catcher >= settings.count) settings.catcher = 'random';
+  const opts = [{ value: 'random', label: 'Zufall' }];
+  for (let i = 0; i < settings.count; i++) opts.push({ value: i, label: playerName(i) });
+  seg('m-catcher', opts, settings.catcher, v => { settings.catcher = v; });
+}
+function renderMenu() {
+  seg('m-count', [2, 3, 4].map(n => ({ value: n, label: String(n) })), settings.count, v => { settings.count = v; });
+  document.querySelectorAll('#m-names label').forEach((l, i) => l.classList.toggle('off', i >= settings.count));
+  renderCatcher();
+  seg('m-map', MAPS.map((m, i) => ({ value: i, label: m.name })), settings.map, v => { settings.map = v; });
+  seg('m-time', TIME_OPTIONS.map(t => ({ value: t, label: fmt(t) })), settings.time, v => { settings.time = v; });
+  seg('m-rounds', ROUND_OPTIONS.map(r => ({ value: r, label: String(r) })), settings.rounds, v => { settings.rounds = v; });
+  document.getElementById('m-roundhint').textContent = settings.rounds % settings.count === 0
+    ? 'Jeder ist gleich oft Fänger.'
+    : `Tipp: Bei ${settings.count} Spielern ist es nur fair, wenn die Rundenzahl durch ${settings.count} teilbar ist.`;
+}
+function openMenu() {
+  game.state = 'menu';
+  releaseEverything();
+  overlay.classList.add('hidden');
+  renderMenu();
+  menuEl.classList.remove('hidden');
+}
+document.getElementById('m-go').addEventListener('click', () => {
+  if (document.activeElement) document.activeElement.blur();
+  saveSettings();
+  setMap(settings.map);
+  setPlayers(settings.count);
+  menuEl.classList.add('hidden');
+  layout();
+  newRound();
+});
+buildNameInputs();
 
 // ---------- Spielschleife ----------
 let last = performance.now();
@@ -548,8 +698,7 @@ function frame(now) {
   requestAnimationFrame(frame);
 }
 
-setPlayers(4);
-newRound();
+openMenu();
 layout();
 requestAnimationFrame(frame);
 </script>
