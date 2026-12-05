@@ -57,6 +57,13 @@
   }
   #overlay.hidden { display: none; }
   #version { font-size: 12px; color: #888; }
+  .scores { border-collapse: collapse; font-size: 15px; margin: 0 auto; }
+  .scores td { padding: 1px 8px; text-align: left; white-space: nowrap; }
+  .scores td.num { text-align: right; font-variant-numeric: tabular-nums; }
+  .scores td.plus { color: #7ddc8a; }
+  .scores tr.top td { font-weight: bold; }
+  #overlay h2 + div { margin-top: 2px; }
+  @media (max-height: 500px) { #overlay { gap: 8px; font-size: 15px; } #overlay h2 { font-size: 20px; } .scores { font-size: 13px; } }
   .ovbtns { display: flex; gap: 12px; align-items: center; }
 
   #menu {
@@ -144,7 +151,7 @@
       <div class="seg" id="m-count"></div>
       <div class="mlabel">Namen</div>
       <div class="names" id="m-names"></div>
-      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 4</span></div>
+      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 5</span></div>
     </div>
     <div>
       <div class="mlabel">Fänger</div>
@@ -182,6 +189,36 @@ const MAPS = [
   '#.#.#.#.###.#.#.#',
   '#1..#.......#..4#',
   '#################',
+  ] },
+  { name: 'Halle', grid: [
+  '#################',
+  '#3.............2#',
+  '#.##.#.###.#.##.#',
+  '#...............#',
+  '#.#.###.#.###.#.#',
+  '#.#.....#.....#.#',
+  '#...#.#...#.#...#',
+  '#.#.....#.....#.#',
+  '#.#.###.#.###.#.#',
+  '#...............#',
+  '#.##.#.###.#.##.#',
+  '#1.............4#',
+  '#################',
+  ] },
+  { name: 'Ringe', grid: [
+  '###################',
+  '#3...............2#',
+  '#.###.#######.###.#',
+  '#.#.............#.#',
+  '#.#.#####.#####.#.#',
+  '#...#.........#...#',
+  '###.#.###.###.#.###',
+  '#...#.........#...#',
+  '#.#.#####.#####.#.#',
+  '#.#.............#.#',
+  '#.###.#######.###.#',
+  '#1...............4#',
+  '###################',
   ] },
 ];
 let MAP = MAPS[0].grid, COLS = MAP[0].length, ROWS = MAP.length;
@@ -229,6 +266,7 @@ class Player {
     this.keys = def.keys;
     this.start = def.start;
     this.isCatcher = false;
+    this.score = 0;
     this.reset();
     this.counts = { up: 0, down: 0, left: 0, right: 0 };
     this.order = [];                  // gedrückte Richtungen, neueste zuletzt
@@ -523,7 +561,7 @@ function draw() {
 }
 
 // ---------- Spielablauf ----------
-const game = { state: 'menu', timeLeft: 60, headLeft: HEADSTART };
+const game = { state: 'menu', timeLeft: 60, headLeft: HEADSTART, round: 1, firstCatcher: 0, roundPts: [] };
 const overlay = document.getElementById('overlay');
 const ovtext = document.getElementById('ovtext');
 const ovbtn = document.getElementById('ovbtn');
@@ -534,7 +572,7 @@ function fmt(sec) {
   const s = Math.max(0, Math.ceil(sec));
   return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
 }
-function showOverlay(title, sub, color, btnText) {
+function showOverlay(title, sub, color, btnText, extra) {
   ovtext.textContent = '';
   const h = document.createElement('h2');
   h.textContent = title;
@@ -542,19 +580,47 @@ function showOverlay(title, sub, color, btnText) {
   const d = document.createElement('div');
   d.textContent = sub;
   ovtext.append(h, d);
+  if (extra) ovtext.append(extra);
   ovbtn.textContent = btnText;
   overlay.classList.remove('hidden');
 }
+// Punkte-Tabelle; roundPts optional (Punkte dieser Runde)
+function scoreTable(roundPts) {
+  const t = document.createElement('table');
+  t.className = 'scores';
+  const order = players.slice().sort((a, b) => b.score - a.score);
+  const best = order[0].score;
+  for (const p of order) {
+    const tr = t.insertRow();
+    if (p.score === best && best > 0) tr.className = 'top';
+    const n = tr.insertCell(); n.textContent = p.name; n.style.color = p.color;
+    const sc = tr.insertCell(); sc.className = 'num'; sc.textContent = p.score;
+    if (roundPts) {
+      const pl = tr.insertCell(); pl.className = 'num plus';
+      pl.textContent = roundPts[p.idx] ? '+' + roundPts[p.idx] : '';
+    }
+  }
+  return t;
+}
+function newMatch() {
+  for (const p of players) p.score = 0;
+  game.round = 1;
+  game.firstCatcher = settings.catcher === 'random'
+    ? Math.floor(Math.random() * players.length)
+    : settings.catcher;
+  newRound();
+}
 function newRound() {
-  const catcher = settings.catcher === 'random'
-    ? players[Math.floor(Math.random() * players.length)]
-    : players[settings.catcher];
+  // Fänger wechselt reihum
+  const catcher = players[(game.firstCatcher + game.round - 1) % players.length];
   for (const p of players) { p.reset(); p.isCatcher = p === catcher; }
   game.state = 'ready';
   game.timeLeft = settings.time;
   game.headLeft = HEADSTART;
   updatePads();
-  showOverlay('Fänger: ' + catcher.name, `Die anderen haben ${HEADSTART} Sekunden Vorsprung.`, catcher.color, 'Start');
+  const head = settings.rounds > 1 ? `Runde ${game.round} von ${settings.rounds}. ` : '';
+  showOverlay('Fänger: ' + catcher.name, head + `Die anderen haben ${HEADSTART} Sekunden Vorsprung.`, catcher.color, 'Start',
+    game.round > 1 ? scoreTable() : null);
 }
 function startRound() {
   game.state = 'headstart';
@@ -563,17 +629,34 @@ function startRound() {
 function endRound(catcherWon) {
   game.state = 'over';
   const catcher = players.find(p => p.isCatcher);
+  // Punkte: Fänger 1 pro Gefangenem, jeder Überlebende 2
+  const pts = players.map(p => p.isCatcher ? players.filter(q => q.caught).length : (p.caught ? 0 : 2));
+  players.forEach((p, i) => { p.score += pts[i]; });
+  const last = game.round >= settings.rounds;
+  const btn = last ? (settings.rounds > 1 ? 'Endstand' : 'Nochmal') : 'Nächste Runde';
   if (catcherWon) {
-    showOverlay(catcher.name + ' gewinnt!', 'Alle gefangen nach ' + fmt(settings.time - game.timeLeft) + '.', catcher.color, 'Nochmal');
+    showOverlay(catcher.name + ' hat alle gefangen!', 'Nach ' + fmt(settings.time - game.timeLeft) + '.', catcher.color, btn, scoreTable(pts));
   } else {
     const left = players.filter(p => !p.isCatcher && !p.caught).map(p => p.name).join(', ');
-    showOverlay('Die Flüchtenden gewinnen!', 'Zeit abgelaufen. Übrig: ' + left, null, 'Nochmal');
+    showOverlay('Die Flüchtenden gewinnen!', 'Zeit abgelaufen. Übrig: ' + left, null, btn, scoreTable(pts));
   }
+}
+function showFinal() {
+  game.state = 'final';
+  const best = Math.max(...players.map(p => p.score));
+  const winners = players.filter(p => p.score === best);
+  const title = winners.length === 1 ? winners[0].name + ' gewinnt das Spiel!' : 'Unentschieden!';
+  const sub = winners.length === 1 ? `Mit ${best} Punkten.` : winners.map(p => p.name).join(', ') + ` mit je ${best} Punkten.`;
+  showOverlay(title, sub, winners.length === 1 ? winners[0].color : null, 'Neues Spiel', scoreTable());
 }
 document.getElementById('menubtn').addEventListener('click', openMenu);
 ovbtn.addEventListener('click', () => {
   if (game.state === 'ready') startRound();
-  else if (game.state === 'over') newRound();
+  else if (game.state === 'over') {
+    if (game.round < settings.rounds) { game.round++; newRound(); }
+    else if (settings.rounds > 1) showFinal();
+    else newMatch();
+  } else if (game.state === 'final') newMatch();
 });
 
 function step(dt, now) {
@@ -600,7 +683,9 @@ function step(dt, now) {
   let html, warn = false;
   if (game.state === 'menu') html = '';
   else if (game.state === 'headstart') html = '<small>Vorsprung</small>' + Math.ceil(game.headLeft);
-  else { html = '<small>Zeit</small>' + fmt(game.timeLeft); warn = game.state === 'play' && game.timeLeft <= 10; }
+  else {
+    const rl = settings.rounds > 1 ? `Runde ${game.round}/${settings.rounds}` : 'Zeit';
+    html = '<small>' + rl + '</small>' + fmt(game.timeLeft); warn = game.state === 'play' && game.timeLeft <= 10; }
   if (html !== timerShown) { timerEl.innerHTML = html; timerShown = html; }
   timerEl.classList.toggle('warn', warn);
 }
@@ -684,7 +769,7 @@ document.getElementById('m-go').addEventListener('click', () => {
   setPlayers(settings.count);
   menuEl.classList.add('hidden');
   layout();
-  newRound();
+  newMatch();
 });
 buildNameInputs();
 
