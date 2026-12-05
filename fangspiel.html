@@ -41,7 +41,25 @@
   .padlabel {
     grid-area: 2 / 2; display: flex; align-items: center; justify-content: center;
     color: var(--c); font-weight: bold; font-size: calc(var(--pad, 140px) * 0.11);
-    text-align: center; overflow: hidden;
+    flex-direction: column; text-align: center; overflow: hidden; line-height: 1.1;
+  }
+  .padlabel small { font-size: 0.55em; font-weight: normal; }
+  .pad.out { opacity: 0.3; }
+
+  #timer { text-align: center; font-weight: bold; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+  #timer small { display: block; font-size: 12px; font-weight: normal; color: #aaa; }
+  #timer.warn { color: #ff6b6b; }
+
+  #overlay {
+    position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; gap: 14px;
+    align-items: center; justify-content: center; text-align: center; padding: 12px;
+    background: rgba(10, 12, 18, 0.72); font-size: 18px;
+  }
+  #overlay.hidden { display: none; }
+  #overlay h2 { font-size: 24px; }
+  .bigbtn {
+    background: #f5c542; color: #111; border: 0; border-radius: 12px;
+    padding: 12px 28px; font-size: 20px; font-weight: bold; touch-action: manipulation;
   }
 
   #field { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
@@ -67,10 +85,13 @@
     <div class="mid"><button class="smallbtn" id="fsbtn">Vollbild</button></div>
     <div class="slot" id="slot-bl"></div>
   </div>
-  <div id="field"><canvas id="cv"></canvas></div>
+  <div id="field">
+    <canvas id="cv"></canvas>
+    <div id="overlay"><div id="ovtext"></div><button class="bigbtn" id="ovbtn">Start</button></div>
+  </div>
   <div class="side">
     <div class="slot" id="slot-tr"></div>
-    <div class="mid"></div>
+    <div class="mid"><div id="timer"></div></div>
     <div class="slot" id="slot-br"></div>
   </div>
 </div>
@@ -115,7 +136,11 @@ const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
 const ARROWS = { up: '▲', down: '▼', left: '◀', right: '▶' };
 const SPEED = 4.5;        // Felder pro Sekunde
+const CATCHER_BONUS = 1.12; // Fänger ist etwas schneller, sonst kann man im Kreis endlos fliehen
 const QUEUE_MS = 300;     // so lange wird ein kurzer Tipp gemerkt
+const CATCH_DIST = 0.6;   // Abstand in Feldern, ab dem gefangen wird
+const ROUND_TIME = 60;    // Sekunden
+const HEADSTART = 5;      // Sekunden Vorsprung
 
 const PLAYER_DEFS = [
   { name: 'Spieler 1', color: '#ff5a5a', slot: 'bl', keys: { w: 'up', a: 'left', s: 'down', d: 'right' } },
@@ -129,18 +154,26 @@ class Player {
     this.color = def.color;
     this.slot = def.slot;
     this.keys = def.keys;
-    const s = findStart(idx + 1);
-    this.c = s.c; this.r = s.r;       // aktuelles Feld
-    this.tc = s.c; this.tr = s.r;     // Zielfeld
-    this.t = 0;                       // Fortschritt zum Zielfeld (0..1)
-    this.moving = false;
-    this.dir = null;
+    this.isCatcher = false;
+    this.reset();
     this.counts = { up: 0, down: 0, left: 0, right: 0 };
     this.order = [];                  // gedrückte Richtungen, neueste zuletzt
     this.queued = null;
     this.queuedAt = 0;
     this.keyEls = {};
+    this.padEl = null;
+    this.labelEl = null;
   }
+  reset() {
+    const s = findStart(this.idx + 1);
+    this.c = s.c; this.r = s.r;       // aktuelles Feld
+    this.tc = s.c; this.tr = s.r;     // Zielfeld
+    this.t = 0;                       // Fortschritt zum Zielfeld (0..1)
+    this.moving = false;
+    this.dir = null;
+    this.caught = false;
+  }
+  get speed() { return SPEED * (this.isCatcher ? CATCHER_BONUS : 1); }
   press(dir) {
     if (this.counts[dir]++ === 0) {
       this.order = this.order.filter(d => d !== dir);
@@ -182,7 +215,7 @@ class Player {
     return null;
   }
   update(dt, now) {
-    let dist = SPEED * dt;
+    let dist = this.speed * dt;
     while (dist > 0) {
       if (this.moving) {
         const latest = this.order[this.order.length - 1];
@@ -233,9 +266,25 @@ function buildPads() {
     }
     const label = document.createElement('div');
     label.className = 'padlabel';
-    label.textContent = p.idx + 1;
     pad.appendChild(label);
     slot.appendChild(pad);
+    p.padEl = pad;
+    p.labelEl = label;
+  }
+  updatePads();
+}
+function updatePads() {
+  for (const p of players) {
+    if (!p.labelEl) continue;
+    p.labelEl.textContent = '';
+    p.labelEl.append(String(p.idx + 1));
+    const role = p.caught ? 'gefangen' : p.isCatcher ? 'Fänger' : '';
+    if (role) {
+      const sm = document.createElement('small');
+      sm.textContent = role;
+      p.labelEl.append(sm);
+    }
+    p.padEl.classList.toggle('out', p.caught);
   }
 }
 
@@ -358,17 +407,105 @@ function draw() {
     }
   }
   for (const p of players) {
+    if (p.caught) continue;
     const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile;
+    const frozen = p.isCatcher && game.state === 'headstart';
+    ctx.globalAlpha = frozen ? 0.5 : 1;
     ctx.beginPath();
     ctx.arc(cx, cy, tile * 0.38, 0, Math.PI * 2);
     ctx.fillStyle = p.color;
     ctx.fill();
+    if (p.isCatcher) {
+      ctx.lineWidth = Math.max(2, tile * 0.1);
+      ctx.strokeStyle = frozen ? '#bfe9ff' : '#fff';
+      ctx.stroke();
+    }
     ctx.fillStyle = '#111';
     ctx.font = `bold ${Math.round(tile * 0.45)}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(p.idx + 1, cx, cy + 1);
+    ctx.fillText(frozen ? Math.ceil(game.headLeft) : p.idx + 1, cx, cy + 1);
+    ctx.globalAlpha = 1;
   }
+}
+
+// ---------- Spielablauf ----------
+const game = { state: 'ready', timeLeft: ROUND_TIME, headLeft: HEADSTART };
+const overlay = document.getElementById('overlay');
+const ovtext = document.getElementById('ovtext');
+const ovbtn = document.getElementById('ovbtn');
+const timerEl = document.getElementById('timer');
+let timerShown = '';
+
+function fmt(sec) {
+  const s = Math.max(0, Math.ceil(sec));
+  return Math.floor(s / 60) + ':' + String(s % 60).padStart(2, '0');
+}
+function showOverlay(title, sub, color, btnText) {
+  ovtext.textContent = '';
+  const h = document.createElement('h2');
+  h.textContent = title;
+  if (color) h.style.color = color;
+  const d = document.createElement('div');
+  d.textContent = sub;
+  ovtext.append(h, d);
+  ovbtn.textContent = btnText;
+  overlay.classList.remove('hidden');
+}
+function newRound() {
+  const catcher = players[Math.floor(Math.random() * players.length)];
+  for (const p of players) { p.reset(); p.isCatcher = p === catcher; }
+  game.state = 'ready';
+  game.timeLeft = ROUND_TIME;
+  game.headLeft = HEADSTART;
+  updatePads();
+  showOverlay('Fänger: ' + catcher.name, `Die anderen haben ${HEADSTART} Sekunden Vorsprung.`, catcher.color, 'Start');
+}
+function startRound() {
+  game.state = 'headstart';
+  overlay.classList.add('hidden');
+}
+function endRound(catcherWon) {
+  game.state = 'over';
+  const catcher = players.find(p => p.isCatcher);
+  if (catcherWon) {
+    showOverlay(catcher.name + ' gewinnt!', 'Alle gefangen nach ' + fmt(ROUND_TIME - game.timeLeft) + '.', catcher.color, 'Nochmal');
+  } else {
+    const left = players.filter(p => !p.isCatcher && !p.caught).map(p => p.name).join(', ');
+    showOverlay('Die Flüchtenden gewinnen!', 'Zeit abgelaufen. Übrig: ' + left, null, 'Nochmal');
+  }
+}
+ovbtn.addEventListener('click', () => {
+  if (game.state === 'ready') startRound();
+  else if (game.state === 'over') newRound();
+});
+
+function step(dt, now) {
+  if (game.state === 'headstart') {
+    game.headLeft -= dt;
+    for (const p of players) if (!p.isCatcher && !p.caught) p.update(dt, now);
+    if (game.headLeft <= 0) game.state = 'play';
+  } else if (game.state === 'play') {
+    game.timeLeft -= dt;
+    for (const p of players) if (!p.caught) p.update(dt, now);
+    const catcher = players.find(p => p.isCatcher);
+    for (const p of players) {
+      if (p.isCatcher || p.caught) continue;
+      if (Math.hypot(p.x - catcher.x, p.y - catcher.y) < CATCH_DIST) {
+        p.caught = true;
+        if (navigator.vibrate) navigator.vibrate(150);
+        updatePads();
+      }
+    }
+    if (players.every(p => p.isCatcher || p.caught)) endRound(true);
+    else if (game.timeLeft <= 0) endRound(false);
+  }
+  // Zeitanzeige
+  let html, warn = false;
+  if (game.state === 'headstart') html = '<small>Vorsprung</small>' + Math.ceil(game.headLeft);
+  else { html = '<small>Zeit</small>' + fmt(game.timeLeft); warn = game.state === 'play' && game.timeLeft <= 10; }
+  if (html !== timerShown) { timerEl.innerHTML = html; timerShown = html; }
+  timerEl.classList.toggle('warn', warn);
 }
 
 // ---------- Spielschleife ----------
@@ -376,12 +513,13 @@ let last = performance.now();
 function frame(now) {
   const dt = Math.min(0.05, (now - last) / 1000); // große Sprünge (Tab im Hintergrund) begrenzen
   last = now;
-  for (const p of players) p.update(dt, now);
+  step(dt, now);
   draw();
   requestAnimationFrame(frame);
 }
 
 buildPads();
+newRound();
 layout();
 requestAnimationFrame(frame);
 </script>
