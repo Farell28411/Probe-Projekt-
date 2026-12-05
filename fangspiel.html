@@ -151,13 +151,15 @@
       <div class="seg" id="m-count"></div>
       <div class="mlabel">Namen</div>
       <div class="names" id="m-names"></div>
-      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 5</span></div>
+      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 6</span></div>
     </div>
     <div>
       <div class="mlabel">Fänger</div>
       <div class="seg" id="m-catcher"></div>
       <div class="mlabel">Karte</div>
       <div class="seg" id="m-map"></div>
+      <div class="mlabel">Türen</div>
+      <div class="seg" id="m-doors"></div>
       <div class="mlabel">Rundenzeit</div>
       <div class="seg" id="m-time"></div>
       <div class="mlabel">Rundenzahl</div>
@@ -180,11 +182,11 @@ const MAPS = [
   '#3..#.......#..2#',
   '#.#.#.###.#.#.#.#',
   '#.#...#...#...#.#',
-  '#.###.#.#####.#.#',
+  '#.###A#.#####.#.#',
   '#.....#.....#...#',
-  '###.#.###.#.#.###',
+  '###B#.###.#.#B###',
   '#...#.....#.....#',
-  '#.#.#####.#.###.#',
+  '#.#.#####.#A###.#',
   '#.#...#...#...#.#',
   '#.#.#.#.###.#.#.#',
   '#1..#.......#..4#',
@@ -194,13 +196,13 @@ const MAPS = [
   '#################',
   '#3.............2#',
   '#.##.#.###.#.##.#',
-  '#...............#',
+  '#.......A.......#',
   '#.#.###.#.###.#.#',
   '#.#.....#.....#.#',
-  '#...#.#...#.#...#',
+  '#...#B#...#B#...#',
   '#.#.....#.....#.#',
   '#.#.###.#.###.#.#',
-  '#...............#',
+  '#.......A.......#',
   '#.##.#.###.#.##.#',
   '#1.............4#',
   '#################',
@@ -208,7 +210,7 @@ const MAPS = [
   { name: 'Ringe', grid: [
   '###################',
   '#3...............2#',
-  '#.###.#######.###.#',
+  '#.###A#######B###.#',
   '#.#.............#.#',
   '#.#.#####.#####.#.#',
   '#...#.........#...#',
@@ -216,7 +218,7 @@ const MAPS = [
   '#...#.........#...#',
   '#.#.#####.#####.#.#',
   '#.#.............#.#',
-  '#.###.#######.###.#',
+  '#.###B#######A###.#',
   '#1...............4#',
   '###################',
   ] },
@@ -230,6 +232,48 @@ function setMap(i) {
 
 function isWall(c, r) {
   return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAP[r][c] === '#';
+}
+
+// ---------- Türen ----------
+// 'A' und 'B' in der Karte sind Türen. Gruppe A ist offen, während B zu ist, und umgekehrt.
+const DOOR_CYCLE = 10;    // Sekunden für einen ganzen Wechsel
+const DOOR_WARN = 1.2;    // so lange blinkt eine Tür, bevor sie schließt
+let doors = [];
+let doorAt = new Map();   // "c,r" -> Tür
+function buildDoors() {
+  doors = [];
+  doorAt = new Map();
+  if (!settings.doors) return;
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      const ch = MAP[r][c];
+      if (ch !== 'A' && ch !== 'B') continue;
+      const d = { c, r, group: ch, closed: false, warn: false, horiz: isWall(c, r - 1) && isWall(c, r + 1) };
+      doors.push(d);
+      doorAt.set(c + ',' + r, d);
+    }
+  }
+}
+function isBlocked(c, r) {
+  if (isWall(c, r)) return true;
+  const d = doorAt.get(c + ',' + r);
+  return !!(d && d.closed);
+}
+function doorOccupied(d) {
+  return players.some(p => !p.caught &&
+    ((p.c === d.c && p.r === d.r) || (p.moving && p.tc === d.c && p.tr === d.r)));
+}
+function updateDoors() {
+  const t = game.doorTime % DOOR_CYCLE, half = DOOR_CYCLE / 2;
+  for (const d of doors) {
+    // Zeit bis zum nächsten Schließen dieser Gruppe
+    const tt = d.group === 'A' ? t : (t + half) % DOOR_CYCLE;
+    const wantClosed = tt >= half;
+    d.warn = !wantClosed && tt >= half - DOOR_WARN;
+    if (!wantClosed) d.closed = false;
+    else if (!d.closed && !doorOccupied(d)) d.closed = true; // erst schließen, wenn niemand drin steht
+    if (wantClosed && !d.closed) d.warn = true;               // wartet auf freie Tür: weiter blinken
+  }
 }
 function findStart(n) {
   for (let r = 0; r < ROWS; r++) {
@@ -312,7 +356,7 @@ class Player {
     if (el) el.classList.toggle('on', this.counts[dir] > 0);
   }
   canGo(dir) {
-    return !isWall(this.c + DIRS[dir][0], this.r + DIRS[dir][1]);
+    return !isBlocked(this.c + DIRS[dir][0], this.r + DIRS[dir][1]);
   }
   chooseDir(now) {
     for (let i = this.order.length - 1; i >= 0; i--) {
@@ -537,6 +581,25 @@ function draw() {
       if (MAP[r][c] === '#') ctx.fillRect(c * tile, r * tile, tile, tile);
     }
   }
+  const blinkOn = Math.floor(performance.now() / 150) % 2 === 0;
+  for (const d of doors) {
+    const x = d.c * tile, y = d.r * tile;
+    if (d.closed || (d.warn && blinkOn)) {
+      ctx.globalAlpha = d.closed ? 1 : 0.55;
+      ctx.fillStyle = '#e0892e';
+      ctx.fillRect(x, y, tile, tile);
+      ctx.fillStyle = '#9c5512';
+      const m = Math.max(2, tile * 0.18);
+      ctx.fillRect(x + m, y + m, tile - 2 * m, tile - 2 * m);
+      ctx.globalAlpha = 1;
+    } else {
+      // offene Tür: Türrahmen an den Wänden
+      ctx.fillStyle = '#e0892e';
+      const f = Math.max(2, tile * 0.14);
+      if (d.horiz) { ctx.fillRect(x, y, tile, f); ctx.fillRect(x, y + tile - f, tile, f); }
+      else { ctx.fillRect(x, y, f, tile); ctx.fillRect(x + tile - f, y, f, tile); }
+    }
+  }
   for (const p of players) {
     if (p.caught) continue;
     const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile;
@@ -561,7 +624,7 @@ function draw() {
 }
 
 // ---------- Spielablauf ----------
-const game = { state: 'menu', timeLeft: 60, headLeft: HEADSTART, round: 1, firstCatcher: 0, roundPts: [] };
+const game = { doorTime: 0, state: 'menu', timeLeft: 60, headLeft: HEADSTART, round: 1, firstCatcher: 0, roundPts: [] };
 const overlay = document.getElementById('overlay');
 const ovtext = document.getElementById('ovtext');
 const ovbtn = document.getElementById('ovbtn');
@@ -617,6 +680,9 @@ function newRound() {
   game.state = 'ready';
   game.timeLeft = settings.time;
   game.headLeft = HEADSTART;
+  game.doorTime = 0;
+  buildDoors();
+  updateDoors();
   updatePads();
   const head = settings.rounds > 1 ? `Runde ${game.round} von ${settings.rounds}. ` : '';
   showOverlay('Fänger: ' + catcher.name, head + `Die anderen haben ${HEADSTART} Sekunden Vorsprung.`, catcher.color, 'Start',
@@ -662,10 +728,14 @@ ovbtn.addEventListener('click', () => {
 function step(dt, now) {
   if (game.state === 'headstart') {
     game.headLeft -= dt;
+    game.doorTime += dt;
+    updateDoors();
     for (const p of players) if (!p.isCatcher && !p.caught) p.update(dt, now);
     if (game.headLeft <= 0) game.state = 'play';
   } else if (game.state === 'play') {
     game.timeLeft -= dt;
+    game.doorTime += dt;
+    updateDoors();
     for (const p of players) if (!p.caught) p.update(dt, now);
     const catcher = players.find(p => p.isCatcher);
     for (const p of players) {
@@ -693,7 +763,7 @@ function step(dt, now) {
 // ---------- Menü ----------
 const TIME_OPTIONS = [30, 60, 90, 120, 180];
 const ROUND_OPTIONS = [1, 2, 3, 4, 6, 8];
-const settings = { count: 4, names: ['', '', '', ''], catcher: 'random', map: 0, time: 60, rounds: 4 };
+const settings = { count: 4, names: ['', '', '', ''], catcher: 'random', map: 0, time: 60, rounds: 4, doors: true };
 try {
   const saved = JSON.parse(localStorage.getItem('fangspiel-settings') || 'null');
   if (saved) Object.assign(settings, saved);
@@ -749,6 +819,7 @@ function renderMenu() {
   document.querySelectorAll('#m-names label').forEach((l, i) => l.classList.toggle('off', i >= settings.count));
   renderCatcher();
   seg('m-map', MAPS.map((m, i) => ({ value: i, label: m.name })), settings.map, v => { settings.map = v; });
+  seg('m-doors', [{ value: true, label: 'An' }, { value: false, label: 'Aus' }], settings.doors, v => { settings.doors = v; });
   seg('m-time', TIME_OPTIONS.map(t => ({ value: t, label: fmt(t) })), settings.time, v => { settings.time = v; });
   seg('m-rounds', ROUND_OPTIONS.map(r => ({ value: r, label: String(r) })), settings.rounds, v => { settings.rounds = v; });
   document.getElementById('m-roundhint').textContent = settings.rounds % settings.count === 0
