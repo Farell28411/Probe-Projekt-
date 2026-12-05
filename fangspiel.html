@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>Fangspiel</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    height: 100%; overflow: hidden; background: #111; color: #eee;
+    font-family: system-ui, -apple-system, sans-serif;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+    -webkit-touch-callout: none; overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body { position: fixed; inset: 0; }
+
+  #game {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: var(--side, 150px) 1fr var(--side, 150px);
+    padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  }
+  .side { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 4px 0; }
+  .slot { width: var(--pad, 140px); height: var(--pad, 140px); }
+  .mid { display: flex; align-items: center; justify-content: center; }
+
+  .pad { width: 100%; height: 100%; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 3px; }
+  .key {
+    display: flex; align-items: center; justify-content: center;
+    border: 2px solid var(--c); border-radius: 10px;
+    background: color-mix(in srgb, var(--c) 18%, #1a1a1a);
+    color: var(--c); font-size: calc(var(--pad, 140px) * 0.16); line-height: 1;
+  }
+  .key.on { background: var(--c); color: #111; }
+  .key[data-dir="up"]    { grid-area: 1 / 2; }
+  .key[data-dir="left"]  { grid-area: 2 / 1; }
+  .key[data-dir="right"] { grid-area: 2 / 3; }
+  .key[data-dir="down"]  { grid-area: 3 / 2; }
+  .padlabel {
+    grid-area: 2 / 2; display: flex; align-items: center; justify-content: center;
+    color: var(--c); font-weight: bold; font-size: calc(var(--pad, 140px) * 0.11);
+    text-align: center; overflow: hidden;
+  }
+
+  #field { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
+  canvas { display: block; }
+
+  .smallbtn {
+    background: #2a2a2a; color: #ccc; border: 1px solid #555; border-radius: 8px;
+    padding: 6px 10px; font-size: 13px; touch-action: manipulation;
+  }
+
+  #rotate {
+    display: none; position: fixed; inset: 0; z-index: 10; background: #111;
+    align-items: center; justify-content: center; text-align: center; font-size: 22px; padding: 20px;
+  }
+  @media (orientation: portrait) { #rotate { display: flex; } }
+</style>
+</head>
+<body>
+
+<div id="game">
+  <div class="side">
+    <div class="slot" id="slot-tl"></div>
+    <div class="mid"><button class="smallbtn" id="fsbtn">Vollbild</button></div>
+    <div class="slot" id="slot-bl"></div>
+  </div>
+  <div id="field"><canvas id="cv"></canvas></div>
+  <div class="side">
+    <div class="slot" id="slot-tr"></div>
+    <div class="mid"></div>
+    <div class="slot" id="slot-br"></div>
+  </div>
+</div>
+
+<div id="rotate">Bitte das Handy ins Querformat drehen ↻</div>
+
+<script>
+'use strict';
+
+// ---------- Karte ----------
+// '#' Wand, '.' Weg, '1'-'4' Startfelder
+const MAP = [
+  '#################',
+  '#3..#.......#..2#',
+  '#.#.#.###.#.#.#.#',
+  '#.#...#...#...#.#',
+  '#.###.#.#####.#.#',
+  '#.....#.....#...#',
+  '###.#.###.#.#.###',
+  '#...#.....#.....#',
+  '#.#.#####.#.###.#',
+  '#.#...#...#...#.#',
+  '#.#.#.#.###.#.#.#',
+  '#1..#.......#..4#',
+  '#################',
+];
+const COLS = MAP[0].length, ROWS = MAP.length;
+
+function isWall(c, r) {
+  return r < 0 || r >= ROWS || c < 0 || c >= COLS || MAP[r][c] === '#';
+}
+function findStart(n) {
+  for (let r = 0; r < ROWS; r++) {
+    const c = MAP[r].indexOf(String(n));
+    if (c >= 0) return { c, r };
+  }
+  return { c: 1, r: 1 };
+}
+
+// ---------- Spieler ----------
+const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
+const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
+const ARROWS = { up: '▲', down: '▼', left: '◀', right: '▶' };
+const SPEED = 4.5;        // Felder pro Sekunde
+const QUEUE_MS = 300;     // so lange wird ein kurzer Tipp gemerkt
+
+const PLAYER_DEFS = [
+  { name: 'Spieler 1', color: '#ff5a5a', slot: 'bl', keys: { w: 'up', a: 'left', s: 'down', d: 'right' } },
+  { name: 'Spieler 2', color: '#4fc3ff', slot: 'br', keys: { ArrowUp: 'up', ArrowLeft: 'left', ArrowDown: 'down', ArrowRight: 'right' } },
+];
+
+class Player {
+  constructor(idx, def) {
+    this.idx = idx;
+    this.name = def.name;
+    this.color = def.color;
+    this.slot = def.slot;
+    this.keys = def.keys;
+    const s = findStart(idx + 1);
+    this.c = s.c; this.r = s.r;       // aktuelles Feld
+    this.tc = s.c; this.tr = s.r;     // Zielfeld
+    this.t = 0;                       // Fortschritt zum Zielfeld (0..1)
+    this.moving = false;
+    this.dir = null;
+    this.counts = { up: 0, down: 0, left: 0, right: 0 };
+    this.order = [];                  // gedrückte Richtungen, neueste zuletzt
+    this.queued = null;
+    this.queuedAt = 0;
+    this.keyEls = {};
+  }
+  press(dir) {
+    if (this.counts[dir]++ === 0) {
+      this.order = this.order.filter(d => d !== dir);
+      this.order.push(dir);
+      this.queued = dir;
+      this.queuedAt = performance.now();
+      this.refreshKey(dir);
+    }
+  }
+  release(dir) {
+    if (this.counts[dir] <= 0) return;
+    if (--this.counts[dir] === 0) {
+      this.order = this.order.filter(d => d !== dir);
+      this.refreshKey(dir);
+    }
+  }
+  releaseAll() {
+    for (const d in this.counts) { this.counts[d] = 0; this.refreshKey(d); }
+    this.order = [];
+    this.queued = null;
+  }
+  refreshKey(dir) {
+    const el = this.keyEls[dir];
+    if (el) el.classList.toggle('on', this.counts[dir] > 0);
+  }
+  canGo(dir) {
+    return !isWall(this.c + DIRS[dir][0], this.r + DIRS[dir][1]);
+  }
+  chooseDir(now) {
+    for (let i = this.order.length - 1; i >= 0; i--) {
+      const d = this.order[i];
+      if (this.canGo(d)) { if (this.queued === d) this.queued = null; return d; }
+    }
+    if (this.queued && now - this.queuedAt < QUEUE_MS && this.canGo(this.queued)) {
+      const d = this.queued; this.queued = null; return d;
+    }
+    // Taste gehalten, aber Richtung blockiert: im Gang weiterlaufen
+    if (this.order.length && this.dir && this.canGo(this.dir)) return this.dir;
+    return null;
+  }
+  update(dt, now) {
+    let dist = SPEED * dt;
+    while (dist > 0) {
+      if (this.moving) {
+        const latest = this.order[this.order.length - 1];
+        if (latest && latest === OPP[this.dir]) {
+          // sofort umdrehen
+          [this.c, this.r, this.tc, this.tr] = [this.tc, this.tr, this.c, this.r];
+          this.t = 1 - this.t;
+          this.dir = latest;
+        }
+        const step = Math.min(dist, 1 - this.t);
+        this.t += step; dist -= step;
+        if (this.t >= 1 - 1e-9) {
+          this.c = this.tc; this.r = this.tr; this.t = 0; this.moving = false;
+        } else break;
+      } else {
+        const d = this.chooseDir(now);
+        if (!d) break;
+        this.dir = d;
+        this.tc = this.c + DIRS[d][0];
+        this.tr = this.r + DIRS[d][1];
+        this.t = 0;
+        this.moving = true;
+      }
+    }
+  }
+  get x() { return this.c + (this.tc - this.c) * this.t; }
+  get y() { return this.r + (this.tr - this.r) * this.t; }
+}
+
+const players = PLAYER_DEFS.map((d, i) => new Player(i, d));
+
+// ---------- Steuerkreuze ----------
+function buildPads() {
+  for (const p of players) {
+    const slot = document.getElementById('slot-' + p.slot);
+    slot.innerHTML = '';
+    const pad = document.createElement('div');
+    pad.className = 'pad';
+    pad.style.setProperty('--c', p.color);
+    for (const dir of ['up', 'left', 'right', 'down']) {
+      const k = document.createElement('div');
+      k.className = 'key';
+      k.dataset.p = p.idx;
+      k.dataset.dir = dir;
+      k.textContent = ARROWS[dir];
+      pad.appendChild(k);
+      p.keyEls[dir] = k;
+    }
+    const label = document.createElement('div');
+    label.className = 'padlabel';
+    label.textContent = p.idx + 1;
+    pad.appendChild(label);
+    slot.appendChild(pad);
+  }
+}
+
+// ---------- Eingabe: Multitouch ----------
+const pointers = new Map(); // pointerId -> { p, dir } oder null (Finger liegt, aber nicht auf Taste)
+
+function keyAt(x, y) {
+  const el = document.elementFromPoint(x, y);
+  return el ? el.closest('.key') : null;
+}
+function setPointer(id, keyEl) {
+  const old = pointers.get(id) || null;
+  const nw = keyEl ? { p: +keyEl.dataset.p, dir: keyEl.dataset.dir } : null;
+  if (old && nw && old.p === nw.p && old.dir === nw.dir) return;
+  if (old) players[old.p].release(old.dir);
+  if (nw) players[nw.p].press(nw.dir);
+  pointers.set(id, nw);
+}
+function endPointer(id) {
+  const old = pointers.get(id);
+  if (old) players[old.p].release(old.dir);
+  pointers.delete(id);
+}
+function releaseEverything() {
+  pointers.clear();
+  players.forEach(p => p.releaseAll());
+}
+
+document.addEventListener('pointerdown', e => {
+  if (e.target.closest('button')) return;
+  e.preventDefault();
+  setPointer(e.pointerId, keyAt(e.clientX, e.clientY));
+}, { passive: false });
+document.addEventListener('pointermove', e => {
+  if (!pointers.has(e.pointerId)) return;
+  e.preventDefault();
+  setPointer(e.pointerId, keyAt(e.clientX, e.clientY)); // Finger darf zwischen Tasten wischen
+}, { passive: false });
+document.addEventListener('pointerup', e => endPointer(e.pointerId));
+document.addEventListener('pointercancel', e => endPointer(e.pointerId));
+
+// Zoom, Scrollen, Kontextmenü unterbinden
+const block = e => { if (!(e.target.closest && e.target.closest('button'))) e.preventDefault(); };
+['touchstart', 'touchmove', 'touchend', 'gesturestart', 'gesturechange', 'dblclick', 'contextmenu']
+  .forEach(t => document.addEventListener(t, block, { passive: false }));
+window.addEventListener('blur', releaseEverything);
+document.addEventListener('visibilitychange', () => { if (document.hidden) releaseEverything(); });
+
+// Tastatur zum Testen am PC
+const keyHeld = new Set();
+document.addEventListener('keydown', e => {
+  for (const p of players) {
+    const dir = p.keys[e.key] || p.keys[e.key.toLowerCase()];
+    if (dir) {
+      e.preventDefault();
+      const id = p.idx + ':' + dir;
+      if (!keyHeld.has(id)) { keyHeld.add(id); p.press(dir); }
+    }
+  }
+});
+document.addEventListener('keyup', e => {
+  for (const p of players) {
+    const dir = p.keys[e.key] || p.keys[e.key.toLowerCase()];
+    if (dir) {
+      const id = p.idx + ':' + dir;
+      if (keyHeld.delete(id)) p.release(dir);
+    }
+  }
+});
+
+// ---------- Vollbild ----------
+const fsbtn = document.getElementById('fsbtn');
+const root = document.documentElement;
+if (!root.requestFullscreen && !root.webkitRequestFullscreen) fsbtn.style.display = 'none';
+fsbtn.addEventListener('click', async () => {
+  try {
+    if (document.fullscreenElement || document.webkitFullscreenElement) {
+      (document.exitFullscreen || document.webkitExitFullscreen).call(document);
+    } else {
+      await (root.requestFullscreen || root.webkitRequestFullscreen).call(root);
+      if (screen.orientation && screen.orientation.lock) {
+        screen.orientation.lock('landscape').catch(() => {});
+      }
+    }
+  } catch (_) { /* nicht unterstützt */ }
+});
+
+// ---------- Layout ----------
+const cv = document.getElementById('cv');
+const ctx = cv.getContext('2d');
+const field = document.getElementById('field');
+let tile = 20;
+
+function layout() {
+  const w = window.innerWidth, h = window.innerHeight;
+  const pad = Math.floor(Math.min(h * 0.44, w * 0.21));
+  root.style.setProperty('--pad', pad + 'px');
+  root.style.setProperty('--side', (pad + 8) + 'px');
+  // nach dem Setzen der Spaltenbreite das Spielfeld vermessen
+  const fw = field.clientWidth, fh = field.clientHeight;
+  tile = Math.max(4, Math.floor(Math.min(fw / COLS, fh / ROWS)));
+  const dpr = window.devicePixelRatio || 1;
+  cv.style.width = tile * COLS + 'px';
+  cv.style.height = tile * ROWS + 'px';
+  cv.width = Math.round(tile * COLS * dpr);
+  cv.height = Math.round(tile * ROWS * dpr);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+window.addEventListener('resize', layout);
+window.addEventListener('orientationchange', () => setTimeout(layout, 200));
+
+// ---------- Zeichnen ----------
+function draw() {
+  ctx.fillStyle = '#1d2230';
+  ctx.fillRect(0, 0, COLS * tile, ROWS * tile);
+  ctx.fillStyle = '#6b7a99';
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (MAP[r][c] === '#') ctx.fillRect(c * tile, r * tile, tile, tile);
+    }
+  }
+  for (const p of players) {
+    const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile;
+    ctx.beginPath();
+    ctx.arc(cx, cy, tile * 0.38, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.fillStyle = '#111';
+    ctx.font = `bold ${Math.round(tile * 0.45)}px system-ui, sans-serif`;
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(p.idx + 1, cx, cy + 1);
+  }
+}
+
+// ---------- Spielschleife ----------
+let last = performance.now();
+function frame(now) {
+  const dt = Math.min(0.05, (now - last) / 1000); // große Sprünge (Tab im Hintergrund) begrenzen
+  last = now;
+  for (const p of players) p.update(dt, now);
+  draw();
+  requestAnimationFrame(frame);
+}
+
+buildPads();
+layout();
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>
