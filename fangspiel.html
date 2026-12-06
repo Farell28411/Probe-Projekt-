@@ -89,11 +89,12 @@
     border: 1px solid #555; background: #1f222b; color: #eee;
   }
   .names label.off { display: none; }
+  .mpair { display: flex; gap: 20px; flex-wrap: wrap; }
   .mhint { font-size: 12px; color: #888; margin-top: 4px; }
   .mstart { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
   @media (max-height: 500px) {
-    #menu h1 { font-size: 18px; margin-bottom: 0; }
-    .mlabel { margin: 5px 0 3px; font-size: 12px; }
+    #menu h1 { display: none; }
+    .mlabel { margin: 4px 0 2px; font-size: 12px; }
     .seg { gap: 5px; }
     .seg button { min-height: 34px; padding: 2px 10px; font-size: 15px; }
     .names { gap: 4px; }
@@ -151,15 +152,17 @@
       <div class="seg" id="m-count"></div>
       <div class="mlabel">Namen</div>
       <div class="names" id="m-names"></div>
-      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 6</span></div>
+      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 7</span></div>
     </div>
     <div>
       <div class="mlabel">Fänger</div>
       <div class="seg" id="m-catcher"></div>
       <div class="mlabel">Karte</div>
       <div class="seg" id="m-map"></div>
-      <div class="mlabel">Türen</div>
-      <div class="seg" id="m-doors"></div>
+      <div class="mpair">
+        <div><div class="mlabel">Türen</div><div class="seg" id="m-doors"></div></div>
+        <div><div class="mlabel">Items</div><div class="seg" id="m-items"></div></div>
+      </div>
       <div class="mlabel">Rundenzeit</div>
       <div class="seg" id="m-time"></div>
       <div class="mlabel">Rundenzahl</div>
@@ -328,8 +331,12 @@ class Player {
     this.moving = false;
     this.dir = null;
     this.caught = false;
+    this.sprintLeft = 0;   // Sekunden Sprint
+    this.invisLeft = 0;    // Sekunden unsichtbar (nicht fangbar)
+    this.frozenLeft = 0;   // Sekunden eingefroren
+    this.shownLabel = null;
   }
-  get speed() { return SPEED * (this.isCatcher ? CATCHER_BONUS : 1); }
+  get speed() { return SPEED * (this.isCatcher ? CATCHER_BONUS : 1) * (this.sprintLeft > 0 ? SPRINT_FACTOR : 1); }
   press(dir) {
     if (this.counts[dir]++ === 0) {
       this.order = this.order.filter(d => d !== dir);
@@ -430,12 +437,20 @@ function buildPads() {
   }
   updatePads();
 }
+function padLabel(p) {
+  if (p.caught) return 'gefangen';
+  if (p.frozenLeft > 0) return 'eingefroren';
+  if (p.invisLeft > 0) return 'unsichtbar';
+  if (p.sprintLeft > 0) return 'Sprint';
+  return p.isCatcher ? 'Fänger' : '';
+}
 function updatePads() {
   for (const p of players) {
     if (!p.labelEl) continue;
     p.labelEl.textContent = '';
     p.labelEl.append(String(p.idx + 1));
-    const role = p.caught ? 'gefangen' : p.isCatcher ? 'Fänger' : '';
+    const role = padLabel(p);
+    p.shownLabel = role;
     if (role) {
       const sm = document.createElement('small');
       sm.textContent = role;
@@ -571,6 +586,102 @@ function layout() {
 window.addEventListener('resize', layout);
 window.addEventListener('orientationchange', () => setTimeout(layout, 200));
 
+// ---------- Items ----------
+const SPRINT_FACTOR = 1.5;
+const ITEM_TYPES = {
+  sprint: { dur: 4, color: '#ffd23f' },   // schneller laufen
+  invis:  { dur: 4, color: '#d6dbe6' },   // kaum sichtbar, kann nicht gefangen werden
+  freeze: { dur: 3, color: '#7fd6ff' },   // Fänger steht still
+};
+const ITEM_MAX = 2;          // höchstens so viele liegen gleichzeitig
+const ITEM_EVERY = 6;        // Sekunden zwischen zwei neuen Items
+let items = [];
+function spawnItem() {
+  const free = [];
+  for (let r = 0; r < ROWS; r++) {
+    for (let c = 0; c < COLS; c++) {
+      if (MAP[r][c] !== '.') continue;                       // keine Wände, Türen, Startfelder
+      if (items.some(it => it.c === c && it.r === r)) continue;
+      if (players.some(p => !p.caught && Math.abs(p.x - c) + Math.abs(p.y - r) < 4)) continue;
+      free.push({ c, r });
+    }
+  }
+  if (!free.length) return;
+  const spot = free[Math.floor(Math.random() * free.length)];
+  const types = Object.keys(ITEM_TYPES);
+  items.push({ ...spot, type: types[Math.floor(Math.random() * types.length)] });
+}
+function updateItems(dt) {
+  if (!settings.items) return;
+  game.itemTimer -= dt;
+  if (game.itemTimer <= 0) {
+    game.itemTimer = ITEM_EVERY;
+    if (items.length < ITEM_MAX) spawnItem();
+  }
+  for (const p of players) {
+    if (p.caught) continue;
+    const i = items.findIndex(it => Math.abs(p.x - it.c) < 0.5 && Math.abs(p.y - it.r) < 0.5);
+    if (i < 0) continue;
+    const it = items[i];
+    // Der Fänger kann nur Sprint nehmen; über andere Items läuft er hinweg
+    if (p.isCatcher && it.type !== 'sprint') continue;
+    items.splice(i, 1);
+    const dur = ITEM_TYPES[it.type].dur;
+    if (it.type === 'sprint') p.sprintLeft = dur;
+    else if (it.type === 'invis') p.invisLeft = dur;
+    else if (it.type === 'freeze') {
+      const c = players.find(q => q.isCatcher);
+      c.frozenLeft = dur;
+      c.sprintLeft = 0;
+    }
+    if (navigator.vibrate) navigator.vibrate(60);
+  }
+}
+function tickEffects(dt) {
+  for (const p of players) {
+    p.sprintLeft = Math.max(0, p.sprintLeft - dt);
+    p.invisLeft = Math.max(0, p.invisLeft - dt);
+    p.frozenLeft = Math.max(0, p.frozenLeft - dt);
+  }
+  if (players.some(p => p.labelEl && padLabel(p) !== p.shownLabel)) updatePads();
+}
+function drawItem(it) {
+  const cx = (it.c + 0.5) * tile, cy = (it.r + 0.5) * tile, R = tile * 0.32;
+  const col = ITEM_TYPES[it.type].color;
+  const pulse = 1 + 0.08 * Math.sin(performance.now() / 180);
+  ctx.save();
+  ctx.translate(cx, cy);
+  ctx.scale(pulse, pulse);
+  ctx.lineCap = 'round';
+  if (it.type === 'sprint') {
+    // Blitz
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(R * 0.25, -R); ctx.lineTo(-R * 0.55, R * 0.1); ctx.lineTo(-R * 0.05, R * 0.1);
+    ctx.lineTo(-R * 0.25, R); ctx.lineTo(R * 0.55, -R * 0.1); ctx.lineTo(R * 0.05, -R * 0.1);
+    ctx.closePath();
+    ctx.fill();
+  } else if (it.type === 'freeze') {
+    // Schneeflocke
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(2, tile * 0.08);
+    for (let k = 0; k < 3; k++) {
+      ctx.rotate(Math.PI / 3);
+      ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.stroke();
+    }
+  } else {
+    // gestrichelter Kreis mit Auge
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(2, tile * 0.07);
+    ctx.setLineDash([tile * 0.1, tile * 0.08]);
+    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.fillStyle = col;
+    ctx.beginPath(); ctx.arc(0, 0, R * 0.3, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.restore();
+}
+
 // ---------- Zeichnen ----------
 function draw() {
   ctx.fillStyle = '#1d2230';
@@ -600,11 +711,19 @@ function draw() {
       else { ctx.fillRect(x, y, f, tile); ctx.fillRect(x + tile - f, y, f, tile); }
     }
   }
+  for (const it of items) drawItem(it);
   for (const p of players) {
     if (p.caught) continue;
     const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile;
-    const frozen = p.isCatcher && game.state === 'headstart';
-    ctx.globalAlpha = frozen ? 0.5 : 1;
+    const frozen = (p.isCatcher && game.state === 'headstart') || p.frozenLeft > 0;
+    ctx.globalAlpha = p.invisLeft > 0 ? 0.18 : frozen ? 0.5 : 1;
+    if (p.sprintLeft > 0) {
+      // Sprint: gelber Schein
+      ctx.beginPath();
+      ctx.arc(cx, cy, tile * 0.5, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 210, 63, 0.35)';
+      ctx.fill();
+    }
     ctx.beginPath();
     ctx.arc(cx, cy, tile * 0.38, 0, Math.PI * 2);
     ctx.fillStyle = p.color;
@@ -618,7 +737,8 @@ function draw() {
     ctx.font = `bold ${Math.round(tile * 0.45)}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText(frozen ? Math.ceil(game.headLeft) : p.idx + 1, cx, cy + 1);
+    const cnt = p.frozenLeft > 0 ? p.frozenLeft : game.headLeft;
+    ctx.fillText(frozen ? Math.ceil(cnt) : p.idx + 1, cx, cy + 1);
     ctx.globalAlpha = 1;
   }
 }
@@ -681,6 +801,8 @@ function newRound() {
   game.timeLeft = settings.time;
   game.headLeft = HEADSTART;
   game.doorTime = 0;
+  game.itemTimer = 2;   // erstes Item kurz nach Spielbeginn
+  items = [];
   buildDoors();
   updateDoors();
   updatePads();
@@ -736,10 +858,12 @@ function step(dt, now) {
     game.timeLeft -= dt;
     game.doorTime += dt;
     updateDoors();
-    for (const p of players) if (!p.caught) p.update(dt, now);
+    tickEffects(dt);
+    for (const p of players) if (!p.caught && p.frozenLeft <= 0) p.update(dt, now);
+    updateItems(dt);
     const catcher = players.find(p => p.isCatcher);
     for (const p of players) {
-      if (p.isCatcher || p.caught) continue;
+      if (p.isCatcher || p.caught || p.invisLeft > 0 || catcher.frozenLeft > 0) continue;
       if (Math.hypot(p.x - catcher.x, p.y - catcher.y) < CATCH_DIST) {
         p.caught = true;
         if (navigator.vibrate) navigator.vibrate(150);
@@ -763,7 +887,7 @@ function step(dt, now) {
 // ---------- Menü ----------
 const TIME_OPTIONS = [30, 60, 90, 120, 180];
 const ROUND_OPTIONS = [1, 2, 3, 4, 6, 8];
-const settings = { count: 4, names: ['', '', '', ''], catcher: 'random', map: 0, time: 60, rounds: 4, doors: true };
+const settings = { count: 4, names: ['', '', '', ''], catcher: 'random', map: 0, time: 60, rounds: 4, doors: true, items: true };
 try {
   const saved = JSON.parse(localStorage.getItem('fangspiel-settings') || 'null');
   if (saved) Object.assign(settings, saved);
@@ -820,11 +944,12 @@ function renderMenu() {
   renderCatcher();
   seg('m-map', MAPS.map((m, i) => ({ value: i, label: m.name })), settings.map, v => { settings.map = v; });
   seg('m-doors', [{ value: true, label: 'An' }, { value: false, label: 'Aus' }], settings.doors, v => { settings.doors = v; });
+  seg('m-items', [{ value: true, label: 'An' }, { value: false, label: 'Aus' }], settings.items, v => { settings.items = v; });
   seg('m-time', TIME_OPTIONS.map(t => ({ value: t, label: fmt(t) })), settings.time, v => { settings.time = v; });
   seg('m-rounds', ROUND_OPTIONS.map(r => ({ value: r, label: String(r) })), settings.rounds, v => { settings.rounds = v; });
   document.getElementById('m-roundhint').textContent = settings.rounds % settings.count === 0
-    ? 'Jeder ist gleich oft Fänger.'
-    : `Tipp: Bei ${settings.count} Spielern ist es nur fair, wenn die Rundenzahl durch ${settings.count} teilbar ist.`;
+    ? ''
+    : `Nicht durch ${settings.count} teilbar: nicht jeder ist gleich oft Fänger.`;
 }
 function openMenu() {
   game.state = 'menu';
