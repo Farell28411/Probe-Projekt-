@@ -7,9 +7,11 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <title>Fangspiel</title>
 <style>
+  /* Dunkles Design (Neon): Grund #0B1020, Spielfeld #131A33, Wände #7C8CFF, Karten #1B2340 */
+  :root { --bg: #0B1020; --board: #131A33; --wall: #7C8CFF; --card: #1B2340; --line: #2C3760; --muted: #9AA3C7; --red: #EF4444; }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html, body {
-    height: 100%; overflow: hidden; background: #111; color: #eee;
+    height: 100%; overflow: hidden; background: var(--bg); color: #fff;
     font-family: system-ui, -apple-system, sans-serif;
     touch-action: none; user-select: none; -webkit-user-select: none;
     -webkit-touch-callout: none; overscroll-behavior: none;
@@ -19,79 +21,103 @@
 
   #game {
     position: absolute; inset: 0;
-    display: grid; grid-template-columns: var(--side, 150px) 1fr var(--side, 150px);
+    display: grid; grid-template-columns: var(--side, 150px) minmax(0, 1fr) var(--side, 150px);
     padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
   }
-  .side { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 4px 0; }
-  .slot { width: var(--pad, 140px); height: var(--pad, 140px); }
-  .mid { display: flex; align-items: center; justify-content: center; }
+  .side { display: flex; flex-direction: column; justify-content: space-between; align-items: center; padding: 6px 0; }
+  .slot { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+  .slot:empty { visibility: hidden; }
 
-  .pad { width: 100%; height: 100%; display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 3px; }
+  .pad { width: var(--pad, 132px); height: var(--pad, 132px); display: grid; grid-template: repeat(3, 1fr) / repeat(3, 1fr); gap: 2px; }
   .key {
     display: flex; align-items: center; justify-content: center;
-    border: 2px solid var(--c); border-radius: 10px;
-    background: color-mix(in srgb, var(--c) 18%, #1a1a1a);
-    color: var(--c); font-size: calc(var(--pad, 140px) * 0.16); line-height: 1;
+    border-radius: 10px; background: var(--c);
+    transition: transform 60ms, filter 60ms;
   }
-  .key.on { background: var(--c); color: #111; }
+  .key svg { width: 45%; height: 45%; }
+  .key.on { transform: scale(0.9); filter: brightness(1.3); }
   .key[data-dir="up"]    { grid-area: 1 / 2; }
   .key[data-dir="left"]  { grid-area: 2 / 1; }
   .key[data-dir="right"] { grid-area: 2 / 3; }
   .key[data-dir="down"]  { grid-area: 3 / 2; }
-  .padlabel {
-    grid-area: 2 / 2; display: flex; align-items: center; justify-content: center;
-    color: var(--c); font-weight: bold; font-size: calc(var(--pad, 140px) * 0.11);
-    flex-direction: column; text-align: center; overflow: hidden; line-height: 1.1;
+  .plabel {
+    font-size: 12px; font-weight: 700; line-height: 16px; color: #fff;
+    max-width: var(--pad, 132px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
   }
-  .padlabel small { font-size: 0.55em; font-weight: normal; }
-  .pad.out { opacity: 0.3; }
+  .slot.out .pad, .slot.out .plabel { opacity: 0.3; }
 
-  #timer { text-align: center; font-weight: bold; font-size: 22px; line-height: 1.1; font-variant-numeric: tabular-nums; }
-  #timer small { display: block; font-size: 12px; font-weight: normal; color: #aaa; }
-  #timer.warn { color: #ff6b6b; }
+  #field { display: flex; flex-direction: column; gap: 6px; padding: 6px 4px; min-width: 0; }
+  #topbar { display: flex; gap: 6px; align-items: center; height: 40px; flex: none; }
+  .cards { flex: 1; display: flex; gap: 6px; min-width: 0; }
+  .card {
+    flex: 1; min-width: 0; height: 36px; display: flex; justify-content: center; align-items: center; gap: 6px;
+    border-radius: 8px; background: var(--card); border-bottom: 4px solid var(--c); padding: 0 6px;
+  }
+  .card span { font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .card strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+  .card.out { opacity: 0.35; }
+  #timer { width: 84px; flex: none; text-align: center; font-weight: 800; font-size: 22px; line-height: 1; font-variant-numeric: tabular-nums; }
+  #timer small { display: block; font-size: 10px; font-weight: 600; color: var(--muted); margin-bottom: 2px; }
+  #timer.warn { color: var(--red); }
+  #fsbtn {
+    width: 36px; height: 36px; flex: none; border-radius: 8px; border: 1px solid var(--line);
+    background: var(--card); display: flex; align-items: center; justify-content: center; touch-action: manipulation;
+  }
+  #board { position: relative; flex: 1; min-height: 0; display: flex; align-items: center; justify-content: center; }
+  canvas { display: block; }
 
   #overlay {
     position: absolute; inset: 0; z-index: 5; display: flex; flex-direction: column; gap: 14px;
     align-items: center; justify-content: center; text-align: center; padding: 12px;
-    background: rgba(10, 12, 18, 0.72); font-size: 18px;
+    background: rgba(11, 16, 32, 0.86); font-size: 18px; border-radius: 6px;
   }
   #overlay.hidden { display: none; }
-  #version { font-size: 12px; color: #888; }
+  #overlay h2 { font-size: 24px; }
+  #overlay h2 + div { margin-top: 2px; color: #DDE2F5; }
   .scores { border-collapse: collapse; font-size: 15px; margin: 0 auto; }
   .scores td { padding: 1px 8px; text-align: left; white-space: nowrap; }
   .scores td.num { text-align: right; font-variant-numeric: tabular-nums; }
-  .scores td.plus { color: #7ddc8a; }
+  .scores td.plus { color: #34D399; }
   .scores tr.top td { font-weight: bold; }
-  #overlay h2 + div { margin-top: 2px; }
   @media (max-height: 500px) { #overlay { gap: 8px; font-size: 15px; } #overlay h2 { font-size: 20px; } .scores { font-size: 13px; } }
   .ovbtns { display: flex; gap: 12px; align-items: center; }
+  .bigbtn {
+    background: var(--wall); color: var(--bg); border: 0; border-radius: 12px;
+    padding: 12px 28px; font-size: 20px; font-weight: 800; touch-action: manipulation;
+  }
+  .smallbtn {
+    background: var(--card); color: #fff; border: 1px solid var(--line); border-radius: 8px;
+    padding: 8px 14px; font-size: 15px; touch-action: manipulation;
+  }
 
   #menu {
-    position: fixed; inset: 0; z-index: 8; background: #14161d; overflow-y: auto;
+    position: fixed; inset: 0; z-index: 8; background: var(--bg); overflow-y: auto;
     touch-action: pan-y; -webkit-overflow-scrolling: touch;
     padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
   }
   #menu.hidden { display: none; }
-  #menu h1 { font-size: 24px; margin-bottom: 6px; }
+  #menu h1 { font-size: 24px; font-weight: 800; margin-bottom: 6px; }
   .mcols { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px 28px; max-width: 900px; }
-  .mlabel { font-size: 13px; color: #9aa; margin: 8px 0 4px; }
+  .mlabel { font-size: 13px; color: var(--muted); margin: 8px 0 4px; }
   .seg { display: flex; flex-wrap: wrap; gap: 6px; }
   .seg button {
     min-width: 44px; min-height: 40px; padding: 4px 12px; font-size: 16px;
-    background: #2a2a2a; color: #ddd; border: 1px solid #555; border-radius: 8px; touch-action: manipulation;
+    background: var(--card); color: #fff; border: 1px solid var(--line); border-radius: 8px; touch-action: manipulation;
   }
-  .seg button.sel { background: #f5c542; color: #111; border-color: #f5c542; font-weight: bold; }
+  .seg button.sel { background: var(--wall); color: var(--bg); border-color: var(--wall); font-weight: 800; }
   .names { display: grid; gap: 6px; }
   .names label { display: flex; align-items: center; gap: 8px; }
   .names .dot { width: 14px; height: 14px; border-radius: 50%; flex: none; }
   .names input {
     flex: 1; min-width: 0; font-size: 16px; padding: 7px 10px; border-radius: 8px;
-    border: 1px solid #555; background: #1f222b; color: #eee;
+    border: 1px solid var(--line); background: var(--board); color: #fff;
   }
+  .names input::placeholder { color: #7B84A8; }
   .names label.off { display: none; }
   .mpair { display: flex; gap: 20px; flex-wrap: wrap; }
-  .mhint { font-size: 12px; color: #888; margin-top: 4px; }
+  .mhint { font-size: 12px; color: var(--muted); margin-top: 4px; }
   .mstart { display: flex; align-items: center; gap: 16px; margin-top: 14px; flex-wrap: wrap; }
+  #version { font-size: 12px; color: var(--muted); }
   @media (max-height: 500px) {
     #menu h1 { display: none; }
     .mlabel { margin: 4px 0 2px; font-size: 12px; }
@@ -102,22 +128,9 @@
     .mstart { margin-top: 8px; }
     .mstart .bigbtn { padding: 8px 22px; font-size: 18px; }
   }
-  #overlay h2 { font-size: 24px; }
-  .bigbtn {
-    background: #f5c542; color: #111; border: 0; border-radius: 12px;
-    padding: 12px 28px; font-size: 20px; font-weight: bold; touch-action: manipulation;
-  }
-
-  #field { position: relative; display: flex; align-items: center; justify-content: center; overflow: hidden; }
-  canvas { display: block; }
-
-  .smallbtn {
-    background: #2a2a2a; color: #ccc; border: 1px solid #555; border-radius: 8px;
-    padding: 6px 10px; font-size: 13px; touch-action: manipulation;
-  }
 
   #rotate {
-    display: none; position: fixed; inset: 0; z-index: 10; background: #111;
+    display: none; position: fixed; inset: 0; z-index: 10; background: var(--bg);
     align-items: center; justify-content: center; text-align: center; font-size: 22px; padding: 20px;
   }
   @media (orientation: portrait) { #rotate { display: flex; } }
@@ -128,18 +141,24 @@
 <div id="game">
   <div class="side">
     <div class="slot" id="slot-tl"></div>
-    <div class="mid"><button class="smallbtn" id="fsbtn">Vollbild</button></div>
     <div class="slot" id="slot-bl"></div>
   </div>
   <div id="field">
-    <canvas id="cv"></canvas>
-    <div id="overlay"><div id="ovtext"></div>
-      <div class="ovbtns"><button class="smallbtn" id="menubtn">Menü</button><button class="bigbtn" id="ovbtn">Start</button></div>
+    <div id="topbar">
+      <div class="cards" id="cards-l"></div>
+      <div id="timer"></div>
+      <div class="cards" id="cards-r"></div>
+      <button id="fsbtn" aria-label="Vollbild"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+    </div>
+    <div id="board">
+      <canvas id="cv"></canvas>
+      <div id="overlay"><div id="ovtext"></div>
+        <div class="ovbtns"><button class="smallbtn" id="menubtn">Menü</button><button class="bigbtn" id="ovbtn">Start</button></div>
+      </div>
     </div>
   </div>
   <div class="side">
     <div class="slot" id="slot-tr"></div>
-    <div class="mid"><div id="timer"></div></div>
     <div class="slot" id="slot-br"></div>
   </div>
 </div>
@@ -152,7 +171,7 @@
       <div class="seg" id="m-count"></div>
       <div class="mlabel">Namen</div>
       <div class="names" id="m-names"></div>
-      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Schritt 7</span></div>
+      <div class="mstart"><button class="bigbtn" id="m-go">Los geht's</button><span id="version">Version: Neon-Design</span></div>
     </div>
     <div>
       <div class="mlabel">Fänger</div>
@@ -225,12 +244,40 @@ const MAPS = [
   '#1...............4#',
   '###################',
   ] },
+  // Karte aus dem Neon-Design: Wände liegen zwischen den Feldern.
+  // scale 2: jedes Feld ist 2 Kacheln breit (Feld, Durchgang, Feld, ...).
+  { name: 'Neon', scale: 2, grid: [
+  '###################################',
+  '#3#.........#.................#..2#',
+  '#.###.#.###.#.#########.#.#.#.#.#.#',
+  '#...#.#.................A.#.#.....#',
+  '###.#.###.#####.###.#.###.#.#####.#',
+  '#.#...#...........#.......#...#...#',
+  '#.#.###.#.#.#####.#.#.#.#####.#.###',
+  '#.#.........#.......#.#.......#.#.#',
+  '#.#######.###.#.#####.#########.#.#',
+  '#...#.......#.........#...#...#...#',
+  '#.#.#.#.#.#.###.#.#####.#.#.#.###.#',
+  '#...#.#.#.#.......#.....#...#...#.#',
+  '#.#.#.#.#.#.#.#####.#.#.#.#####.#.#',
+  '#.....#.#.#...#.....#.........#.#.#',
+  '#.#.###.#.#.#.#.###.###.#.#####.#.#',
+  '#.....#.#...#.....................#',
+  '#####.#.###.#.#####.#.###.#.#.#.#.#',
+  '#...#.....#.........#.....#.#...#.#',
+  '#.#.#####.#.#.###.#.#.#.###.###.#.#',
+  '#.#.......#...#...#.#...#.....#.#.#',
+  '#.###.#.#.###.#.#.#.###.#.###.#.#.#',
+  '#1..........#...............#....4#',
+  '###################################',
+  ] },
 ];
-let MAP = MAPS[0].grid, COLS = MAP[0].length, ROWS = MAP.length;
+let MAP = MAPS[0].grid, COLS = MAP[0].length, ROWS = MAP.length, SCALE = 1;
 function setMap(i) {
   MAP = MAPS[i].grid;
   COLS = MAP[0].length;
   ROWS = MAP.length;
+  SCALE = MAPS[i].scale || 1;
 }
 
 function isWall(c, r) {
@@ -289,7 +336,7 @@ function findStart(n) {
 // ---------- Spieler ----------
 const DIRS = { up: [0, -1], down: [0, 1], left: [-1, 0], right: [1, 0] };
 const OPP = { up: 'down', down: 'up', left: 'right', right: 'left' };
-const ARROWS = { up: '▲', down: '▼', left: '◀', right: '▶' };
+const ARROW_PATHS = { up: 'M12 19V5M5 12l7-7 7 7', down: 'M12 5v14M5 12l7 7 7-7', left: 'M19 12H5M12 5l-7 7 7 7', right: 'M5 12h14M12 5l7 7-7 7' };
 const SPEED = 4.5;        // Felder pro Sekunde
 const CATCHER_BONUS = 1.12; // Fänger ist etwas schneller, sonst kann man im Kreis endlos fliehen
 const QUEUE_MS = 300;     // so lange wird ein kurzer Tipp gemerkt
@@ -298,10 +345,10 @@ const HEADSTART = 5;      // Sekunden Vorsprung
 
 // slot = Ecke des Steuerkreuzes, start = Startfeld auf der Karte ('1'..'4')
 const PLAYER_DEFS = [
-  { name: 'Spieler 1', color: '#ff5a5a', slot: 'bl', start: 1, keys: { w: 'up', a: 'left', s: 'down', d: 'right' } },
-  { name: 'Spieler 2', color: '#4fc3ff', slot: 'br', start: 4, keys: { ArrowUp: 'up', ArrowLeft: 'left', ArrowDown: 'down', ArrowRight: 'right' } },
-  { name: 'Spieler 3', color: '#5ddc6b', slot: 'tl', start: 3, keys: { i: 'up', j: 'left', k: 'down', l: 'right' } },
-  { name: 'Spieler 4', color: '#c77dff', slot: 'tr', start: 2, keys: { t: 'up', f: 'left', g: 'down', h: 'right' } },
+  { name: 'Spieler 1', color: '#3B82F6', slot: 'bl', start: 1, keys: { w: 'up', a: 'left', s: 'down', d: 'right' } },
+  { name: 'Spieler 2', color: '#F59E0B', slot: 'br', start: 4, keys: { ArrowUp: 'up', ArrowLeft: 'left', ArrowDown: 'down', ArrowRight: 'right' } },
+  { name: 'Spieler 3', color: '#F472B6', slot: 'tl', start: 3, keys: { i: 'up', j: 'left', k: 'down', l: 'right' } },
+  { name: 'Spieler 4', color: '#34D399', slot: 'tr', start: 2, keys: { t: 'up', f: 'left', g: 'down', h: 'right' } },
 ];
 
 class Player {
@@ -336,7 +383,7 @@ class Player {
     this.frozenLeft = 0;   // Sekunden eingefroren
     this.shownLabel = null;
   }
-  get speed() { return SPEED * (this.isCatcher ? CATCHER_BONUS : 1) * (this.sprintLeft > 0 ? SPRINT_FACTOR : 1); }
+  get speed() { return SPEED * SCALE * (this.isCatcher ? CATCHER_BONUS : 1) * (this.sprintLeft > 0 ? SPRINT_FACTOR : 1); }
   press(dir) {
     if (this.counts[dir]++ === 0) {
       this.order = this.order.filter(d => d !== dir);
@@ -411,11 +458,28 @@ class Player {
 let players = [];
 
 // ---------- Steuerkreuze ----------
+const SVGNS = 'http://www.w3.org/2000/svg';
+function arrowSvg(dir) {
+  const svg = document.createElementNS(SVGNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+  const path = document.createElementNS(SVGNS, 'path');
+  path.setAttribute('d', ARROW_PATHS[dir]);
+  path.setAttribute('fill', 'none');
+  path.setAttribute('stroke', '#0B1020');
+  path.setAttribute('stroke-width', '3');
+  path.setAttribute('stroke-linecap', 'round');
+  path.setAttribute('stroke-linejoin', 'round');
+  svg.appendChild(path);
+  return svg;
+}
 function buildPads() {
-  for (const id of ['tl', 'tr', 'bl', 'br']) document.getElementById('slot-' + id).innerHTML = '';
-  for (const p of players) {
+  for (const id of ['tl', 'tr', 'bl', 'br']) document.getElementById('slot-' + id).textContent = '';
+  for (const id of ['cards-l', 'cards-r']) document.getElementById(id).textContent = '';
+  // Punktekarten oben: Spieler der linken Steuerseite links vom Timer, die anderen rechts
+  const order = players.slice().sort((a, b) => ['tl', 'bl', 'tr', 'br'].indexOf(a.slot) - ['tl', 'bl', 'tr', 'br'].indexOf(b.slot));
+  for (const p of order) {
     const slot = document.getElementById('slot-' + p.slot);
-    slot.innerHTML = '';
     const pad = document.createElement('div');
     pad.className = 'pad';
     pad.style.setProperty('--c', p.color);
@@ -424,16 +488,26 @@ function buildPads() {
       k.className = 'key';
       k.dataset.p = p.idx;
       k.dataset.dir = dir;
-      k.textContent = ARROWS[dir];
+      k.appendChild(arrowSvg(dir));
       pad.appendChild(k);
       p.keyEls[dir] = k;
     }
     const label = document.createElement('div');
-    label.className = 'padlabel';
-    pad.appendChild(label);
-    slot.appendChild(pad);
-    p.padEl = pad;
+    label.className = 'plabel';
+    slot.append(pad, label);
+    p.padEl = slot;
     p.labelEl = label;
+
+    const card = document.createElement('div');
+    card.className = 'card';
+    card.style.setProperty('--c', p.color);
+    const nm = document.createElement('span');
+    const sc = document.createElement('strong');
+    card.append(nm, sc);
+    document.getElementById(p.slot[1] === 'l' ? 'cards-l' : 'cards-r').appendChild(card);
+    p.cardEl = card;
+    p.cardName = nm;
+    p.cardScore = sc;
   }
   updatePads();
 }
@@ -447,16 +521,13 @@ function padLabel(p) {
 function updatePads() {
   for (const p of players) {
     if (!p.labelEl) continue;
-    p.labelEl.textContent = '';
-    p.labelEl.append(String(p.idx + 1));
     const role = padLabel(p);
     p.shownLabel = role;
-    if (role) {
-      const sm = document.createElement('small');
-      sm.textContent = role;
-      p.labelEl.append(sm);
-    }
+    p.labelEl.textContent = role ? p.name + ' · ' + role : p.name;
     p.padEl.classList.toggle('out', p.caught);
+    p.cardName.textContent = p.name;
+    p.cardScore.textContent = p.score;
+    p.cardEl.classList.toggle('out', p.caught);
   }
 }
 
@@ -540,6 +611,7 @@ function setPlayers(n) {
     const p = new Player(i, d);
     const nm = (settings.names[i] || '').trim();
     if (nm) p.name = nm;
+    p.initial = nm ? Array.from(nm)[0].toUpperCase() : String(i + 1);
     return p;
   });
   buildPads();
@@ -565,16 +637,17 @@ fsbtn.addEventListener('click', async () => {
 // ---------- Layout ----------
 const cv = document.getElementById('cv');
 const ctx = cv.getContext('2d');
-const field = document.getElementById('field');
+const board = document.getElementById('board');
 let tile = 20;
 
 function layout() {
   const w = window.innerWidth, h = window.innerHeight;
-  const pad = Math.floor(Math.min(h * 0.40, w * 0.21));
+  // zwei Steuerkreuze + Namen übereinander pro Seite
+  const pad = Math.floor(Math.max(90, Math.min((h - 56) / 2, w * 0.18)));
   root.style.setProperty('--pad', pad + 'px');
-  root.style.setProperty('--side', (pad + 8) + 'px');
+  root.style.setProperty('--side', (pad + 16) + 'px');
   // nach dem Setzen der Spaltenbreite das Spielfeld vermessen
-  const fw = field.clientWidth, fh = field.clientHeight;
+  const fw = board.clientWidth, fh = board.clientHeight;
   tile = Math.max(4, Math.floor(Math.min(fw / COLS, fh / ROWS)));
   const dpr = window.devicePixelRatio || 1;
   cv.style.width = tile * COLS + 'px';
@@ -589,9 +662,9 @@ window.addEventListener('orientationchange', () => setTimeout(layout, 200));
 // ---------- Items ----------
 const SPRINT_FACTOR = 1.5;
 const ITEM_TYPES = {
-  sprint: { dur: 4, color: '#ffd23f' },   // schneller laufen
-  invis:  { dur: 4, color: '#d6dbe6' },   // kaum sichtbar, kann nicht gefangen werden
-  freeze: { dur: 3, color: '#7fd6ff' },   // Fänger steht still
+  sprint: { dur: 4, color: '#A855F7' },   // schneller laufen
+  invis:  { dur: 4, color: '#E5E7EB' },   // kaum sichtbar, kann nicht gefangen werden
+  freeze: { dur: 3, color: '#22D3EE' },   // Fänger steht still
 };
 const ITEM_MAX = 2;          // höchstens so viele liegen gleichzeitig
 const ITEM_EVERY = 6;        // Sekunden zwischen zwei neuen Items
@@ -601,8 +674,9 @@ function spawnItem() {
   for (let r = 0; r < ROWS; r++) {
     for (let c = 0; c < COLS; c++) {
       if (MAP[r][c] !== '.') continue;                       // keine Wände, Türen, Startfelder
+      if (SCALE === 2 && (c % 2 === 0 || r % 2 === 0)) continue; // nur auf Feldern, nicht in Durchgängen
       if (items.some(it => it.c === c && it.r === r)) continue;
-      if (players.some(p => !p.caught && Math.abs(p.x - c) + Math.abs(p.y - r) < 4)) continue;
+      if (players.some(p => !p.caught && Math.abs(p.x - c) + Math.abs(p.y - r) < 4 * SCALE)) continue;
       free.push({ c, r });
     }
   }
@@ -620,7 +694,7 @@ function updateItems(dt) {
   }
   for (const p of players) {
     if (p.caught) continue;
-    const i = items.findIndex(it => Math.abs(p.x - it.c) < 0.5 && Math.abs(p.y - it.r) < 0.5);
+    const i = items.findIndex(it => Math.abs(p.x - it.c) < 0.5 * SCALE && Math.abs(p.y - it.r) < 0.5 * SCALE);
     if (i < 0) continue;
     const it = items[i];
     // Der Fänger kann nur Sprint nehmen; über andere Items läuft er hinweg
@@ -645,100 +719,138 @@ function tickEffects(dt) {
   }
   if (players.some(p => p.labelEl && padLabel(p) !== p.shownLabel)) updatePads();
 }
+// Item wie im Design: Raute mit weißem Rand, innen ein Zeichen für die Art
 function drawItem(it) {
-  const cx = (it.c + 0.5) * tile, cy = (it.r + 0.5) * tile, R = tile * 0.32;
+  const u = tile * SCALE;                       // Größe eines Feldes
+  const cx = (it.c + 0.5) * tile, cy = (it.r + 0.5) * tile, R = u * 0.36;
   const col = ITEM_TYPES[it.type].color;
-  const pulse = 1 + 0.08 * Math.sin(performance.now() / 180);
+  const pulse = 1 + 0.07 * Math.sin(performance.now() / 180);
   ctx.save();
   ctx.translate(cx, cy);
   ctx.scale(pulse, pulse);
+  ctx.beginPath();
+  ctx.moveTo(0, -R); ctx.lineTo(R, 0); ctx.lineTo(0, R); ctx.lineTo(-R, 0); ctx.closePath();
+  ctx.fillStyle = col;
+  ctx.fill();
+  ctx.lineWidth = Math.max(1.5, u * 0.05);
+  ctx.strokeStyle = '#fff';
+  ctx.stroke();
+  const s = R * 0.5;
+  ctx.fillStyle = ctx.strokeStyle = '#0B1020';
   ctx.lineCap = 'round';
+  ctx.lineWidth = Math.max(1.5, u * 0.06);
   if (it.type === 'sprint') {
-    // Blitz
-    ctx.fillStyle = col;
     ctx.beginPath();
-    ctx.moveTo(R * 0.25, -R); ctx.lineTo(-R * 0.55, R * 0.1); ctx.lineTo(-R * 0.05, R * 0.1);
-    ctx.lineTo(-R * 0.25, R); ctx.lineTo(R * 0.55, -R * 0.1); ctx.lineTo(R * 0.05, -R * 0.1);
-    ctx.closePath();
-    ctx.fill();
+    ctx.moveTo(s * 0.3, -s); ctx.lineTo(-s * 0.55, s * 0.12); ctx.lineTo(0, s * 0.12);
+    ctx.lineTo(-s * 0.3, s); ctx.lineTo(s * 0.55, -s * 0.12); ctx.lineTo(0, -s * 0.12);
+    ctx.closePath(); ctx.fill();
   } else if (it.type === 'freeze') {
-    // Schneeflocke
-    ctx.strokeStyle = col;
-    ctx.lineWidth = Math.max(2, tile * 0.08);
     for (let k = 0; k < 3; k++) {
       ctx.rotate(Math.PI / 3);
-      ctx.beginPath(); ctx.moveTo(-R, 0); ctx.lineTo(R, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-s, 0); ctx.lineTo(s, 0); ctx.stroke();
     }
   } else {
-    // gestrichelter Kreis mit Auge
-    ctx.strokeStyle = col;
-    ctx.lineWidth = Math.max(2, tile * 0.07);
-    ctx.setLineDash([tile * 0.1, tile * 0.08]);
-    ctx.beginPath(); ctx.arc(0, 0, R, 0, Math.PI * 2); ctx.stroke();
-    ctx.setLineDash([]);
-    ctx.fillStyle = col;
-    ctx.beginPath(); ctx.arc(0, 0, R * 0.3, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.75, 0, Math.PI * 2); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, s * 0.25, 0, Math.PI * 2); ctx.fill();
   }
   ctx.restore();
 }
 
 // ---------- Zeichnen ----------
-function draw() {
-  ctx.fillStyle = '#1d2230';
-  ctx.fillRect(0, 0, COLS * tile, ROWS * tile);
-  ctx.fillStyle = '#6b7a99';
-  for (let r = 0; r < ROWS; r++) {
-    for (let c = 0; c < COLS; c++) {
-      if (MAP[r][c] === '#') ctx.fillRect(c * tile, r * tile, tile, tile);
+const C_BOARD = '#131A33', C_WALL = '#7C8CFF', C_RED = '#EF4444';
+const isWallCh = (c, r) => r >= 0 && r < ROWS && c >= 0 && c < COLS && MAP[r][c] === '#';
+// Wände als Linien zeichnen (wie im Design)
+function wallPath() {
+  const path = new Path2D();
+  const m = (v) => (v + 0.5) * tile;
+  if (SCALE === 2) {
+    // Kanten-Karte: jede Wandkachel zwischen zwei Feldern ist eine Linie von Ecke zu Ecke
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (MAP[r][c] !== '#') continue;
+        if (c % 2 === 0 && r % 2 === 1) { path.moveTo(m(c), m(r - 1)); path.lineTo(m(c), m(r + 1)); }
+        else if (c % 2 === 1 && r % 2 === 0) { path.moveTo(m(c - 1), m(r)); path.lineTo(m(c + 1), m(r)); }
+      }
+    }
+  } else {
+    // Kachel-Karte: benachbarte Wandkacheln verbinden, einzelne als Punkt
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        if (MAP[r][c] !== '#') continue;
+        let alone = true;
+        if (isWallCh(c + 1, r)) { path.moveTo(m(c), m(r)); path.lineTo(m(c + 1), m(r)); alone = false; }
+        if (isWallCh(c, r + 1)) { path.moveTo(m(c), m(r)); path.lineTo(m(c), m(r + 1)); alone = false; }
+        if (alone && !isWallCh(c - 1, r) && !isWallCh(c, r - 1)) { path.moveTo(m(c), m(r)); path.lineTo(m(c) + 0.01, m(r)); }
+      }
     }
   }
+  return path;
+}
+let wallCache = { key: '', path: null };
+function draw() {
+  ctx.clearRect(0, 0, COLS * tile, ROWS * tile);
+  const inset = tile * 0.5;
+  ctx.fillStyle = C_BOARD;
+  ctx.beginPath();
+  if (ctx.roundRect) ctx.roundRect(inset, inset, (COLS - 1) * tile, (ROWS - 1) * tile, 4);
+  else ctx.rect(inset, inset, (COLS - 1) * tile, (ROWS - 1) * tile);
+  ctx.fill();
+  const key = MAP.join('') + tile;
+  if (wallCache.key !== key) wallCache = { key, path: wallPath() };
+  ctx.strokeStyle = C_WALL;
+  ctx.lineWidth = Math.max(2, SCALE === 2 ? tile * 0.28 : tile * 0.3);
+  ctx.lineCap = 'round';
+  ctx.stroke(wallCache.path);
+
+  // Türen: rote gestrichelte Linie quer über den Durchgang
   const blinkOn = Math.floor(performance.now() / 150) % 2 === 0;
   for (const d of doors) {
-    const x = d.c * tile, y = d.r * tile;
-    if (d.closed || (d.warn && blinkOn)) {
-      ctx.globalAlpha = d.closed ? 1 : 0.55;
-      ctx.fillStyle = '#e0892e';
-      ctx.fillRect(x, y, tile, tile);
-      ctx.fillStyle = '#9c5512';
-      const m = Math.max(2, tile * 0.18);
-      ctx.fillRect(x + m, y + m, tile - 2 * m, tile - 2 * m);
-      ctx.globalAlpha = 1;
-    } else {
-      // offene Tür: Türrahmen an den Wänden
-      ctx.fillStyle = '#e0892e';
-      const f = Math.max(2, tile * 0.14);
-      if (d.horiz) { ctx.fillRect(x, y, tile, f); ctx.fillRect(x, y + tile - f, tile, f); }
-      else { ctx.fillRect(x, y, f, tile); ctx.fillRect(x + tile - f, y, f, tile); }
-    }
+    const cx = (d.c + 0.5) * tile, cy = (d.r + 0.5) * tile, half = SCALE * tile / 2;
+    ctx.globalAlpha = d.closed ? 1 : d.warn ? (blinkOn ? 0.9 : 0.25) : 0.22;
+    ctx.strokeStyle = C_RED;
+    ctx.lineWidth = Math.max(2, tile * SCALE * 0.17);
+    ctx.lineCap = 'butt';
+    const dash = Math.max(3, tile * SCALE * 0.17);
+    ctx.setLineDash([dash, dash]);
+    ctx.beginPath();
+    if (d.horiz) { ctx.moveTo(cx, cy - half); ctx.lineTo(cx, cy + half); }
+    else { ctx.moveTo(cx - half, cy); ctx.lineTo(cx + half, cy); }
+    ctx.stroke();
+    ctx.setLineDash([]);
+    ctx.globalAlpha = 1;
   }
   for (const it of items) drawItem(it);
   for (const p of players) {
     if (p.caught) continue;
-    const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile;
+    const u = tile * SCALE;                     // Größe eines Feldes
+    const cx = (p.x + 0.5) * tile, cy = (p.y + 0.5) * tile, R = u * 0.33;
     const frozen = (p.isCatcher && game.state === 'headstart') || p.frozenLeft > 0;
     ctx.globalAlpha = p.invisLeft > 0 ? 0.18 : frozen ? 0.5 : 1;
     if (p.sprintLeft > 0) {
-      // Sprint: gelber Schein
+      // Sprint: violetter Schein
       ctx.beginPath();
-      ctx.arc(cx, cy, tile * 0.5, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(255, 210, 63, 0.35)';
+      ctx.arc(cx, cy, R * 1.7, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(168, 85, 247, 0.4)';
       ctx.fill();
     }
-    ctx.beginPath();
-    ctx.arc(cx, cy, tile * 0.38, 0, Math.PI * 2);
-    ctx.fillStyle = p.color;
-    ctx.fill();
     if (p.isCatcher) {
-      ctx.lineWidth = Math.max(2, tile * 0.1);
-      ctx.strokeStyle = frozen ? '#bfe9ff' : '#fff';
+      // Fänger: roter Ring wie im Design
+      ctx.beginPath();
+      ctx.arc(cx, cy, R * 1.53, 0, Math.PI * 2);
+      ctx.lineWidth = Math.max(2, u * 0.1);
+      ctx.strokeStyle = frozen ? '#22D3EE' : C_RED;
       ctx.stroke();
     }
-    ctx.fillStyle = '#111';
-    ctx.font = `bold ${Math.round(tile * 0.45)}px system-ui, sans-serif`;
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, Math.PI * 2);
+    ctx.fillStyle = p.color;
+    ctx.fill();
+    ctx.fillStyle = '#0B1020';
+    ctx.font = `800 ${Math.round(u * 0.4)}px system-ui, sans-serif`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     const cnt = p.frozenLeft > 0 ? p.frozenLeft : game.headLeft;
-    ctx.fillText(frozen ? Math.ceil(cnt) : p.idx + 1, cx, cy + 1);
+    ctx.fillText(frozen ? Math.ceil(cnt) : p.initial, cx, cy + 1);
     ctx.globalAlpha = 1;
   }
 }
@@ -820,6 +932,7 @@ function endRound(catcherWon) {
   // Punkte: Fänger 1 pro Gefangenem, jeder Überlebende 2
   const pts = players.map(p => p.isCatcher ? players.filter(q => q.caught).length : (p.caught ? 0 : 2));
   players.forEach((p, i) => { p.score += pts[i]; });
+  updatePads();
   const last = game.round >= settings.rounds;
   const btn = last ? (settings.rounds > 1 ? 'Endstand' : 'Nochmal') : 'Nächste Runde';
   if (catcherWon) {
@@ -864,7 +977,7 @@ function step(dt, now) {
     const catcher = players.find(p => p.isCatcher);
     for (const p of players) {
       if (p.isCatcher || p.caught || p.invisLeft > 0 || catcher.frozenLeft > 0) continue;
-      if (Math.hypot(p.x - catcher.x, p.y - catcher.y) < CATCH_DIST) {
+      if (Math.hypot(p.x - catcher.x, p.y - catcher.y) < CATCH_DIST * SCALE) {
         p.caught = true;
         if (navigator.vibrate) navigator.vibrate(150);
         updatePads();
