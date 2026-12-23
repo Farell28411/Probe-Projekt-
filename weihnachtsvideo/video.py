@@ -108,7 +108,8 @@ TG = [wide(TX, s) for s in (7, 24, 70)]
 vig = 1 - .30 * np.clip((((np.mgrid[0:H, 0:W][1] - W / 2) / (W * .78))**2 + ((np.mgrid[0:H, 0:W][0] - H / 2) / (H * .72))**2), 0, 1)[..., None].astype(np.float32)
 FOG = ((1 - np.exp(-np.maximum(DEPTH - 14, 0) / 75)) * A[..., 0])[..., None]
 def warp(im, z, dy): # Zoom um einen Punkt am Horizont
-    M = np.float32([[z, 0, W / 2 - z * PW / 2], [0, z, H * .72 - z * PH * .72 + dy]]); return cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+    M = np.float32([[z, 0, W / 2 - z * PW / 2], [0, z, H * .72 - z * PH * .72 + dy]]); f = lambda k: cv2.warpAffine(im, M, (W, H), flags=k, borderMode=cv2.BORDER_REPLICATE)
+    lin = f(cv2.INTER_LINEAR); return np.clip(f(cv2.INTER_CUBIC), lin * .85, lin * 1.25)   # keine dunklen Saeume um helle Lichter
 def tonemap(x):
     x = x * 1.0; return np.clip((x * (2.51 * x + .03)) / (x * (2.43 * x + .59) + .14), 0, 1)
 def frame(i):
