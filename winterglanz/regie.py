@@ -140,7 +140,7 @@ def moderation(t, neu, publikum=False):
         hh = [None, None]; hh[mi] = A(x, y, 0)+r_@(mh*sc); hh[frei] = A(x, y, 0)+r_@(hf*sc); br = .006*np.sin(t*1.9+x)
         a.setze(dict(root=(x, y, 0), yaw=w, hz=-.012+br, kipp=(0, .035*x_, 0), wirbel=(.02, -.03*x_, .05*np.sin(t*.9+x)), brust=(-.02+br*2, 0, 0), kopfr=kr, haende=hh, pole=[(.5, .6, -.8), (-.5, .6, -.8)], fuesse=ft, kiefer=.02+.17*min(1, env*1.25), lid=a.lid(t)), neu); a.zeige(True)
         hp = a.Mx[fg.BI['haR' if mi else 'haL']]; c = hp[:, :3]@a.J[fg.BI['haR' if mi else 'haL']]+hp[:, 3]; ko = a.kopfpos()+rz(w+kr[2])@A(0, -.115, -.055)*1.; d = nrm(ko-c); b = MIK[k]; b.hide_render = b.children[0].hide_render = False; b.location = c+d*.075; b.rotation_mode = 'QUATERNION'; b.rotation_quaternion = Vector(d).to_track_quat('Z', 'Y')
-        fh = a.Mx[fg.BI['haL' if mi else 'haR']]; c = fh[:, :3]@(a.J[fg.BI['haL' if mi else 'haR']])+fh[:, 3]; o = KARTE[k]; o.hide_render = bool(zeig > .02 or dran); o.location = c+r_@A(0, -.06, .05); o.rotation_euler = (-.5, 0, w)
+        fh = a.Mx[fg.BI['haL' if mi else 'haR']]; c = fh[:, :3]@(a.J[fg.BI['haL' if mi else 'haR']])+fh[:, 3]; o = KARTE[k]; o.hide_render = False; o.location = c+r_@A(0, -.06, .05); o.rotation_euler = (-.5, 0, w)
 
 # ---------- Jury ----------
 def auftritt(k, t0):
@@ -161,7 +161,7 @@ def auftritte(k, t, neu):
         wi = ss(.4, 1., u)*(1-ss(3.6, 4., u)); ku = ss(3.7, 4.2, u)*(1-ss(4.35, 4.8, u)); he = ss(4.9, 5.4, u); hb = lambda s2: A(s2*(.42+.10*g(11, s2)), -.14, 1.88+.05*g(5.5, s2)); an = lambda s2: A(s2*.30, -.06-.12*q*s2*geht, .925); ks = lambda s2: A(s2*.075, -.25, 1.37); hz_ = lambda s2: A(s2*.03, -.155, 1.29) if s2 < 0 else A(.62, -.30, 1.22+.03*g(3))
         P['haende'] = [h(tuple((an(s2)*(1-wi)+hb(s2)*wi)*(1-ku)*(1-he)+ks(s2)*ku+hz_(s2)*he*(1-ku))) for s2 in (1, -1)]; P['pole'] = [(1-.7*ku, .3, -.6-.5*ku), (-1+.7*ku, .3, -.6-.5*ku)]; P['kipp'] = (.0, .09*last*geht+.03*g(6)*(1-geht), 0); P['wirbel'] = (0, -.10*last*geht, .08*q*geht); P['kopfr'] = (-.06+.10*he, .10*g(3.3), .20*g(1.9)*(1-he)); P['kiefer'] = .11+.05*g(7)*(1-he); P['hz'] = -.05+.02*abs(g(6.3))
     else:
-        kn = ss(4.3, 4.8, u)*(1-ss(5.4, 5.8, u)); ni = max(0, math.sin((u-5.9)*4.5))*(5.9 < u < 6.6); P['haende'] = [h((.05, .19, 1.0)) if False else h(tuple(A(.27, -.03-.16*q*geht, .885)*(1-kn)+A(.035, -.205, 1.385)*kn)), h(tuple(A(-.27, -.03+.16*q*geht, .885)*(1-kn)+A(-.035, -.205, 1.385)*kn))]; P['pole'] = [(.45, 1, -.1), (-.45, 1, -.1)]; P['kopfr'] = (.04+.22*ni, 0, .16*g(1.1)*geht); P['kiefer'] = 0.; P['kipp'] = (.0, .018*last*geht, 0); P['wirbel'] = (0, -.02*last, .05*q*geht); P['lid'] = a.lid(t, .10)
+        kn = ss(4.3, 4.8, u)*(1-ss(5.4, 5.8, u)); ni = max(0, math.sin((u-5.9)*4.5))*(5.9 < u < 6.6); P['haende'] = [h((.05, .19, 1.0)) if False else h(tuple(A(.27, -.03-.16*q*geht, .885)*(1-kn)+A(.075, -.225, 1.27)*kn)), h(tuple(A(-.27, -.03+.16*q*geht, .885)*(1-kn)+A(-.075, -.225, 1.27)*kn))]; P['pole'] = [(.45, 1-.7*kn, -.1-1.*kn), (-.45, 1-.7*kn, -.1-1.*kn)]; P['kopfr'] = (.04+.22*ni, 0, .16*g(1.1)*geht); P['kiefer'] = 0.; P['kipp'] = (.0, .018*last*geht, 0); P['wirbel'] = (0, -.02*last, .05*q*geht); P['lid'] = a.lid(t, .10)
     a.setze(P, neu); a.zeige(True)
 SITZ = {'valentin': 1.42, 'rosalie': 0., 'konrad': -1.42}
 SG = {}
