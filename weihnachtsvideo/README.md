@@ -1,6 +1,7 @@
 # Winterglanz – Weihnachts-Tanzgala (Animationsfilm)
 
-`winterglanz.mp4` – 2:22 Minuten, 1920 × 1080, 25 Bilder/s, mit Ton.
+`winterglanz_klein.mp4` – 2:22 Minuten, 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassung (94 MB) liegt wegen
+ihrer Größe nicht im Repository; sie lässt sich mit den Schritten unten neu erzeugen.
 
 Eigenständiger 3D-Trickfilm: eigene Show, eigenes Bühnenbild, eigene Musik. Die auftretenden Personen sind
 stilisierte Trickfiguren; die Stimmen sind neutrale Computerstimmen, **keine** Nachahmung der echten Personen,
