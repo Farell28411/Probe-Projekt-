@@ -13,7 +13,7 @@ F.setLines(CLIPS.filter(c=>c.l).map(c=>c.l));const DUR=CLIPS[CLIPS.length-1].sta
 const clipAt=t=>{let c=CLIPS[0];for(const q of CLIPS)if(q.start<=t+1e-6)c=q;return c};
 /* --- Moderation und Nicola --- */
 const SPOT={nicola:[0,3.4,0],daniel:[-.80,3.30,.34],victoria:[.70,3.42,-.40]};let N,scr,crown,cape,pads;
-const GD=[[.38,-.04,.36],[.30,-.06,.42],[.42,.04,.32],[.38,.12,.32],[.27,-.14,.41]],GV=[[.42,-.04,.34],[.46,.10,.28],[.30,-.10,.40],[.50,-.12,.28]];
+const GD=[[.31,-.05,.38],[.26,-.06,.42],[.33,.02,.35],[.30,.08,.35],[.24,-.14,.41]],GV=[[.20,-.08,.34],[.24,.05,.32],[.14,-.12,.38],[.25,-.14,.33]];
 const crownBase=()=>{const m=N.head.matrixWorld.clone();const o=V(0,.108,-.014).applyMatrix4(m);const q=new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(m));return{o,q}};
 function pose0(who,t,hw){const [x,z,yaw]=SPOT[who];return{x,z,y:0,yaw,t,vx:0,vz:0,spin:0,hx:0,hy:0,pel:[0,0,0],ch:[0,0,0],hd:[0,0,0],fL:{x:x+cos(yaw)*hw,z:z-sin(yaw)*hw+.02,y:0,yaw:yaw+.16},fR:{x:x-cos(yaw)*hw,z:z+sin(yaw)*hw-.02,y:0,yaw:yaw-.16}}}
 const landT=c=>c.start+LEAD+(c.l?c.l.d:0)+.15;
@@ -73,3 +73,5 @@ function draw(t){const c=clipAt(t),i=CLIPS.filter(q=>q.who===c.who).indexOf(c),u
 let R0=0;window.CLIPS=CLIPS.map(c=>({id:c.id,who:c.who,start:c.start,n:c.n,lead:c.l?LEAD:0,text:c.l?c.l.text:''}));window.DUR=DUR;window.init=init;window.shot=async(w,h,t,q=.92)=>{if(!R0){await init(w,h);R0=1}draw(t);return F.out.toDataURL('image/jpeg',q)};
 window.clipShot=async(w,h,id,f,q)=>{const c=CLIPS.find(c=>c.id===id);return window.shot(w,h,c.start+c.d*f,q)};
 window.grab=async(t,q)=>{draw(t);const b=await new Promise(z=>F.out.toBlob(z,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+/* Prüfung: kleinster Abstand der Moderatorenhände (Handfläche und Fingerspitzen) zu Nicolas Kopf und Oberkörper */
+window.abstand=async()=>{if(!R0){await init(320,180);R0=1}const E=[];for(const c of CLIPS){if(c.who==='jury'||camJ[c.who])continue;const r={id:c.id};for(const who of['daniel','victoria'])r[who]=[9,9];for(let u=0;u<c.d;u+=.08){const t=c.start+u;nicola(N,t,c);host(F.H.daniel,'daniel',t,c);if(c.mood==='king')nicola(N,t,c);host(F.H.victoria,'victoria',t,c);const kopf=V(0,0,0).applyMatrix4(N.head.matrixWorld),hals=N.N.clone(),br=N.C.clone();for(const who of['daniel','victoria'])for(const i of[0,1]){const m=F.H[who].hand[i].matrix;for(const y of[0,-.09,-.17]){const p=V(0,y,0).applyMatrix4(m);r[who][0]=Math.min(r[who][0],p.distanceTo(kopf));const k=clamp((p.y-br.y+.25)/(hals.y-br.y+.25));const a=br.clone().add(V(0,-.25,0)).lerp(hals,k);r[who][1]=Math.min(r[who][1],p.distanceTo(a))}}}for(const w of['daniel','victoria'])r[w]=r[w].map(x=>+x.toFixed(2));E.push(r)}return E};
