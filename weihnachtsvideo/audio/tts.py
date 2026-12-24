@@ -1,18 +1,18 @@
-"""Spricht audio/script.json mit zwei freien Piper-Stimmen (CC0: Thorsten, Kerstin) ein.
+"""Spricht audio/script.json mit freien Piper-Stimmen (Thorsten, Kerstin: CC0; Eva: M-AILABS) ein.
 Erzeugt je Zeile mehrere Takes und behält den, den die Spracherkennung am besten versteht.
-Aufruf: tts.py <modellordner> <ausgabeordner> [teil/anzahl]"""
+Aufruf: tts.py <modellordner> <ausgabeordner> [teil/anzahl] [script.json]"""
 import json,sys,os,re,difflib,numpy as np,soundfile as sf,sherpa_onnx
 from scipy.signal import resample_poly
 from piper import PiperVoice,SynthesisConfig
 mdl,out=sys.argv[1:3]; part,parts=map(int,(sys.argv[3] if len(sys.argv)>3 else '0/1').split('/')); os.makedirs(out,exist_ok=True)
-V={'daniel':'thorsten-medium','victoria':'kerstin-low'}
+V={'daniel':'thorsten-medium','victoria':'kerstin-low','nicola':'eva_k-x_low'}
 d=mdl+'/asr/sherpa-onnx-whisper-small/small-'
 R=sherpa_onnx.OfflineRecognizer.from_whisper(encoder=d+'encoder.int8.onnx',decoder=d+'decoder.int8.onnx',tokens=d+'tokens.txt',language='de',num_threads=1)
 norm=lambda s:re.sub(r'[^a-zäöüß ]','',s.lower().replace('-',' ').replace('é','e').replace('á','a')).strip()
 def hear(x,sr):
     if sr!=16000: x=resample_poly(x,16000,sr).astype(np.float32)
     s=R.create_stream(); s.accept_waveform(16000,np.concatenate([x,np.zeros(8000,np.float32)])); R.decode_stream(s); return s.result.text
-S=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/script.json')); T={}
+S=json.load(open(os.path.dirname(os.path.abspath(__file__))+'/'+(sys.argv[4] if len(sys.argv)>4 else 'script.json'))); T={}
 for i,l in enumerate(S):
     if i%parts!=part: continue
     w=l['who']

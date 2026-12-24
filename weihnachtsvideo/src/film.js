@@ -4,15 +4,15 @@ import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.j
 import f1 from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2';import f2 from '@fontsource/montserrat/files/montserrat-latin-600-normal.woff2';
 import {V,TAU,ss,lerp,clamp,angLerp,hash,wob,glitterU} from './lib.js';
 import {makeHosts,makeJury,makeDancers} from './cast.js';import {buildSet,JURY,rampY} from './set.js';import {buildCrowd} from './crowd.js';
-import {dancer,lane,pathFn,walk,blink} from './dance.js';import LINES from './timeline.json';
+import {dancer,lane,pathFn,walk,blink} from './dance.js';import TL from './timeline.json';let LINES=TL;export const setLines=x=>{LINES=x};
 export const DUR=142.4;const DANCE=16,CUT_H=47.7;
 const line=id=>LINES.find(l=>l.id===id);
 /* --- Mundbewegung --- */
-const talk=(who,t)=>{for(const l of LINES)if(l.who===who&&t>=l.t-.05&&t<l.t+l.d){const i=clamp((t-l.t)*50,0,l.o.length-1.01),k=Math.floor(i),f=i-k;return{on:1,o:lerp(l.o[k],l.o[k+1],f),w:lerp(l.w[k],l.w[k+1],f),l}}return{on:0,o:0,w:0}};
-const speaking=(who,t)=>{let m=0;for(const l of LINES)if(l.who===who)m=Math.max(m,ss(l.t-.45,l.t-.05,t)*(1-ss(l.t+l.d+.05,l.t+l.d+.45,t)));return m};
+export const talk=(who,t)=>{for(const l of LINES)if(l.who===who&&t>=l.t-.05&&t<l.t+l.d){const i=clamp((t-l.t)*50,0,l.o.length-1.01),k=Math.floor(i),f=i-k;return{on:1,o:lerp(l.o[k],l.o[k+1],f),w:lerp(l.w[k],l.w[k+1],f),l}}return{on:0,o:0,w:0}};
+export const speaking=(who,t)=>{let m=0;for(const l of LINES)if(l.who===who)m=Math.max(m,ss(l.t-.45,l.t-.05,t)*(1-ss(l.t+l.d+.05,l.t+l.d+.45,t)));return m};
 /* --- Moderation --- */
 const HP={daniel:[-.60,3.4,.30],victoria:[.60,3.4,-.30]};
-const mixA=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
+export const mixA=(a,b,k)=>a.map((v,i)=>lerp(v,b[i],k));
 function host(f,who,t){const [x,z,yaw0]=HP[who];const D=who==='daniel';const T=talk(who,t),sp=speaking(who,t),ot=speaking(D?'victoria':'daniel',t);const s=D?1:2;
   // Blick: Publikum/Kamera, Partner, Treppe
   const toStage=Math.max(ss(71.0,71.5,t)*(1-ss(72.6,72.7,t)),ss(87.6,88.1,t)*(1-ss(89.6,89.7,t)),ss(103.6,104.1,t)*(1-ss(105.4,105.5,t)));const toJury=ss(116,116.2,t)*(1-ss(119.6,120.2,t));const laugh=ss(61.5,61.8,t)*(1-ss(62.9,63.3,t))+ss(112.7,113,t)*(1-ss(114,114.4,t));
@@ -28,10 +28,10 @@ function host(f,who,t){const [x,z,yaw0]=HP[who];const D=who==='daniel';const T=t
   f.micAim=null;f.pose(p);f.head.updateMatrixWorld(true);const mouth=V(0,-.062,.125).applyMatrix4(f.head.matrixWorld);f.micAim=mouth.lerp(f.C.clone().add(V(0,.30,.55)),1-m);if(f.o.tick)f.o.tick(f,p)}
 /* --- Jury --- */
 const PA=pathFn([[0,-14.75],[0,-9],[0,-2]]);const seatPath=z=>pathFn(z<-1?[[5.4,-5.3],[8.2,-5.0],[9.9,-3.9],[9.98,-2.7],[JURY.seatX,z]]:[[6.4,-5.0],[9.2,-4.6],[10.75,-3.7],[10.9,z-1.1],[10.2,z-.72],[JURY.seatX,z]]);
-const J=[{id:'jorge',t0:72.75,go:74.1,cut:78.5,v:1.28,z:JURY.seats[0],vb:1.3,off:2.7,rate:2.2},{id:'motsi',t0:89.6,go:90.4,cut:94.3,v:1.38,z:JURY.seats[1],vb:1.6,off:4.0,rate:2.25},{id:'llambi',t0:105.4,go:106.4,cut:113.4,v:1.2,z:JURY.seats[2],vb:1.65,off:5.5,rate:1.9}];
+export const J=[{id:'jorge',t0:72.75,go:74.1,cut:78.5,v:1.28,z:JURY.seats[0],vb:1.3,off:2.7,rate:2.2},{id:'motsi',t0:89.6,go:90.4,cut:94.3,v:1.38,z:JURY.seats[1],vb:1.6,off:4.0,rate:2.25},{id:'llambi',t0:105.4,go:106.4,cut:113.4,v:1.2,z:JURY.seats[2],vb:1.65,off:5.5,rate:1.9}];
 for(const j of J){j.pb=seatPath(j.z);j.sit=j.cut+(j.pb.tot-j.off)/j.vb}
-const locW=(r,x,y,z)=>[r.x+Math.cos(r.yaw)*x+Math.sin(r.yaw)*z,y,r.z-Math.sin(r.yaw)*x+Math.cos(r.yaw)*z];
-function jury(f,j,t){const id=j.id;f.root.visible=t>=j.t0;if(!f.root.visible)return;let p;const s={jorge:3,motsi:5,llambi:7}[id];const lines=t>j.sit+.5;
+export const locW=(r,x,y,z)=>[r.x+Math.cos(r.yaw)*x+Math.sin(r.yaw)*z,y,r.z-Math.sin(r.yaw)*x+Math.cos(r.yaw)*z];
+export function jury(f,j,t,tweak){const id=j.id;f.root.visible=t>=j.t0;if(!f.root.visible)return;let p;const s={jorge:3,motsi:5,llambi:7}[id];const lines=t>j.sit+.5;
   if(t<j.cut||t<j.sit){const A=t<j.cut;const R=A?q=>PA.at(Math.max(0,(q-j.go)*j.v-.25*(1-Math.exp(-Math.max(0,q-j.go)*3)))):q=>j.pb.at(j.off+(q-j.cut)*j.vb);
     p=walk(R,t,id==='jorge'?{rate:j.rate,hw:.035,swing:.14,hip:.062}:id==='motsi'?{rate:j.rate,hw:.05,swing:.2,hip:.055}:{rate:j.rate,hw:.085,swing:.17,hip:.012});const n=t*TAU*1.1;const hold=1-ss(j.go-.1,j.go+.5,t);
     if(id==='jorge'){const w=.07*Math.sin(n);const open=mixA([.40,-.30,.12],[.62,.26,.10],Math.max(hold,.55+.45*Math.sin(t*1.7)));p.hL=[open[0],open[1]+w,open[2]];p.hR=[-open[0],open[1]-w,open[2]];p.pL=-.8;p.pR=.8;p.eL=p.eR=.35;p.ch[1]-=.10;p.hd=[.28*Math.sin(t*1.1),-.12,.12*Math.sin(t*1.9)];p.face={smile:1,open:.32,wide:.8,brow:1.1,blink:blink(t,s)};if(!A){const u=ss(.1,.5,t-j.cut)*(1-ss(j.sit-.7,j.sit,t));p.hL=mixA(p.hL,[.30,.42+.03*Math.sin(t*12),.20],u)}}
@@ -45,10 +45,10 @@ function jury(f,j,t){const id=j.id;f.root.visible=t>=j.t0;if(!f.root.visible)ret
     if(id==='motsi'){p.face.smile=1;p.face.open=.18+.22*Math.max(0,Math.sin(t*2.7));p.ch[2]+=.05*Math.sin(t*3.2);if(!clap){const k=Math.max(ss(.8,1.2,a)*(1-ss(2.4,3,a)),ss(115.9,116.2,t)*(1-ss(117.4,117.8,t)));p.hL={w:L,l:[.40,.36+.06*Math.sin(t*10),.16],k:u*(1-k)};p.hR={w:Rr,l:[-.40,.36+.06*Math.sin(t*10+1),.16],k:u*(1-k)}}}
     if(id==='llambi'){p.face={smile:-.2,open:0,angry:.45,brow:-.2,squint:.4,blink:blink(t,s)};p.ch[1]=.02;const k=ss(.9,1.2,a)*(1-ss(2.2,2.6,a));p.hR={w:mixA(Rr,locW(r,-.03,f.C.y-.02,.17),k),l:[-.05,-.05,.17],k:u};p.hd=[look*.6,.06-.10*k,0];const sm=ss(3,3.4,a)*(1-ss(4.6,5.2,a));p.face.smile+=.55*sm;p.face.brow+=1.2*sm;p.face.angry-=.3*sm}
     if(t>127){p.hd[0]=.5*Math.sin(t*.8+s);p.face.brow+=.4}}
-  f.pose(p)}
+  if(tweak)tweak(p,f);f.pose(p)}
 /* --- Kamera --- */
-const spline=(K,t)=>{let i=0;while(i<K.length-2&&K[i+1][0]<=t)i++;const a=K[i],b=K[i+1],h=b[0]-a[0],u=clamp((t-a[0])/h);const P=K[Math.max(0,i-1)],N=K[Math.min(K.length-1,i+2)];const f=(q,j)=>{const m0=i>0?(b[q][j]-P[q][j])/(b[0]-P[0])*h:0,m1=i<K.length-2?(N[q][j]-a[q][j])/(N[0]-a[0])*h:0;const u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[q][j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[q][j]+(u3-u2)*m1};return{p:[0,1,2].map(j=>f(1,j)),l:[0,1,2].map(j=>f(2,j)),f:lerp(a[3],b[3],u*u*(3-2*u))}};
-const seg=(p0,p1,l0,l1,f0,f1)=>Object.assign(u=>{const e=u*.7+.3*u*u*(3-2*u);return{p:mixA(p0,p1,e),l:mixA(l0,l1,e),f:lerp(f0,f1??f0,e)}},{seg:1});
+export const spline=(K,t)=>{let i=0;while(i<K.length-2&&K[i+1][0]<=t)i++;const a=K[i],b=K[i+1],h=b[0]-a[0],u=clamp((t-a[0])/h);const P=K[Math.max(0,i-1)],N=K[Math.min(K.length-1,i+2)];const f=(q,j)=>{const m0=i>0?(b[q][j]-P[q][j])/(b[0]-P[0])*h:0,m1=i<K.length-2?(N[q][j]-a[q][j])/(N[0]-a[0])*h:0;const u2=u*u,u3=u2*u;return(2*u3-3*u2+1)*a[q][j]+(u3-2*u2+u)*m0+(-2*u3+3*u2)*b[q][j]+(u3-u2)*m1};return{p:[0,1,2].map(j=>f(1,j)),l:[0,1,2].map(j=>f(2,j)),f:lerp(a[3],b[3],u*u*(3-2*u))}};
+export const seg=(p0,p1,l0,l1,f0,f1)=>Object.assign(u=>{const e=u*.7+.3*u*u*(3-2*u);return{p:mixA(p0,p1,e),l:mixA(l0,l1,e),f:lerp(f0,f1??f0,e)}},{seg:1});
 const FLY=[[0,[0,7.5,15.2],[0,4.0,-12],50],[3.4,[.6,6.2,12.2],[0,3.0,-9],50],[6,[-3.4,3.5,8.0],[-8.5,1.7,5.2],52],[8.4,[-7.0,2.7,3.0],[-10.5,1.9,-1.5],54],[10.8,[-5.9,3.0,-4.6],[-1,2.6,-8.5],54],[12.9,[.2,3.5,-7.8],[1.2,1.3,3],54],[14.7,[5.5,2.4,-3.6],[1.2,1.2,2.4],50],[16,[6.6,1.7,2.6],[0,1.1,1.2],46]];
 const b2t=b=>DANCE+b/2;const PAN0=127.0;
 const SHOTS=[[0,t=>spline(FLY,t)],
@@ -66,8 +66,8 @@ const SHOTS=[[0,t=>spline(FLY,t)],
 function stair(t,k){const j=J[k];const q=PA.at(Math.max(0,(t-j.go)*j.v));const y=rampY(q.x,q.z);const u=clamp((t-j.t0)/(j.cut-j.t0>6?5.2:j.cut-j.t0));const sd=k===1?1:-1;const w=1-ss(0,.5,u);return{p:[sd*lerp(2.6,1.5,u),lerp(1.3,1.45,u),lerp(-4.6,-2.4,u)],l:[0,lerp(y+1.02,y+2.1,w*.9),q.z],f:lerp(40,46,w)}}
 function desk(t,k){const j=J[k];const u=clamp((t-j.cut)/4);return{p:mixA([[4.3,4.7,4.7][k],[2.75,1.7,1.7][k],[-1.2,2.2,2.7][k]],[[5.4,5.6,5.6][k],[1.9,1.72,1.72][k],[-.5,1.6,2.4][k]],u),l:mixA([9.7,1.2,[-3.2,-2.0,-1.0][k]],[9.9,1.36,[-1.7,-.35,1.1][k]],ss(0,1,u)),f:lerp(36,[24,26,26][k],u)}}
 /* --- Aufbau --- */
-let R,scene,cam,vcam,S,crowd,H,JU,D,L,rt,post,ctx,out,W0,H0;
-async function init(w,h){W0=w;H0=h;for(const [n,u] of[['Great Vibes',f1],['Montserrat',f2]]){const f=new FontFace(n,`url(${u})`);await f.load();document.fonts.add(f)}
+export let R,scene,cam,vcam,S,crowd,H,JU,D,L,rt,post,ctx,out,W0,H0;
+export async function init(w,h){W0=w;H0=h;for(const [n,u] of[['Great Vibes',f1],['Montserrat',f2]]){const f=new FontFace(n,`url(${u})`);await f.load();document.fonts.add(f)}
   R=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true,powerPreference:'high-performance'});R.setSize(w,h,false);R.shadowMap.enabled=true;R.shadowMap.type=THREE.PCFSoftShadowMap;R.toneMapping=THREE.NoToneMapping;R.outputColorSpace=THREE.LinearSRGBColorSpace;
   scene=new THREE.Scene();scene.background=new THREE.Color(0x050410);scene.fog=new THREE.Fog(0x140a26,14,46);const pm=new THREE.PMREMGenerator(R);scene.environment=pm.fromScene(new RoomEnvironment(),.04).texture;scene.environmentIntensity=.30;
   S=buildSet(scene);crowd=buildCrowd(scene);H=makeHosts();JU=makeJury();D=makeDancers();for(const f of[...Object.values(H),...Object.values(JU),...D])scene.add(f.root);
@@ -86,9 +86,12 @@ function crowdState(t){const beat=(t-DANCE)*2;const c={clap:0,cheer:0,beat,sync:
 /* --- Bauchbinden & Titel --- */
 const LT=[[49.2,53.3,'Daniel Hartwich  &  Victoria Swarovski','MODERATION'],[74.6,78.2,'Jorge González','JURY  ·  DER PARADIESVOGEL'],[90.9,94.1,'Motsi Mabuse','JURY  ·  DAS TEMPERAMENTBÜNDEL'],[107.0,110.2,'Joachim Llambi','JURY  ·  DER PERFEKTIONIST']];
 function overlay(t){const k=H0/720;ctx.save();ctx.scale(k,k);const w=W0/k;
-  const a=ss(.7,1.7,t)*(1-ss(4.3,5.2,t));if(a>0){ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#fff3d2';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=22;ctx.font='122px "Great Vibes"';ctx.fillText('Winterglanz',w/2,588);ctx.font='600 21px Montserrat';ctx.shadowBlur=10;const s='DIE GROSSE WEIHNACHTSGALA DES TANZES'.split('').join('\u200a');ctx.letterSpacing='5px';ctx.fillText(s,w/2,634);ctx.letterSpacing='0px'}
+  const a=ss(.7,1.7,t)*(1-ss(4.3,5.2,t));if(a>0){ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#fff3d2';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=22;ctx.font='122px "Great Vibes"';ctx.fillText('Winterglanz',w/2,588);ctx.font='600 21px Montserrat';ctx.shadowBlur=10;const s='DIE GROSSE WEIHNACHTSGALA DES TANZES'.split('').join('\u200a');ctx.letterSpacing='5px';ctx.fillText(s,w/2,634);ctx.letterSpacing='0px'}ctx.restore();lowerThirds(t,LT)}
+export function lowerThirds(t,LT){const k=H0/720;ctx.save();ctx.scale(k,k);
   for(const [t0,t1,n,r] of LT){const u=ss(t0,t0+.55,t)*(1-ss(t1-.4,t1,t));if(u<=0)continue;ctx.shadowBlur=0;ctx.globalAlpha=u;ctx.textAlign='left';ctx.font='46px "Great Vibes"';const tw=Math.max(ctx.measureText(n).width,(ctx.font='600 14px Montserrat',ctx.letterSpacing='2px',ctx.measureText(r).width))+74;ctx.letterSpacing='0px';const x=64-28*(1-u),y=586;const g=ctx.createLinearGradient(x,0,x+tw+40,0);g.addColorStop(0,'rgba(110,8,28,.94)');g.addColorStop(.8,'rgba(60,8,40,.88)');g.addColorStop(1,'rgba(40,8,48,0)');ctx.save();ctx.beginPath();ctx.rect(x,y-8,(tw+40)*u,98);ctx.clip();ctx.fillStyle=g;ctx.fillRect(x,y,tw+40,90);ctx.fillStyle='#e9bd62';ctx.fillRect(x,y,5,90);ctx.fillRect(x,y+88,(tw+40)*.9,2);ctx.fillStyle='#fff6df';ctx.font='46px "Great Vibes"';ctx.fillText(n,x+28,y+44);ctx.font='600 14px Montserrat';ctx.letterSpacing='2px';ctx.fillStyle='#f0cd84';ctx.fillText(r,x+30,y+76);ctx.restore();ctx.letterSpacing='0px'}ctx.restore()}
-function draw(t){let i=0;while(i<SHOTS.length-1&&SHOTS[i+1][0]<=t+1e-6)i++;const [s0,fn]=SHOTS[i],s1=i<SHOTS.length-1?SHOTS[i+1][0]:DUR;const c=fn.seg?fn(clamp((t-s0)/(s1-s0))):fn(t);const hh=.004;cam.position.set(c.p[0]+hh*wob(t*.9,1),c.p[1]+hh*wob(t*.8,2),c.p[2]);cam.fov=c.f;cam.up.set(0,1,0);cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true);
+export function setCam(c,t){const hh=.004;cam.position.set(c.p[0]+hh*wob(t*.9,1),c.p[1]+hh*wob(t*.8,2),c.p[2]);cam.fov=c.f;cam.up.set(0,1,0);cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+export const pick=(SHOTS,DUR,t)=>{let i=0;while(i<SHOTS.length-1&&SHOTS[i+1][0]<=t+1e-6)i++;const [s0,fn]=SHOTS[i],s1=i<SHOTS.length-1?SHOTS[i+1][0]:DUR;const c=fn.seg?fn(clamp((t-s0)/(s1-s0))):fn(t);return c};
+function draw(t){const c=pick(SHOTS,DUR,t);setCam(c,t);
   glitterU.t.value=t;const b=(t-DANCE)*2;S.update(t,b);S.wreath.visible=!c.top;S.confetti(t-b2t(56));S.snowObj.visible=true;S.snow.uniforms.h.value=H0;S.snow.uniforms.k.value=c.f<33?.75:1;
   const dance=t<CUT_H,pan=t>=PAN0+.65;const cs=crowdState(t);D.forEach((f,k)=>{f.root.visible=!pan;if(pan)return;f.pose(dance?dancer(k,b,t):lane(k,t,{clap:cs.clap>.1,beat:t*1.7+k*.13,look:t>78.5&&t<82.7||t>94.3&&t<98.2?[9,0,0]:(cs.look||[0,0,3.4]),up:t<48.2?0:0}))});
   const hv=!dance&&!pan;for(const n in H){H[n].root.visible=hv;if(hv)host(H[n],n,t)}J.forEach(j=>jury(JU[j.id],j,t));
@@ -96,10 +99,12 @@ function draw(t){let i=0;while(i<SHOTS.length-1&&SHOTS[i+1][0]<=t+1e-6)i++;const
   const show=dance||(t>72.6&&t<82.7)||(t>89.5&&t<98.2)||(t>105.3&&t<110.4);const pre=1-ss(15.4,16.05,t);const bk=Math.exp(-2.2*(((b%2)+2)%2)*.5);L.key.intensity=lerp(330,190,dance?pre:0);L.key.target.position.set(c.top?0:(t>=113.4&&t<117.9?6:0),0,dance?.4:(show?-6:1.5));L.key.position.set(2.5,9.4,dance?11:(show?6:12.5));L.key.angle=.74;if(!dance&&!show){L.key.intensity=290}if(t>=78.5&&t<82.7||t>=94.3&&t<98.2||t>=113.4&&t<117.9){L.key.position.set(0,8.5,3.5);L.key.target.position.set(9.8,0,-1);L.key.intensity=250}L.rim.intensity=dance?210:190;L.rim.target.position.set(0,0,dance?1:2.5);L.mid.intensity=pan?62:(t<16?46:26);
   const hue=dance&&t>16?[.94,.62,.12,.56][Math.floor(b/8)%4<0?0:Math.floor(b/8)%4]:.93;L.wash.color.setHSL(hue,.9,.6);L.wash.intensity=dance&&t>16?70+60*bk:30;L.wash.target.position.set(1,0,0);
   S.beams.forEach((m,k)=>{const sp=dance?1.1:.35;m.rotation.set(.45*Math.sin(t*sp+k*1.3)-.2*Math.cos(k),0,.5*Math.cos(t*sp*.8+k*2.1));m.material.uniforms.c.value.setHSL(dance?[.95,.12,.58,.09,.62][(k+Math.floor(Math.max(0,b)/8))%5]:[.10,.60][k%2],.8,.62);m.material.uniforms.k.value=(dance?.40+.35*bk*(t>16?1:0):.22)*(c.top?.0:1)*(pan?.35:1)});
-  crowd.update(cam,t,cs);
+  crowd.update(cam,t,cs);present(c,t,pan,pan?1.12:1.0,ss(0,.7,t)*(1-ss(DUR-1.1,DUR-.15,t)));overlay(t)}
+/* Spiegelung, Hauptbild, Nachbearbeitung */
+export function present(c,t,pan,ex,fade){
   // Spiegelung im Parkett
   const cp=cam.position;vcam.position.set(cp.x,-cp.y,cp.z);vcam.up.set(0,-1,0);vcam.fov=cam.fov;vcam.lookAt(c.l[0],-c.l[1],c.l[2]);vcam.updateProjectionMatrix();vcam.updateMatrixWorld(true);S.reflU.uVP.value.multiplyMatrices(vcam.projectionMatrix,vcam.matrixWorldInverse);
   const vis=[...crowd.meshes,...S.floor,S.snowObj,...S.beams];const sv=vis.map(m=>m.visible);vis.forEach(m=>m.visible=false);R.setRenderTarget(S.refl);R.clear();if(!pan)R.render(scene,vcam);vis.forEach((m,k)=>m.visible=sv[k]);const au=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=pan;R.setRenderTarget(rt);R.clear();R.render(scene,cam);R.shadowMap.autoUpdate=true;
-  post(pan?1.12:1.0,ss(0,.7,t)*(1-ss(DUR-1.1,DUR-.15,t)),t);ctx.globalAlpha=1;ctx.drawImage(R.domElement,0,0);overlay(t)}
+  post(ex,fade,t);ctx.globalAlpha=1;ctx.drawImage(R.domElement,0,0)}
 window.init=init;window.draw=draw;window.DUR=DUR;window.shot=async(w,h,t,q=.92)=>{if(!R)await init(w,h);draw(t);return out.toDataURL('image/jpeg',q)};
 window.grab=async(t,q)=>{draw(t);const b=await new Promise(z=>out.toBlob(z,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};

@@ -162,7 +162,12 @@ export class Figure{
         let w=lerp(w0,.168*k,hipB),d=lerp(d0,.135*k,hipB);const sn=Math.sin(a),cn=Math.cos(a);let r=1/Math.sqrt((sn/w)**2+(cn/d)**2);r+=fl*L*Math.pow(t,s.pow??1.25);
         for(const q of cs)if(q[2]<.1){const dx=q[0]-c.x,dz=q[1]-c.z;const pr=dx*dv.x+dz*dv.z,pp=Math.abs(-dx*dv.z+dz*dv.x);if(pp<.16){const need=pr+(s.pad??.095)*k*Math.sqrt(1-(pp/.16)**2)+.012;if(need>r)r=lerp(r,need,.96*ss(0,.4,t))}}
         r+=fa*Math.pow(t,1.4)*(.4+fl)*L*(Math.sin(a*nf+(p.x+p.z)*1.2)*.5+Math.sin(a*(nf*2-1)+1.3)*.22);t3.copy(dv).multiplyScalar(Math.max(.03,r));const wave=s.hem?s.hem(a,t):0;g.set(i,j,c.x+t3.x,Math.max(c.y+wave*t,(p.y||0)+.012),c.z+t3.z)}}
-    g.done(1)}
+    if(p.sit>0)this.lap(p,st,right,p.sit);g.done(1)}
+  /* Rock im Sitzen: Schlauch entlang der Oberschenkel, der über die Knie fällt */
+  lap(p,st,right,k){const g=this.skirt,H=this.hipj[0].clone().lerp(this.hipj[1],.5),K=this.kn[0].clone().lerp(this.kn[1],.5),A=this.an[0].clone().lerp(this.an[1],.5);const kn=Math.hypot(this.kn[0].x-this.kn[1].x,this.kn[0].z-this.kn[1].z)/2;const T1=K.clone().sub(H).normalize(),T2=A.clone().sub(K).normalize(),up=V(),T=V(),c=V(),e=V();const n=g.nv-1;
+    for(let j=0;j<=n;j++){const t=j/n,b=ss(.42,.78,t);if(t<.12)c.copy(st).lerp(H,t/.12);else if(t<.62)c.copy(H).lerp(K,(t-.12)/.5);else c.copy(K).addScaledVector(T2,(t-.62)/.38*.30);T.copy(T1).lerp(T2,b).normalize();if(t<.12)T.lerp(V(0,-1,0),1-t/.12).normalize();up.crossVectors(T,right).normalize();
+      const w=lerp(.135,kn+.092,ss(0,.35,t))+.012*b,d=lerp(.105,.098,ss(0,.3,t))+.012*b;
+      for(let i=0;i<=g.nu;i++){const a=i/g.nu*TAU,f=1+.05*ss(.6,1,t)*Math.sin(a*9);const cs=-Math.cos(a);e.copy(c).addScaledVector(right,-Math.sin(a)*w*f).addScaledVector(up,cs*d*f);const q=((g.nu+1)*j+i)*3,P=g.p;g.set(i,j,lerp(P[q],e.x,k),lerp(P[q+1],e.y,k),lerp(P[q+2],e.z,k))}}}
   doLocks(p,hc,hq){const g=this.locks,l=this.o.long,hs=this.o.headScale??1.12;const om=p.spin||0;const c=V();const S=this.head.shape;q0.copy(hq);
     for(let i=0;i<=g.nu;i++){const u=i/g.nu,a=lerp(-l.span,l.span,u);const rr=1+.02*Math.sin(u*40);t3.set(Math.sin(a)*S.W*1.13*rr,.035*Math.cos(a*.9),-Math.cos(a)*S.D*1.12*rr).multiplyScalar(hs).applyQuaternion(hq);const top=c.copy(hc).add(t3).clone();
       const out=V(Math.sin(a),0,-Math.cos(a)).applyQuaternion(this.qc);const len=l.len*(1-.12*Math.abs(Math.sin(u*9)))*(1-.12*Math.pow(Math.abs(a/l.span),4));

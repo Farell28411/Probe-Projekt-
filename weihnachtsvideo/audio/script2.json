@@ -1,0 +1,14 @@
+[
+ {"id": "n1", "who": "nicola", "t": 1.9, "text": ["Hier! Hier drüben! Ich mache mit!", "Hier bin ich! Ich mache mit!", "Hallo! Hier drüben! Ich will mitmachen!"]},
+ {"id": "v1", "who": "victoria", "t": 5.5, "text": ["Da vorne! Wir haben eine Freiwillige!", "Schau mal, da vorne! Wir haben eine Freiwillige!"]},
+ {"id": "d1", "who": "daniel", "t": 8.1, "text": "Das ging ja schnell! Komm, Viktoria, die holen wir ab."},
+ {"id": "v2", "who": "victoria", "t": 14.6, "text": "Komm mit, wir begleiten dich auf die Tanzfläche!"},
+ {"id": "v3", "who": "victoria", "t": 25.6, "text": "Herzlich willkommen! Verrätst du uns, wer du bist?"},
+ {"id": "n2", "who": "nicola", "t": 29.4, "text": "Hallo! Ich bin Nicola, und ich komme aus Weimar!"},
+ {"id": "n3", "who": "nicola", "t": 34.2, "text": ["Ich bin der größte Lets Dänz Fän überhaupt!", "Ich bin der größte [[lɛts dˈɛns fˈɛn]] überhaupt!"], "ref": ["Ich bin der größte Let's Dance Fan überhaupt"], "show": "Ich bin der größte Let's-Dance-Fan überhaupt!"},
+ {"id": "n4", "who": "nicola", "t": 37.4, "text": "Und ich freue mich riesig, hier zu sein!"},
+ {"id": "d2", "who": "daniel", "t": 43.0, "text": ["Der größte [[fˈɛn]] überhaupt? Oh, das ist eine steile Behauptung, Nicola!", "Der allergrößte [[fˈɛn]]? Oh, das ist eine steile Behauptung, Nicola!"], "ref": ["Der größte Fan überhaupt? Oh, das ist eine steile Behauptung, Nicola", "Der allergrößte Fan? Oh, das ist eine steile Behauptung, Nicola"], "show": "Der größte Fan überhaupt? Oh, das ist eine steile Behauptung, Nicola!"},
+ {"id": "d3", "who": "daniel", "t": 47.4, "text": ["Das darfst du jetzt unter Beweis stellen, hier, in unserem Quiz!", "Das darfst du uns jetzt unter Beweis stellen, und zwar in unserem Quiz!"]},
+ {"id": "d4", "who": "daniel", "t": 51.3, "text": ["Aber Vorsicht: Herr Lambi passt ganz genau auf!", "Aber Vorsicht! Herr Lambi schaut ganz genau hin!"], "ref": ["Aber Vorsicht, Herr Lambi passt ganz genau auf", "Aber Vorsicht, Herr Lambi schaut ganz genau hin"], "show": "Aber Vorsicht: Herr Llambi passt ganz genau auf!"},
+ {"id": "v4", "who": "victoria", "t": 57.0, "text": ["Bühne frei, für das große Quiz!", "Und jetzt: Bühne frei, für das große Quiz!"]}
+]

@@ -1,8 +1,8 @@
 """Komponiert die Originalmusik (kein Fremdmaterial) als MIDI, rendert sie mit FluidSynth und mischt Sprache, Applaus und Effekte.
-Aufruf: music.py <wav-ordner der sprache> <arbeitsordner> <ausgabe.wav>"""
+Aufruf: music.py <wav-ordner der sprache> <arbeitsordner> <ausgabe.wav> [1|2]   (Nummer des Films)"""
 import sys,os,json,subprocess,random,numpy as np,soundfile as sf,mido
 from scipy.signal import butter,sosfilt,fftconvolve,resample_poly
-vox,wd,outf=sys.argv[1:4]; os.makedirs(wd,exist_ok=True); SR=44100; DUR=142.4; here=os.path.dirname(os.path.abspath(__file__)); rnd=random.Random(4); rng=np.random.default_rng(5)
+vox,wd,outf=sys.argv[1:4]; FILM=int((sys.argv+['1'])[4]) if len(sys.argv)>4 else 1; os.makedirs(wd,exist_ok=True); SR=44100; DUR=142.4 if FILM==1 else 70.0; here=os.path.dirname(os.path.abspath(__file__)); rnd=random.Random(4); rng=np.random.default_rng(5)
 SF='/usr/share/sounds/sf2/FluidR3_GM.sf2'; TPB=480; BPM=120
 N={'C':0,'Db':1,'D':2,'Eb':3,'E':4,'F':5,'Gb':6,'G':7,'Ab':8,'A':9,'Bb':10,'B':11}
 def chord(s):
@@ -126,6 +126,35 @@ def outro():
         for y in q: s.n(3,b,60+(r+y)%12,2,30+k*3)
     m=[(None,.5),(81,.5),(77,.5),(74,.5),(None,2),(None,.5),(82,.5),(77,.5),(74,.5),(None,2),(None,.5),(82,.5),(79,.5),(74,.5),(None,2),(None,.5),(81,.5),(76,.5),(73,.5),(None,2),(None,.5),(81,.5),(77,.5),(74,.5),(86,2),(None,.5),(82,.5),(77,.5),(74,.5),(86,2),(82,1),(86,1),(88,1),(91,1)]; [s.n(4,b,p,d,92) for b,p,d in _seq(m,0)]
     stab(s,28,'F6',2.5,112); [s.n(4,28+i*.1,p,2,100) for i,p in enumerate([77,81,84,89])]; [s.n(10,28+i*.08,p,2,96) for i,p in enumerate([65,69,72,77,81,84])]; return s.render('outro',118)
+def walkon():
+    """Film 2: Showthema auf dem Weg zur Tanzfläche"""
+    s=Song(); setup(s); drums(s,0,6,.95); comp(s,0,A8[:12],.95); mel(s,2,0,M1[:36],98); mel(s,4,0,M1[:36],62,12); mel(s,6,0,M1[:36],70,-12)
+    for i in range(12): s.n(9,24.5+i*.125,38,.1,50+i*5)
+    s.n(1,24,41,.9,96); stab(s,26,'F6',1.6,116); [s.n(4,26+i*.1,p,2,92) for i,p in enumerate([77,81,84,89])]; return s.render('walkon')
+def suspense(beats):
+    """Film 2: leise Erwartung zu Beginn"""
+    s=Song(); setup(s); s.prog(12,45,108,64,70); c=['Dm','Bb','Gm7','A7']
+    for k in range(beats//2):
+        r,q=chord(c[k%4]); b=k*2
+        for i in range(4): s.n(12,b+i*.5,48+(r+q[i%len(q)])%12,.2,80 if i==0 else 60); s.n(9,b+i*.5,83,.1,40 if i%2==0 else 24)
+        for y in q: s.n(3,b,60+(r+y)%12,2,44)
+    return s.render('suspense',118)
+def rimshot():
+    s=Song(); setup(s); s.n(9,0,38,.1,108); s.n(9,.33,45,.1,112); s.n(9,.75,49,1.2,112); s.n(9,.75,36,.2,112); return s.render('rim',126)
+def quiz():
+    """Film 2: Trommelwirbel, Fanfare und kurze Quiz-Erkennungsmelodie"""
+    s=Song(); setup(s)
+    for i in range(64): s.n(9,i*.125,38,.1,26+i*1.3)
+    for i in range(32): s.n(11,i*.25,41 if i<16 else 43,.3,40+i*2.2)
+    for k,x in enumerate(['Dm','Bb','Gm7','C7']):
+        r,q=chord(x)
+        for y in q: s.n(3,k*2,60+(r+y)%12,2.05,56+k*14); s.n(3,k*2,72+(r+y)%12,2.05,40+k*14)
+    [s.n(10,6+i*.125,p,.5,64+i*3) for i,p in enumerate([60,64,67,70,72,76,79,82,84,88,91,94,96,100,103,106])]
+    o=8; stab(s,o,'F6',.6,124); s.n(9,o,57,3,116); s.n(11,o,41,1,120); drums(s,o,3,.95); comp(s,o,['F6','D7','Gm7','C7','F6','D7'],.95)
+    f=[(None,1),(77,.5),(81,.5),(84,1),(81,.5),(84,.5),(86,1.5),(84,.5),(82,1),(79,1),(77,.5),(81,.5),(84,1),(86,.5),(84,.5),(81,1)]; mel(s,5,o,f,108,0,[-5]); mel(s,2,o,f,100,-12); mel(s,4,o,f,84,12)
+    s.n(1,o+12,43,.9,96); s.n(1,o+13,36,.9,96); [s.n(3,o+12,p,1.9,70) for p in (70,74,77,76)]
+    for i in range(8): s.n(9,o+13+i*.125,38,.1,60+i*6)
+    stab(s,o+14,'F6',2.4,122); [s.n(4,o+14+i*.09,p,2,96) for i,p in enumerate([77,81,84,89,93])]; [s.n(10,o+14+i*.07,p,2,92) for i,p in enumerate([65,69,72,77,81,84,89])]; return s.render('quiz')
 # ---------- Mischung ----------
 n=int(DUR*SR); mus=np.zeros((n,2)); fx=np.zeros((n,2)); vo=np.zeros((n,2))
 def put(dst,x,t,g=1,fi=0,end=None,fo=.5):
@@ -136,11 +165,16 @@ def put(dst,x,t,g=1,fi=0,end=None,fo=.5):
     a=int(t*SR); L=min(len(x),n-a); dst[a:a+L]+=x[:L]
 bp=lambda lo,hi:butter(2,[lo,hi],'band',fs=SR,output='sos')
 def norm(x,r=.12): return x*r/np.sqrt((x**2).mean()+1e-12)
-main=main_song(); main=norm(main[:int(48*SR)],.135); put(mus,main,0,1,.4,48.0,1.6)
-put(mus,norm(sting('st1','C7'),.10),72.0,.9,0,74.0,.7); put(mus,norm(bed('jorge',36,'jorge',122),.105),73.0,1,.05,83.2,1.2)
-put(mus,norm(sting('st2','G7'),.10),88.85,.9,0,90.6,.7); put(mus,norm(bed('motsi',36,'motsi',126),.10),89.7,1,.05,98.7,1.2)
-put(mus,norm(sting('st3','A7'),.10),104.7,.9,0,106.4,.7); put(mus,norm(bed('llambi',36,'llambi',112),.105),105.5,1,.05,118.0,1.4)
-put(mus,norm(outro(),.10),127.75,1,.3,142.2,.9)
+if FILM==1:
+    main=main_song(); main=norm(main[:int(48*SR)],.135); put(mus,main,0,1,.4,48.0,1.6)
+    put(mus,norm(sting('st1','C7'),.10),72.0,.9,0,74.0,.7); put(mus,norm(bed('jorge',36,'jorge',122),.105),73.0,1,.05,83.2,1.2)
+    put(mus,norm(sting('st2','G7'),.10),88.85,.9,0,90.6,.7); put(mus,norm(bed('motsi',36,'motsi',126),.10),89.7,1,.05,98.7,1.2)
+    put(mus,norm(sting('st3','A7'),.10),104.7,.9,0,106.4,.7); put(mus,norm(bed('llambi',36,'llambi',112),.105),105.5,1,.05,118.0,1.4)
+    put(mus,norm(outro(),.10),127.75,1,.3,142.2,.9)
+else:
+    put(mus,norm(suspense(12),.075),0,1,.3,5.5,.5); put(mus,norm(walkon(),.115),12.0,1,.1,27.0,1.0)
+    put(mus,norm(bed('llambi',8,'llambi',112),.09),54.0,1,.02,55.75,.25); put(mus,norm(rimshot(),.10),55.85,1)
+    put(mus,norm(quiz(),.105),57.9,1,.3)
 # Applaus: viele einzelne Klatscher
 def clap_bank():
     B=[]
@@ -167,16 +201,21 @@ ir=rng.normal(size=(int(1.5*SR),2))*np.exp(-np.arange(int(1.5*SR))/SR/.32)[:,Non
 rev=lambda x,w:(1-w)*x+w*np.stack([fftconvolve(x[:,i],ir[:,i])[:len(x)] for i in (0,1)],1)
 def ap(t,L,g,people=110,ch=0,**k): x=norm(applause(L,people,**k),.07)*g; put(fx,rev(x,.35),t); 
 def cz(t,L,g,v=26): put(fx,rev(norm(cheer(L,v),.05)*g,.5),t)
-ap(0,16.2,.34,70,sync=1.0,rise=3,fall=.3); ap(16.5,27.4,.30,60,sync=1.0,rise=1,fall=.4); cz(15.9,2.4,.7); cz(31.9,2.2,.45); cz(41.0,2.4,.55)
-ap(43.8,5.3,.80,170,rise=.35,fall=1.6); cz(43.9,3.4,.85,36); ap(52.9,1.4,.4,50,rise=.2,fall=.6); ap(56.3,1.3,.3,45,rise=.2,fall=.6)
-ap(72.7,10.1,.8,130,rise=.5,fall=1.6); cz(72.9,2.8,1.1,32); cz(79.4,2.2,.6); ap(89.3,9.0,.85,130,rise=.5,fall=1.6); cz(89.6,2.8,1.15,34); cz(95.2,2.0,.6); ap(105.2,12.5,.72,120,rise=.5,fall=1.6); cz(105.6,2.0,.5,18); 
+if FILM==1:
+    ap(0,16.2,.34,70,sync=1.0,rise=3,fall=.3); ap(16.5,27.4,.30,60,sync=1.0,rise=1,fall=.4); cz(15.9,2.4,.7); cz(31.9,2.2,.45); cz(41.0,2.4,.55)
+    ap(43.8,5.3,.80,170,rise=.35,fall=1.6); cz(43.9,3.4,.85,36); ap(52.9,1.4,.4,50,rise=.2,fall=.6); ap(56.3,1.3,.3,45,rise=.2,fall=.6)
+    ap(72.7,10.1,.8,130,rise=.5,fall=1.6); cz(72.9,2.8,1.1,32); cz(79.4,2.2,.6); ap(89.3,9.0,.85,130,rise=.5,fall=1.6); cz(89.6,2.8,1.15,34); cz(95.2,2.0,.6); ap(105.2,12.5,.72,120,rise=.5,fall=1.6); cz(105.6,2.0,.5,18); 
+else:
+    cz(1.4,1.6,.35,10); ap(5.1,1.2,.20,50,rise=.2,fall=.9); ap(7.75,1.6,.30,60,rise=.2,fall=1.0); ap(14.4,11.2,.72,150,rise=.8,fall=1.6); cz(15.2,2.4,.8); cz(20.0,2.2,.6); cz(23.4,1.8,.5)
+    ap(33.5,1.3,.36,60,rise=.15,fall=.7); cz(33.5,1.1,.3,10); cz(36.9,1.0,.28,8); ap(40.3,2.8,.85,160,rise=.3,fall=1.1); cz(40.4,2.2,.9,32)
+    ap(47.0,.9,.22,30,rise=.1,fall=.5); ap(56.1,1.5,.45,70,rise=.15,fall=.8); cz(56.1,1.0,.3,10); ap(59.4,8.2,.75,150,rise=.8,fall=2.2); cz(61.8,2.8,1.0,34)
 def tone(f,d,a=.2): t=np.arange(int(d*SR))/SR; return a*np.sin(2*np.pi*f*t)*np.exp(-t/(d*.25))
-for t0 in (.75,1.05,1.3): [put(fx,tone(f*2,1.2,.035),t0+i*.05) for i,f in enumerate((1318,1568,2093,2637))]
+for t0 in (.75,1.05,1.3) if FILM==1 else (61.95,62.25,62.5): [put(fx,tone(f*2,1.2,.035),t0+i*.05) for i,f in enumerate((1318,1568,2093,2637))]
 air=sosfilt(bp(200,1400),rng.normal(size=(n,2)),axis=0); fx+=air/np.sqrt((air**2).mean())*.0035      # Saalrauschen
-w=rng.normal(size=(int(1.4*SR),2))*np.hanning(int(1.4*SR))[:,None]; put(fx,norm(sosfilt(bp(900,5000),w,axis=0),.05),43.6)
+w=rng.normal(size=(int(1.4*SR),2))*np.hanning(int(1.4*SR))[:,None]; put(fx,norm(sosfilt(bp(900,5000),w,axis=0),.05),43.6 if FILM==1 else 61.2)
 # Sprache
-pan={'daniel':.44,'victoria':.56}; act=np.zeros(n)
-for l in json.load(open(here+'/../src/timeline.json')):
+pan={'daniel':.44,'victoria':.56,'nicola':.5}; act=np.zeros(n)
+for l in json.load(open(here+'/../src/'+('timeline.json' if FILM==1 else 'timeline2.json'))):
     x,sr=sf.read(f"{vox}/{l['id']}.wav"); x=resample_poly(x,SR,sr) if SR%sr else resample_poly(x,SR//sr,1); x=sosfilt(butter(2,85,'high',fs=SR,output='sos'),x)
     x=x+.35*sosfilt(bp(2200,5500),x); e=np.sqrt(np.convolve(x**2,np.ones(882)/882,'same'))+1e-4; x=x*(np.maximum(e,.03)/.12)**-.35; x=x/np.sqrt((x[np.abs(x)>.02]**2).mean())*.17
     p=pan[l['who']]; y=np.stack([x*np.sqrt(1-p),x*np.sqrt(p)],1)*1.35; y=np.concatenate([y,np.zeros((SR,2))]); y=rev(y,.0)+.10*np.stack([fftconvolve(y[:,i],ir[:,i])[:len(y)] for i in (0,1)],1); put(vo,y,l['t']); a=int((l['t']-.15)*SR); act[a:int((l['t']+l['d']+.2)*SR)]=1
@@ -184,4 +223,5 @@ k=int(.25*SR); duck=np.clip(fftconvolve(act,np.hanning(k)/np.hanning(k).sum(),'s
 mix=mus*(1-.72*duck)+fx*(1-.70*duck)+vo; f=np.ones(n); f[-int(.8*SR):]=np.linspace(1,0,int(.8*SR)); mix*=f[:,None]
 pk=np.abs(mix).max(); mix=np.tanh(mix*1.55)/np.tanh(1.55*max(1,pk))*.93 if pk>0 else mix; sf.write(outf,mix,SR,subtype='PCM_16')
 rm=lambda x,a,b:20*np.log10(np.sqrt((x[int(a*SR):int(b*SR)]**2).mean())+1e-9)
-print('Spitze vor Begrenzung %.2f'%pk); [print(f'{nm:14} {rm(mix,a,b):6.1f} dB') for nm,a,b in [('Flug',2,15),('Tanz',17,43),('Applaus',44.5,47),('Begrüßung',48.5,53),('Jorge',74,79),('Motsi',90.5,95),('Llambi',107,110),('Frage',123.2,126),('Schwenk',129,140)]]
+print('Spitze vor Begrenzung %.2f'%pk); [print(f'{nm:14} {rm(mix,a,b):6.1f} dB') for nm,a,b in [('Flug',2,15),('Tanz',17,43),('Applaus',44.5,47),('Begrüßung',48.5,53),('Jorge',74,79),('Motsi',90.5,95),('Llambi',107,110),('Frage',123.2,126),('Schwenk',129,140)] if FILM==1]
+if FILM==2: [print(f'{nm:14} {rm(mix,a,b):6.1f} dB') for nm,a,b in [('Beginn',.5,1.8),('Nicola ruft',2,5),('Begleitung',18.5,25),('Vorstellung',29.5,33),('Daniel',43,51),('Llambi',54,55.7),('Fanfare',62,68),('Schluss',69,70)]]

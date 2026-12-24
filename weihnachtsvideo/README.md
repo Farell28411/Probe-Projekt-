@@ -1,13 +1,16 @@
-# Winterglanz – Weihnachts-Tanzgala (Animationsfilm)
+# Winterglanz – Weihnachts-Tanzgala (Animationsfilm in zwei Teilen)
 
-`winterglanz_klein.mp4` – 2:22 Minuten, 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassung (94 MB) liegt wegen
-ihrer Größe nicht im Repository; sie lässt sich mit den Schritten unten neu erzeugen.
+- Teil 1: `winterglanz_klein.mp4` – 2:22 Minuten, Kamerafahrt bis zur Quizfrage
+- Teil 2: `winterglanz2_klein.mp4` – 1:10 Minuten, Nicola aus Weimar meldet sich; endet auf der Quiz-Tafel
+
+Beide 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassungen liegen wegen ihrer Größe nicht im Repository; sie
+lassen sich mit den Schritten unten neu erzeugen.
 
 Eigenständiger 3D-Trickfilm: eigene Show, eigenes Bühnenbild, eigene Musik. Die auftretenden Personen sind
 stilisierte Trickfiguren; die Stimmen sind neutrale Computerstimmen, **keine** Nachahmung der echten Personen,
 und der Text ist frei erfunden.
 
-## Ablauf
+## Ablauf Teil 1
 
 | Zeit | Szene |
 |---|---|
@@ -18,11 +21,22 @@ und der Text ist frei erfunden.
 | 1:58 – 2:08 | Frage nach Freiwilligen für das Quiz |
 | 2:08 – 2:22 | Schwenk über das Publikum, Ende |
 
+## Ablauf Teil 2
+
+| Zeit | Szene |
+|---|---|
+| 0:00 – 0:05 | Nicola meldet sich im Publikum |
+| 0:05 – 0:25 | Die Moderatoren holen sie am Platz ab und begleiten sie zur Tanzfläche |
+| 0:25 – 0:43 | Nicola stellt sich vor |
+| 0:43 – 0:57 | Daniel: „Das darfst du jetzt unter Beweis stellen“, strenger Blick von Joachim Llambi |
+| 0:57 – 1:10 | Der große Bildschirm fährt herunter, Quiz-Tafel füllt das Bild |
+
 ## Aufbau
 
 - `src/film.js` – Drehbuch, Kamera, Licht, Einblendungen · `src/dance.js` – Choreografie und Schritte
+- `src/film2.js` – Drehbuch für Teil 2 (nutzt `film.js`) · `src/screen.js` – Bildschirm und Quiz-Tafel
 - `src/figure.js`, `src/cast.js` – Figuren · `src/set.js` – Studio · `src/crowd.js` – Publikum
-- `audio/script.json` – Sprechtexte · `audio/tts.py` – Sprachausgabe · `audio/timeline.py` – Einsatzzeiten und Lippenbewegung
+- `audio/script.json`, `audio/script2.json` – Sprechtexte · `audio/tts.py` – Sprachausgabe · `audio/timeline.py` – Einsatzzeiten und Lippenbewegung
 - `audio/music.py` – Komposition, Applaus, Mischung · `render.cjs` – Einzelbilder
 
 ## Neu erzeugen
@@ -39,6 +53,9 @@ node render.cjs film.bundle.js bilder 1920 1080 25 0 1
 ffmpeg -framerate 25 -i bilder/%05d.jpg -i ton.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k winterglanz.mp4
 ```
 
+Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py stimmen2 script2.json timeline2.json`,
+`music.py stimmen2 arbeit ton2.wav 2` und `src/film2.js` statt `src/film.js`.
+
 ## Fremdbestandteile
 
-Stimmen: Piper „Thorsten“ und „Kerstin“ (CC0) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)
+Stimmen: Piper „Thorsten“ und „Kerstin“ (CC0), „Eva“ (Datensatz M-AILABS, © Munich Artificial Intelligence Laboratories GmbH) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)
