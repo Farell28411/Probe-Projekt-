@@ -65,8 +65,8 @@ function camera(c,u,i){if(c.id==='k2')return seg([.15,1.62,6.6],[-.05,1.66,5.35]
 /* --- Übergänge ohne Schnitt: 'raus' = von der Quiz-Tafel zurück zu den Moderatoren (endet genau auf dem ersten Bild von i1),
    'rein' = nach i3 wieder in die Tafel hinein, Titel und Kugeln verschwinden; danach steht dort die erste Frage --- */
 export const RAUS=3.6,REIN=2.4,HALT=.3;const FIT={p:[0,SCR.y,SCR.z+.07+SCR.h/2/Math.tan(17.5*Math.PI/180)],l:[0,SCR.y,SCR.z],f:35};
-const richt=c=>{const d=[0,1,2].map(i=>c.l[i]-c.p[i]),n=Math.hypot(...d);return{yaw:Math.atan2(d[0],-d[2]),pit:Math.asin(d[1]/n)}};
-const flug=(A,B,M,u)=>{const C=new THREE.CatmullRomCurve3([A.p,...M,B.p].map(p=>V(...p)),false,'centripetal');const e=u*u*u*(u*(6*u-15)+10),p=C.getPoint(e),a=richt(A),b=richt(B),y=lerp(a.yaw,b.yaw,e),q=lerp(a.pit,b.pit,e);return{p:[p.x,p.y,p.z],l:[p.x+sin(y)*cos(q)*8,p.y+sin(q)*8,p.z-cos(y)*cos(q)*8],f:lerp(A.f,B.f,e)}};
+const richt=c=>{const d=[0,1,2].map(i=>c.l[i]-c.p[i]),n=Math.hypot(...d);return{n,yaw:Math.atan2(d[0],-d[2]),pit:Math.asin(d[1]/n)}};
+const flug=(A,B,M,u)=>{const C=new THREE.CatmullRomCurve3([A.p,...M,B.p].map(p=>V(...p)),false,'centripetal');const e=u*u*u*(u*(6*u-15)+10),p=C.getPoint(e),a=richt(A),b=richt(B),y=lerp(a.yaw,b.yaw,e),q=lerp(a.pit,b.pit,e),n=lerp(a.n,b.n,e);/* gleicher Blickabstand wie in der Szene, sonst wackelt die Kamera an der Naht anders */return{p:[p.x,p.y,p.z],l:[p.x+sin(y)*cos(q)*n,p.y+sin(q)*n,p.z-cos(y)*cos(q)*n],f:lerp(A.f,B.f,e)}};
 /* Uhr der Tafel beim Herausfahren: beginnt mit derselben Strahlenstellung wie Film 2 bei 67,0 s und läuft in die Uhr von i1 ein */
 const TAFEL0=67.0-20*TAU/18/.10;const tafelUhr=x=>{const u=x/RAUS;return lerp(TAFEL0+x,x-RAUS,ss(0,1,u))};
 let UE=null;
