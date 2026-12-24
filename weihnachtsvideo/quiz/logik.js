@@ -8,16 +8,39 @@ const lager={lies(k){try{return JSON.parse(localStorage.getItem(k))}catch{return
 const bytes=id=>{const b=atob($(id).textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
 const urls={},film=id=>urls[id]??=D.ordner?D.ordner+id+D.endung:URL.createObjectURL(new Blob([bytes('v_'+id)],{type:D.typ}));
 const standbild=id=>D.ordner?D.ordner+id+'.jpg':D.bilder[id];
-/* ---------- Ton ---------- */
-let ac=null,bus={},puffer={},schleife=null,aus=lager.lies('quizTonAus')===true;
-function tonAn(){if(ac)return ac.resume();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const m=ac.createGain();m.gain.value=aus?0:1;m.connect(ac.destination);bus.haupt=m;for(const [k,v] of [['musik',.55],['effekt',.75],['stimme',1]]){const g=ac.createGain();g.gain.value=v;g.connect(m);bus[k]=g}return ac.resume()}
-const hol=id=>puffer[id]??=new Promise((ok,nein)=>{if(!ac)return nein();const b=bytes('t_'+id).buffer;const p=ac.decodeAudioData(b,ok,nein);if(p&&p.catch)p.catch(nein)}).catch(()=>null);
-async function spiel(id,wo='effekt',{laut=1,start=0}={}){if(!ac)return null;const b=await hol(id);if(!b)return null;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=laut;s.buffer=b;s.connect(g).connect(bus[wo]);s.start(ac.currentTime+start);return{s,g,stop(f=.25){try{g.gain.setTargetAtTime(0,ac.currentTime,f/3);s.stop(ac.currentTime+f)}catch{}}}}
+/* ---------- Ton ----------
+   Weg 1: Web Audio (sauber gemischt). iPhone und iPad schalten es im Stummmodus ab; dagegen helfen die Art "playback"
+          und eine lautlose Audiodatei, die dauerhaft mitläuft.
+   Weg 2: einfache Audio-Elemente. Reserve, falls Weg 1 nicht anläuft oder stumm bleibt. */
+let ac=null,bus={},puffer={},schleife=null,aus=lager.lies('quizTonAus')===true,tonWeg=lager.lies('quizTonWeg')===2?2:1,frei=false,geprueft=false,probe=null;
+const STILLE=(()=>{const n=11025,z=x=>String.fromCharCode(x&255,x>>8&255,x>>16&255,x>>>24);return'data:audio/wav;base64,'+btoa('RIFF'+z(36+n)+'WAVEfmt '+z(16)+'\x01\x00\x01\x00'+z(22050)+z(22050)+'\x01\x00\x08\x00data'+z(n)+'\x80'.repeat(n))})();
+const E={};for(const k of ['leise','stimme','e0','e1','musik']){const a=E[k]=document.createElement('audio');a.preload='auto';a.setAttribute('playsinline','');a.marke=0}
+E.leise.src=STILLE;E.leise.loop=true;
+const klangUrl={},quelle=id=>klangUrl[id]??=D.klang?D.klang+id+'.mp3':URL.createObjectURL(new Blob([bytes('t_'+id)],{type:'audio/mpeg'}));
+/* Muss direkt aus einem Fingertipp heraus aufgerufen werden, sonst sperrt iOS den Ton */
+function tonAn(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}
+  E.leise.play()?.catch?.(()=>{});if(!frei){frei=true;for(const k of ['stimme','e0','e1','musik']){E[k].src=STILLE;E[k].play()?.catch?.(()=>{frei=false})}}
+  if(!ac){const A=window.AudioContext||window.webkitAudioContext;if(A)try{ac=new A();const m=ac.createGain();m.gain.value=aus?0:1;m.connect(ac.destination);bus.haupt=m;for(const [k,v] of [['musik',.55],['effekt',.75],['stimme',1]]){const g=ac.createGain();g.gain.value=v;g.connect(m);bus[k]=g}}catch{ac=null}}
+  if(ac&&ac.state!=='running')ac.resume()?.catch?.(()=>{});
+  if(!geprueft){geprueft=true;setTimeout(()=>{if(tonWeg===1&&(!ac||ac.state!=='running'||ac.currentTime<.05)){tonWeg=2;if(probe)testen()}},1500)}}
+const hol=id=>{if(tonWeg===2)return Promise.resolve(true);if(!ac)return Promise.resolve(null);return puffer[id]??=new Promise((ok,nein)=>{const b=bytes('t_'+id).buffer;const p=ac.decodeAudioData(b,ok,nein);if(p&&p.catch)p.catch(nein)}).catch(()=>{delete puffer[id];return null})};
+let nummer=0;
+async function spiel(id,wo='effekt',{laut=1,start=0}={}){
+  if(tonWeg===2){const a=wo==='stimme'?E.stimme:E['e'+(nummer&1)],m=++nummer;a.marke=m;const los=()=>{if(a.marke!==m)return;a.src=quelle(id);a.muted=aus;a.volume=Math.min(1,laut*(wo==='stimme'?1:.6));a.play()?.catch?.(()=>{})};if(start>.05)setTimeout(los,start*1000);else los();return{stop(){if(a.marke===m){a.marke=0;a.pause()}}}}
+  if(!ac)return null;const b=await hol(id);if(!b||b===true)return null;const s=ac.createBufferSource(),g=ac.createGain();g.gain.value=laut;s.buffer=b;s.connect(g).connect(bus[wo]);s.start(ac.currentTime+start);return{stop(f=.25){try{g.gain.setTargetAtTime(0,ac.currentTime,f/3);s.stop(ac.currentTime+f)}catch{}}}}
 let schleifenWunsch=0;
-async function musik(an){const w=++schleifenWunsch;if(!an){schleife?.stop(.6);schleife=null;return}if(schleife||!ac)return;const b=await hol('denk');if(!b||w!==schleifenWunsch||schleife)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=D.schleife[0];s.loopEnd=D.schleife[1];g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.3);s.connect(g).connect(bus.musik);s.start(0,D.schleife[0]);schleife={s,g,stop(f){g.gain.setTargetAtTime(0,ac.currentTime,f/3);s.stop(ac.currentTime+f)}}}
-const ducken=an=>{if(ac)for(const [k,v] of [['musik',.55],['effekt',.75]])bus[k].gain.setTargetAtTime(an?v*.28:v,ac.currentTime,.08)};
-$('ton').classList.toggle('aus',aus);$('ton').onclick=()=>{aus=!aus;lager.schreib('quizTonAus',aus);$('ton').classList.toggle('aus',aus);tonAn();if(ac)bus.haupt.gain.setTargetAtTime(aus?0:1,ac.currentTime,.03)};
-document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
+async function musik(an){const w=++schleifenWunsch;if(!an){schleife?.stop(.6);schleife=null;return}if(schleife)return;
+  if(tonWeg===2){const a=E.musik;a.src=quelle('denk');a.loop=true;a.muted=aus;a.volume=.45;a.play()?.catch?.(()=>{});schleife={stop(){a.pause()}};return}
+  if(!ac)return;const b=await hol('denk');if(!b||b===true||w!==schleifenWunsch||schleife)return;const s=ac.createBufferSource(),g=ac.createGain();s.buffer=b;s.loop=true;s.loopStart=D.schleife[0];s.loopEnd=D.schleife[1];g.gain.value=0;g.gain.setTargetAtTime(1,ac.currentTime,.3);s.connect(g).connect(bus.musik);s.start(0,D.schleife[0]);schleife={stop(f){g.gain.setTargetAtTime(0,ac.currentTime,f/3);s.stop(ac.currentTime+f)}}}
+const ducken=an=>{if(ac&&tonWeg===1)for(const [k,v] of [['musik',.55],['effekt',.75]])bus[k].gain.setTargetAtTime(an?v*.28:v,ac.currentTime,.08)};
+function stumm(x){aus=x;lager.schreib('quizTonAus',aus);$('ton').classList.toggle('aus',aus);for(const k in E)if(k!=='leise')E[k].muted=aus;if(ac)bus.haupt.gain.setTargetAtTime(aus?0:1,ac.currentTime,.03)}
+$('ton').classList.toggle('aus',aus);$('ton').onclick=()=>{tonAn();stumm(!aus)};
+let probeNr=0;
+function testen(){const n=++probeNr;probe?.stop?.(.05);probe=true;spiel('s_i1','stimme').then(p=>{if(n===probeNr)probe=p||true;else p?.stop(.05)});lager.schreib('quizTonWeg',tonWeg);$('tontext').textContent=`Tonweg ${tonWeg}: Hörst du Daniel? Wenn nicht, tippe noch einmal auf „Ton testen“.`}
+$('tontest').onclick=()=>{if(probe)tonWeg=3-tonWeg;tonAn();stumm(false);testen()};
+/* Nach Anrufen, Sperrbildschirm oder App-Wechsel weckt der nächste Tipp den Ton wieder auf */
+for(const n of ['touchend','click'])document.addEventListener(n,()=>{if(!frei)return;if(ac&&ac.state!=='running')ac.resume()?.catch?.(()=>{});if(E.leise.paused)E.leise.play()?.catch?.(()=>{})},true);
+document.addEventListener('visibilitychange',()=>{if(!frei)return;if(document.hidden){ac?.suspend();for(const k in E)E[k].pause()}else{ac?.resume()?.catch?.(()=>{});E.leise.play()?.catch?.(()=>{});if(schleife&&tonWeg===2)E.musik.play()?.catch?.(()=>{})}});
 const de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))$('voll').remove();else $('voll').onclick=()=>{const el=document.fullscreenElement||document.webkitFullscreenElement;const p=el?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de);p?.catch?.(()=>{})};
 /* ---------- Bühne: spielt Szenen nacheinander ---------- */
 const V=[...document.querySelectorAll('#buehne video')];let vn=0,abbruch=null;for(const v of V)v.setAttribute('webkit-playsinline','');
@@ -31,7 +54,7 @@ async function szene(liste){let weg=false;const halt=[];const stopp=new Promise(
     if(mitFilm){await Promise.race([stopp,new Promise(r=>{let klar=false;const gut=()=>{if(!klar){klar=true;pannen=0;r()}},kaputt=()=>{if(!klar&&!weg){klar=true;pannen++;mitFilm=false;v.removeAttribute('src');v.load();r()}};
       v.onplaying=gut;v.onerror=kaputt;setTimeout(kaputt,4000);v.play()?.catch?.(kaputt)})]);v.onplaying=v.onerror=null;if(weg)break}
     $('buehne').classList.add('an');v.classList.add('vorn');alt.classList.remove('vorn');alt.pause();
-    if(begleit)for(const [n,o] of begleit){const p=spiel(n,'effekt',o);halt.push(p)}
+    if(begleit)for(const [n,o] of begleit){if(tonWeg===2&&c.text&&(o.start||0)<c.n/25*.6)continue;const p=spiel(n,'effekt',o);halt.push(p)}
     if(c.text){ducken(true);const txt=(ton==='k2o')?D.k2o:c.text;const b=document.createElement('b');b.textContent=NAMEN[c.who];$('spruch').replaceChildren(b,txt);if(t)stimme=await spiel('s_'+(ton||id),'stimme',{start:Math.max(0,c.lead-(mitFilm?v.currentTime:0))})}else{ducken(false);$('spruch').replaceChildren()}
     const fertig=new Promise(r=>{v.onended=r;setTimeout(r,(c.n/25+(mitFilm?1.2:0))*1000)});await Promise.race([fertig,stopp]);if(weg)stimme?.stop(.12)}
   ducken(false);if(weg)for(const p of halt)p.then(q=>q?.stop(.4));abbruch=null;$('buehne').classList.remove('an');for(const v of V){v.onended=v.onerror=v.onplaying=null;v.pause();v.classList.remove('vorn')}}
@@ -69,7 +92,7 @@ async function partie(ort,erste){const F=waehle(),S={punkte:0,folge:[],zuletzt:-
   for(let i=0;i<ANZAHL;i++){const m=moderation(i,F[i],S);if(m)await szene([m]);S.kat.add(F[i].k);await frage(F[i],i,S);if(i===ANZAHL/2-1)await halbzeit(S)}await finale(S,ort)}
 addEventListener('keydown',e=>{const k='1234abcd'.indexOf(e.key.toLowerCase());if(k>=0&&window.S?.taste&&!$('buehne').classList.contains('an'))window.S.taste(k%4);if(e.key==='Escape')abbruch?.()});
 $('ort').value=lager.lies('quizOrt')||'Ostendorf';
-$('los').onclick=async()=>{$('los').disabled=true;tonAn();spiel('tipp');for(const v of V)v.load();const ort=$('ort').value;lager.schreib('quizOrt',ort);for(let n=0;;n++)await partie(ort,n===0)};
+$('los').onclick=async()=>{$('los').disabled=true;tonAn();probeNr++;probe?.stop?.(.05);probe=null;spiel('tipp');for(const v of V)v.load();const ort=$('ort').value;lager.schreib('quizOrt',ort);for(let n=0;;n++)await partie(ort,n===0)};
 /* ---------- Hintergrund: die Quiz-Tafel ---------- */
 {const cv=$('bg'),fix=document.body.dataset.fest?.split('x').map(Number),c=cv.getContext('2d'),TAU=Math.PI*2,h1=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};const ruhig=matchMedia('(prefers-reduced-motion:reduce)');let W=0,H=0,dp=1,fest=null;
 const flocke=(x,y,r,rot)=>{c.save();c.translate(x,y);c.rotate(rot);c.beginPath();for(let i=0;i<6;i++){c.rotate(TAU/6);c.moveTo(0,0);c.lineTo(0,r);for(const f of[.45,.72]){c.moveTo(0,r*f);c.lineTo(r*.2,r*(f+.17));c.moveTo(0,r*f);c.lineTo(-r*.2,r*(f+.17))}}c.stroke();c.restore()};

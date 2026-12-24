@@ -30,7 +30,7 @@ select{background:#2a0a26;border:2px solid #f0c86988;border-radius:10px;padding:
 .kopf{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-weight:700;font-size:max(14px,calc(1.75*var(--u)))}
 .kopf{padding-left:max(0px,calc(108px - var(--rand) - 1.6*var(--u)))}
 .kopf .kat{color:var(--gold);text-align:center;flex:1}
-@media (max-aspect-ratio:1/1){#quiz{padding-top:max(58px,var(--rand),env(safe-area-inset-top))}.kopf{padding-left:0;flex-wrap:wrap;gap:.2em 1em}.kopf .kat{order:3;flex:1 0 100%}h1{font-size:calc(13*var(--u))}}
+@media (max-aspect-ratio:1/1){#quiz{padding-top:max(58px,var(--rand),env(safe-area-inset-top))}.kopf{padding-left:0;flex-wrap:wrap;gap:.2em 1em}.kopf .kat{order:3;flex:1 0 100%}h1{font-size:calc(11.4*var(--u))}}
 .kopf b{font-variant-numeric:tabular-nums}
 .kugeln{display:flex;gap:calc(.55*var(--u));justify-content:center;margin:calc(1.1*var(--u)) 0 0}
 .kugeln i{flex:0 1 calc(1.75*var(--u));align-self:center;aspect-ratio:1;border-radius:50%;border:2px solid #f0c86977}
@@ -96,7 +96,8 @@ select{background:#2a0a26;border:2px solid #f0c86988;border-radius:10px;padding:
 <section class="schirm an" id="start"><div class="mitte">
   <h1>Das große<br>Quiz</h1>
   <p class="unter">mit Nicola aus Weimar</p>
-  <button class="knopf" id="los">Quiz starten</button>
+  <div class="reihe"><button class="knopf" id="los">Quiz starten</button><button class="knopf leise" id="tontest">Ton testen</button></div>
+  <p class="klein" id="tontext" aria-live="polite">Kein Ton? Stummmodus am Gerät ausschalten und hier testen.</p>
   <p class="klein">20 zufällige Fragen aus 170. Für mehr als 80 Prozent der Punkte gibt es die Krone.</p>
   <label class="klein" for="ort">Königreich <select id="ort"><option value="Ostendorf">Köln-Ostendorf</option><option value="Ossendorf">Köln-Ossendorf</option></select></label>
   <p class="klein">Trickfilm mit Computerstimmen. Alle Sprüche sind frei erfunden.</p>

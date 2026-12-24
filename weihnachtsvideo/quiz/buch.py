@@ -4,8 +4,8 @@ import sys,os,re,json,base64,glob,shutil,subprocess,zipfile,datetime
 cj,vd,kd,bd,fd,wd,out=sys.argv[1:8]; ext=sys.argv[8] if len(sys.argv)>8 else 'mp4'; here=os.path.dirname(os.path.abspath(__file__)); W,H=896,504
 tmp=wd+'/quelle.html'; os.makedirs(wd,exist_ok=True); subprocess.run([sys.executable,here+'/bauen.py',cj,vd,ext,kd,bd,fd,tmp],check=True,stdout=subprocess.DEVNULL)
 h=open(tmp,encoding='utf-8').read(); O=wd+'/buch'; shutil.rmtree(O,ignore_errors=True)
-for d in('META-INF','OEBPS/szenen'): os.makedirs(f'{O}/{d}')
-D=json.loads(re.search(r'id="daten">(.*?)</script>',h,re.S).group(1)); C=json.load(open(cj)); D['ordner']='szenen/'; D['endung']='.'+ext; D.pop('bilder')
+for d in('META-INF','OEBPS/szenen','OEBPS/klang'): os.makedirs(f'{O}/{d}')
+D=json.loads(re.search(r'id="daten">(.*?)</script>',h,re.S).group(1)); C=json.load(open(cj)); D['ordner']='szenen/'; D['klang']='klang/'; K=sorted(glob.glob(kd+'/*.mp3')); [shutil.copy(k,O+'/OEBPS/klang/') for k in K]; D['endung']='.'+ext; D.pop('bilder')
 for c in C: shutil.copy(f"{vd}/{c['id']}.{ext}",f"{O}/OEBPS/szenen/"); shutil.copy(f"{bd}/szenen/{c['id']}.jpg",f"{O}/OEBPS/szenen/")
 ton=dict(re.findall(r'<script type="text/plain" id="(t_\w+)">([^<]*)</script>',h)); logik=h[h.rindex('<script>')+8:h.rindex('</script>')]; css=re.search(r'<style>(.*?)</style>',h,re.S).group(1)
 def bloecke(s):   # Regeln für Hochformat/kleine Fenster entfernen, Querformat-Regeln immer gelten lassen
@@ -34,7 +34,7 @@ w('META-INF/com.apple.ibooks.display-options.xml','<?xml version="1.0" encoding=
 KOPF='<?xml version="1.0" encoding="UTF-8"?>\n<!DOCTYPE html>\n<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="de" xml:lang="de">'
 w('OEBPS/quiz.xhtml',f'{KOPF}<head><meta charset="utf-8"/><title>Das große Quiz</title><meta name="viewport" content="width={W}, height={H}"/><link rel="stylesheet" type="text/css" href="stil.css"/></head><body data-fest="{W}x{H}">{body}<script src="medien.js"></script><script src="logik.js"></script></body></html>')
 w('OEBPS/nav.xhtml',f'{KOPF}<head><meta charset="utf-8"/><title>Inhalt</title></head><body><nav epub:type="toc"><h1>Inhalt</h1><ol><li><a href="quiz.xhtml">Das große Quiz</a></li></ol></nav></body></html>')
-items=''.join(f'<item id="v_{c["id"]}" href="szenen/{c["id"]}.{ext}" media-type="video/{ext}"/><item id="b_{c["id"]}" href="szenen/{c["id"]}.jpg" media-type="image/jpeg"/>' for c in C)
+items=''.join(f'<item id="v_{c["id"]}" href="szenen/{c["id"]}.{ext}" media-type="video/{ext}"/><item id="b_{c["id"]}" href="szenen/{c["id"]}.jpg" media-type="image/jpeg"/>' for c in C)+''.join(f'<item id="k_{os.path.basename(k)[:-4]}" href="klang/{os.path.basename(k)}" media-type="audio/mpeg"/>' for k in K)
 w('OEBPS/content.opf',f'''<?xml version="1.0" encoding="UTF-8"?>
 <package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="de" prefix="rendition: http://www.idpf.org/vocab/rendition/# ibooks: http://vocabulary.itunes.apple.com/rdf/ibooks/vocabulary-extensions-1.0/">
 <metadata xmlns:dc="http://purl.org/dc/elements/1.1/"><dc:identifier id="id">urn:uuid:7c0f3a52-6d1e-4b7a-9a55-2b1d5a0c1e24</dc:identifier><dc:title>Das große Quiz mit Nicola aus Weimar</dc:title><dc:language>de</dc:language><meta property="dcterms:modified">{datetime.datetime.utcnow():%Y-%m-%dT%H:%M:%SZ}</meta><meta property="rendition:layout">pre-paginated</meta><meta property="rendition:orientation">landscape</meta><meta property="rendition:spread">none</meta><meta property="ibooks:specified-fonts">true</meta><meta name="cover" content="umschlag"/></metadata>
@@ -48,5 +48,5 @@ with zipfile.ZipFile(out,'w') as z:
     for r,_,F in sorted(os.walk(O)):
         for f in sorted(F):
             p=os.path.join(r,f); a=os.path.relpath(p,O)
-            if a!='mimetype': z.write(p,a,zipfile.ZIP_STORED if f.endswith((ext,'jpg')) else zipfile.ZIP_DEFLATED)
+            if a!='mimetype': z.write(p,a,zipfile.ZIP_STORED if f.endswith((ext,'jpg','mp3')) else zipfile.ZIP_DEFLATED)
 print(out,'%.1f MB'%(os.path.getsize(out)/1e6))
