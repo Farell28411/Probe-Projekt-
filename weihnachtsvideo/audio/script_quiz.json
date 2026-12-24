@@ -601,26 +601,22 @@
 "id": "k2",
 "who": "daniel",
 "t": 0,
-"show": "Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ostendorf!",
-"text": [
-"Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ostendorf!",
-"Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ostendorf!"
-],
+"show": "Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ostendorf!",
+"text": "Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ostendorf!",
 "ref": [
-"Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ostendorf!"
+"Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ostendorf!",
+"Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ostendorf!"
 ]
 },
 {
 "id": "k2o",
 "who": "daniel",
 "t": 0,
-"show": "Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ossendorf!",
-"text": [
-"Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ossendorf!",
-"Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ossendorf!"
-],
+"show": "Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ossendorf!",
+"text": "Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ossendorf!",
 "ref": [
-"Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ossendorf!"
+"Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ossendorf!",
+"Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ossendorf!"
 ]
 },
 {

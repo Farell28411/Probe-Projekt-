@@ -1,9 +1,10 @@
-# Winterglanz – Weihnachts-Tanzgala (Animationsfilm in zwei Teilen)
+# Winterglanz – Weihnachts-Tanzgala (Animationsfilm in zwei Teilen und ein Quiz)
 
 - Teil 1: `winterglanz_klein.mp4` – 2:22 Minuten, Kamerafahrt bis zur Quizfrage
 - Teil 2: `winterglanz2_klein.mp4` – 1:10 Minuten, Nicola aus Weimar meldet sich; endet auf der Quiz-Tafel
+- Teil 3: `das_grosse_quiz.html` – das Quiz zum Antippen; eine einzige Datei, läuft ohne Internet im Browser
 
-Beide 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassungen liegen wegen ihrer Größe nicht im Repository; sie
+Beide Filme 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassungen liegen wegen ihrer Größe nicht im Repository; sie
 lassen sich mit den Schritten unten neu erzeugen.
 
 Eigenständiger 3D-Trickfilm: eigene Show, eigenes Bühnenbild, eigene Musik. Die auftretenden Personen sind
@@ -31,8 +32,20 @@ und der Text ist frei erfunden.
 | 0:43 – 0:57 | Daniel: „Das darfst du jetzt unter Beweis stellen“, strenger Blick von Joachim Llambi |
 | 0:57 – 1:10 | Der große Bildschirm fährt herunter, Quiz-Tafel füllt das Bild |
 
+## Teil 3: Das Quiz
+
+- 20 zufällige Fragen aus 170 (`quiz/fragen.json`); bereits gestellte Fragen kommen erst wieder dran, wenn alle durch sind
+- Nach dem Antippen sagt ein Jurymitglied, ob es richtig oder falsch war; danach heben alle drei ihre Tafeln (je 10 oder 0 Punkte)
+- Höchstens 600 Punkte. Die Krone gibt es für **mehr** als 80 Prozent, also ab 17 richtigen Antworten (510 Punkte)
+- Zwischenstand nach Frage 10, am Ende Krönung zum „König von Köln-Ostendorf“ oder ein tröstlicher Abschied
+- Die richtigen Antworten und Erklärungen stammen aus der gelieferten Fragenliste und wurden nicht einzeln nachgeprüft;
+  die falschen Antwortmöglichkeiten (`quiz/falsch.txt`) sind dazuerfunden
+
 ## Aufbau
 
+- `src/quizfilm.js` – kurze Szenen für das Quiz · `src/regalia.js` – Krone, Mantel, Punktetafeln
+- `quiz/vorlage.html`, `quiz/logik.js` – Oberfläche und Spielablauf · `quiz/texte.py` – alle Sprüche
+- `quiz/klang.py` – Musik und Stimmen als MP3 · `quiz/clips.py` – Szenen als kleine Videos · `quiz/bauen.py` – setzt alles zu einer Datei zusammen
 - `src/film.js` – Drehbuch, Kamera, Licht, Einblendungen · `src/dance.js` – Choreografie und Schritte
 - `src/film2.js` – Drehbuch für Teil 2 (nutzt `film.js`) · `src/screen.js` – Bildschirm und Quiz-Tafel
 - `src/figure.js`, `src/cast.js` – Figuren · `src/set.js` – Studio · `src/crowd.js` – Publikum
@@ -56,6 +69,10 @@ ffmpeg -framerate 25 -i bilder/%05d.jpg -i ton.wav -c:v libx264 -crf 19 -pix_fmt
 Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py stimmen2 script2.json timeline2.json`,
 `music.py stimmen2 arbeit ton2.wav 2` und `src/film2.js` statt `src/film.js`.
 
+Für das Quiz: `quiz/texte.py`, `tts.py <modellordner> stimmen3 0/1 script_quiz.json`, `timeline.py stimmen3 script_quiz.json timeline_quiz.json`,
+`src/quizfilm.js` bündeln und mit 1280 × 720 rendern, `window.CLIPS` als `clips.json` speichern, dann `quiz/clips.py`, `quiz/klang.py` und
+`quiz/bauen.py` (Aufrufe stehen jeweils oben in der Datei).
+
 ## Fremdbestandteile
 
-Stimmen: Piper „Thorsten“ und „Kerstin“ (CC0), „Eva“ (Datensatz M-AILABS, freie Nutzung auch kommerziell; © 2017–2019 the original creators @ M-AILABS, © 2020 I. Celeste Aurora Solak) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)
+Stimmen: Piper „Thorsten“, „Thorsten emotional“ und „Kerstin“ (CC0), „Eva“, „Ramona“, „Karlsson“ (Datensätze M-AILABS, freie Nutzung auch kommerziell; © 2017–2019 the original creators @ M-AILABS, © 2020 I. Celeste Aurora Solak) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)

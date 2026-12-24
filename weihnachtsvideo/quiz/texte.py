@@ -69,8 +69,8 @@ L=[
 # --- Finale ---
 ('f0','victoria','Das waren zwanzig Fragen! Jetzt wird zusammengezählt.',None),
 ('k1','daniel','Mehr als achtzig Prozent! Nicola, du hast es geschafft!',None),
-('k2','daniel','Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ostendorf!',['Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ostendorf!','Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ostendorf!']),
-('k2o','daniel','Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ossendorf!',['Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ossendorf!','Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ossendorf!']),
+('k2','daniel','Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ostendorf!','Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ostendorf!'),
+('k2o','daniel','Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln-Ossendorf!','Eine Königin? Das kann ja jeder! Nicola, ab heute bist du der König von Köln, Ossendorf!'),
 ('k3','nicola','Ich bin König! Weimar, ich komme mit Krone nach Hause!',None),
 ('k4','llambi','Majestät. Ich verneige mich. Einmal.',None),
 ('v1','victoria','So knapp an der Krone vorbei! Für uns bist du trotzdem königlich.',None),
