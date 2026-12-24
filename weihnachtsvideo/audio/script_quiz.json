@@ -1,0 +1,676 @@
+[
+{
+"id": "i1",
+"who": "daniel",
+"t": 0,
+"show": "So, Nicola, jetzt wird es ernst. Zwanzig Fragen warten auf dich!",
+"text": "So, Nicola, jetzt wird es ernst. Zwanzig Fragen warten auf dich!",
+"ref": [
+"So, Nicola, jetzt wird es ernst. Zwanzig Fragen warten auf dich!"
+]
+},
+{
+"id": "i2",
+"who": "victoria",
+"t": 0,
+"show": "Du tippst einfach auf die richtige Antwort, und unsere Jury entscheidet.",
+"text": "Du tippst einfach auf die richtige Antwort, und unsere Jury entscheidet.",
+"ref": [
+"Du tippst einfach auf die richtige Antwort, und unsere Jury entscheidet."
+]
+},
+{
+"id": "i3",
+"who": "daniel",
+"t": 0,
+"show": "Für mehr als achtzig Prozent der Punkte gibt es eine Krone. Eine echte! Also: echt gebastelt.",
+"text": "Für mehr als achtzig Prozent der Punkte gibt es eine Krone. Eine echte! Also, echt gebastelt.",
+"ref": [
+"Für mehr als achtzig Prozent der Punkte gibt es eine Krone. Eine echte! Also: echt gebastelt.",
+"Für mehr als achtzig Prozent der Punkte gibt es eine Krone. Eine echte! Also, echt gebastelt."
+]
+},
+{
+"id": "c1",
+"who": "victoria",
+"t": 0,
+"show": "Jetzt geht es um unsere Profis. Die tanzen sogar beim Zähneputzen!",
+"text": "Jetzt geht es um unsere Profis. Die tanzen sogar beim Zähneputzen!",
+"ref": [
+"Jetzt geht es um unsere Profis. Die tanzen sogar beim Zähneputzen!"
+]
+},
+{
+"id": "c2",
+"who": "daniel",
+"t": 0,
+"show": "Die Gewinner der Jahre! Ich war leider nie dabei. Mein Knie tanzt nur bei Regen.",
+"text": "Die Gewinner der Jahre! Ich war leider nie dabei. Mein Knie tanzt nur bei Regen.",
+"ref": [
+"Die Gewinner der Jahre! Ich war leider nie dabei. Mein Knie tanzt nur bei Regen."
+]
+},
+{
+"id": "c3",
+"who": "victoria",
+"t": 0,
+"show": "Jetzt geht es rund um die Show. Kleiner Tipp: Getanzt wird auch!",
+"text": "Jetzt geht es rund um die Show. Kleiner Tipp: Getanzt wird auch!",
+"ref": [
+"Jetzt geht es rund um die Show. Kleiner Tipp: Getanzt wird auch!"
+]
+},
+{
+"id": "c4",
+"who": "daniel",
+"t": 0,
+"show": "Wer tanzte mit wem? Das ist wie ein Klassentreffen, nur mit mehr Glitzer!",
+"text": "Wer tanzte mit wem? Das ist wie ein Klassentreffen, nur mit mehr Glitzer!",
+"ref": [
+"Wer tanzte mit wem? Das ist wie ein Klassentreffen, nur mit mehr Glitzer!"
+]
+},
+{
+"id": "c5",
+"who": "daniel",
+"t": 0,
+"show": "Wahr oder falsch? Da hat sogar unser Weihnachtsbaum eine Chance von fünfzig Prozent!",
+"text": "Wahr, oder falsch? Da hat sogar unser Weihnachtsbaum eine Schangse von fünfzig Prozent!",
+"ref": [
+"Wahr oder falsch? Da hat sogar unser Weihnachtsbaum eine Chance von fünfzig Prozent!",
+"Wahr, oder falsch? Da hat sogar unser Weihnachtsbaum eine Schangse von fünfzig Prozent!"
+]
+},
+{
+"id": "c6",
+"who": "victoria",
+"t": 0,
+"show": "Jetzt kommen Rekorde und Kurioses. Daniel, du bist ausnahmsweise nicht gemeint!",
+"text": "Jetzt kommen Rekorde und Kurioses. Daniel, du bist ausnahmsweise nicht gemeint!",
+"ref": [
+"Jetzt kommen Rekorde und Kurioses. Daniel, du bist ausnahmsweise nicht gemeint!"
+]
+},
+{
+"id": "c7",
+"who": "victoria",
+"t": 0,
+"show": "Wir schauen hinter die Kulissen. Bitte nicht über die Kabel tanzen!",
+"text": "Wir schauen hinter die Kulissen. Bitte nicht über die Kabel tanzen!",
+"ref": [
+"Wir schauen hinter die Kulissen. Bitte nicht über die Kabel tanzen!"
+]
+},
+{
+"id": "c8",
+"who": "daniel",
+"t": 0,
+"show": "Das Leben neben dem Parkett! Ja, angeblich gibt es das.",
+"text": "Das Leben, neben dem Parkett! Ja, angeblich gibt es das.",
+"ref": [
+"Das Leben neben dem Parkett! Ja, angeblich gibt es das.",
+"Das Leben, neben dem Parkett! Ja, angeblich gibt es das."
+]
+},
+{
+"id": "c9",
+"who": "daniel",
+"t": 0,
+"show": "Achtung, jetzt kommt eine Scherzfrage! Herr Llambi, bitte kurz weghören!",
+"text": "Achtung, jetzt kommt eine Scherzfrage! Herr Lambi, bitte kurz weghören!",
+"ref": [
+"Achtung, jetzt kommt eine Scherzfrage! Herr Llambi, bitte kurz weghören!",
+"Achtung, jetzt kommt eine Scherzfrage! Herr Lambi, bitte kurz weghören!"
+]
+},
+{
+"id": "s1",
+"who": "victoria",
+"t": 0,
+"show": "Drei richtige hintereinander! Nicola, hast du heimlich geübt?",
+"text": "Drei richtige hintereinander! Nicola, hast du heimlich geübt?",
+"ref": [
+"Drei richtige hintereinander! Nicola, hast du heimlich geübt?"
+]
+},
+{
+"id": "s2",
+"who": "daniel",
+"t": 0,
+"show": "Schon wieder richtig! Soll ich schon mal den Thron abstauben?",
+"text": "Schon wieder richtig! Soll ich schon mal den Thron abstauben?",
+"ref": [
+"Schon wieder richtig! Soll ich schon mal den Thron abstauben?"
+]
+},
+{
+"id": "b1",
+"who": "victoria",
+"t": 0,
+"show": "Tief durchatmen, Nicola. Auch ein Walzer beginnt manchmal mit dem falschen Fuß.",
+"text": "Tief durchatmen, Nicola. Auch ein Walzer beginnt manchmal mit dem falschen Fuß.",
+"ref": [
+"Tief durchatmen, Nicola. Auch ein Walzer beginnt manchmal mit dem falschen Fuß."
+]
+},
+{
+"id": "b2",
+"who": "daniel",
+"t": 0,
+"show": "Kopf hoch, Nicola! Ich moderiere hier seit Jahren und weiß auch nicht alles.",
+"text": "Kopf hoch, Nicola! Ich moderiere hier seit Jahren und weiß auch nicht alles.",
+"ref": [
+"Kopf hoch, Nicola! Ich moderiere hier seit Jahren und weiß auch nicht alles."
+]
+},
+{
+"id": "b3",
+"who": "daniel",
+"t": 0,
+"show": "Kleiner Trost: Hinterher gibt es Plätzchen. Für alle!",
+"text": "Kleiner Trost: Hinterher gibt es Plätzchen. Für alle!",
+"ref": [
+"Kleiner Trost: Hinterher gibt es Plätzchen. Für alle!"
+]
+},
+{
+"id": "g1",
+"who": "daniel",
+"t": 0,
+"show": "Nicola, du schwitzt ja gar nicht. Ich dafür umso mehr!",
+"text": "Nicola, du schwitzt ja gar nicht. Ich dafür umso mehr!",
+"ref": [
+"Nicola, du schwitzt ja gar nicht. Ich dafür umso mehr!"
+]
+},
+{
+"id": "g2",
+"who": "victoria",
+"t": 0,
+"show": "Ganz Weimar drückt dir die Daumen. Goethe und Schiller übrigens auch!",
+"text": "Ganz Weimar drückt dir die Daumen. Goethe und Schiller übrigens auch!",
+"ref": [
+"Ganz Weimar drückt dir die Daumen. Goethe und Schiller übrigens auch!"
+]
+},
+{
+"id": "g3",
+"who": "daniel",
+"t": 0,
+"show": "Das Publikum hält den Atem an. Bitte bald antworten, sonst kippen die um!",
+"text": "Das Publikum hält den Atem an. Bitte bald antworten, sonst kippen die um!",
+"ref": [
+"Das Publikum hält den Atem an. Bitte bald antworten, sonst kippen die um!"
+]
+},
+{
+"id": "g4",
+"who": "victoria",
+"t": 0,
+"show": "Lass dir ruhig Zeit, Nicola. Herr Llambi übt solange das Lächeln.",
+"text": "Lass dir ruhig Zeit, Nicola. Herr Lambi übt solange das Lächeln.",
+"ref": [
+"Lass dir ruhig Zeit, Nicola. Herr Llambi übt solange das Lächeln.",
+"Lass dir ruhig Zeit, Nicola. Herr Lambi übt solange das Lächeln."
+]
+},
+{
+"id": "g5",
+"who": "daniel",
+"t": 0,
+"show": "Ich kenne die Antwort, aber ich verrate sie nicht. Na gut, ich kenne sie nicht.",
+"text": "Ich kenne die Antwort, aber ich verrate sie nicht. Na gut, ich kenne sie nicht.",
+"ref": [
+"Ich kenne die Antwort, aber ich verrate sie nicht. Na gut, ich kenne sie nicht."
+]
+},
+{
+"id": "z1",
+"who": "victoria",
+"t": 0,
+"show": "Die letzte Frage, Nicola! Noch einmal alles geben!",
+"text": "Die letzte Frage, Nicola! Noch einmal alles geben!",
+"ref": [
+"Die letzte Frage, Nicola! Noch einmal alles geben!"
+]
+},
+{
+"id": "h0",
+"who": "victoria",
+"t": 0,
+"show": "Es ist Halbzeit, Nicola! Zehn Fragen sind geschafft. Schauen wir auf den Zwischenstand!",
+"text": [
+"Es ist Halbzeit, Nicola! Zehn Fragen sind geschafft. Schauen wir auf den Zwischenstand!"
+],
+"ref": [
+"Es ist Halbzeit, Nicola! Zehn Fragen sind geschafft. Schauen wir auf den Zwischenstand!"
+]
+},
+{
+"id": "h1",
+"who": "daniel",
+"t": 0,
+"show": "Das ist ja königlich! Die Krone wird schon poliert.",
+"text": "Das ist ja königlich! Die Krone wird schon poliert.",
+"ref": [
+"Das ist ja königlich! Die Krone wird schon poliert."
+]
+},
+{
+"id": "h2",
+"who": "daniel",
+"t": 0,
+"show": "Da geht noch was! Die Krone liegt in Reichweite, aber sie wackelt noch.",
+"text": "Da geht noch was! Die Krone liegt in Reichweite, aber sie wackelt noch.",
+"ref": [
+"Da geht noch was! Die Krone liegt in Reichweite, aber sie wackelt noch."
+]
+},
+{
+"id": "h3",
+"who": "daniel",
+"t": 0,
+"show": "Na ja, sagen wir es mal so: Die zweite Hälfte wird bestimmt noch besser!",
+"text": "Na ja, sagen wir es mal so: Die zweite Hälfte wird bestimmt noch besser!",
+"ref": [
+"Na ja, sagen wir es mal so: Die zweite Hälfte wird bestimmt noch besser!"
+]
+},
+{
+"id": "jr1",
+"who": "jorge",
+"t": 0,
+"show": "Richtig! Das war so elegant wie ein Flamingo auf Stöckelschuhen!",
+"text": "Richtig! Das war so elegant wie ein Flamingo auf Stöckelschuhen!",
+"ref": [
+"Richtig! Das war so elegant wie ein Flamingo auf Stöckelschuhen!"
+]
+},
+{
+"id": "jr2",
+"who": "jorge",
+"t": 0,
+"show": "Bravo, richtig! Meine Federn zittern vor Freude!",
+"text": "Bravo, richtig! Meine Federn zittern vor Freude!",
+"ref": [
+"Bravo, richtig! Meine Federn zittern vor Freude!"
+]
+},
+{
+"id": "jr3",
+"who": "jorge",
+"t": 0,
+"show": "Richtig! Das glitzert ja noch mehr als mein Kleiderschrank!",
+"text": "Richtig! Das glitzert ja noch mehr als mein Kleiderschrank!",
+"ref": [
+"Richtig! Das glitzert ja noch mehr als mein Kleiderschrank!"
+]
+},
+{
+"id": "jr4",
+"who": "jorge",
+"t": 0,
+"show": "Richtig! So viel Wissen, und dann auch noch in Pink!",
+"text": "Richtig! So viel Wissen, und dann auch noch in Pink!",
+"ref": [
+"Richtig! So viel Wissen, und dann auch noch in Pink!"
+]
+},
+{
+"id": "jr5",
+"who": "jorge",
+"t": 0,
+"show": "Das ist richtig! Ich schenke dir eine Feder. Aber nur eine kleine!",
+"text": "Das ist richtig! Ich schenke dir eine Feder. Aber nur eine kleine!",
+"ref": [
+"Das ist richtig! Ich schenke dir eine Feder. Aber nur eine kleine!"
+]
+},
+{
+"id": "mr1",
+"who": "motsi",
+"t": 0,
+"show": "Ja, das ist richtig! Ich könnte auf dem Tisch tanzen!",
+"text": "Ja, das ist richtig! Ich könnte auf dem Tisch tanzen!",
+"ref": [
+"Ja, das ist richtig! Ich könnte auf dem Tisch tanzen!"
+]
+},
+{
+"id": "mr2",
+"who": "motsi",
+"t": 0,
+"show": "Richtig! Nicola, du hast mein Herz erobert!",
+"text": "Richtig! Nicola, du hast mein Herz erobert!",
+"ref": [
+"Richtig! Nicola, du hast mein Herz erobert!"
+]
+},
+{
+"id": "mr3",
+"who": "motsi",
+"t": 0,
+"show": "Das ist richtig! So viel Feuer, und so viel Gefühl!",
+"text": "Das ist richtig! So viel Feuer, und so viel Gefühl!",
+"ref": [
+"Das ist richtig! So viel Feuer, und so viel Gefühl!"
+]
+},
+{
+"id": "mr4",
+"who": "motsi",
+"t": 0,
+"show": "Richtig! Komm her, lass dich drücken!",
+"text": "Richtig! Komm her, lass dich drücken!",
+"ref": [
+"Richtig! Komm her, lass dich drücken!"
+]
+},
+{
+"id": "mr5",
+"who": "motsi",
+"t": 0,
+"show": "Jawohl, richtig! Genau so geht das, mit ganz viel Herz!",
+"text": "Jawohl, richtig! Genau so geht das, mit ganz viel Herz!",
+"ref": [
+"Jawohl, richtig! Genau so geht das, mit ganz viel Herz!"
+]
+},
+{
+"id": "lr1",
+"who": "llambi",
+"t": 0,
+"show": "Richtig. Ich suche noch den Fehler, aber ich finde keinen.",
+"text": "Richtig. Ich suche noch den Fehler, aber ich finde keinen.",
+"ref": [
+"Richtig. Ich suche noch den Fehler, aber ich finde keinen."
+]
+},
+{
+"id": "lr2",
+"who": "llambi",
+"t": 0,
+"show": "Das ist richtig. Zehn Punkte. Gewöhn dich nicht daran.",
+"text": "Das ist richtig. Zehn Punkte. Gewöhn dich nicht daran.",
+"ref": [
+"Das ist richtig. Zehn Punkte. Gewöhn dich nicht daran."
+]
+},
+{
+"id": "lr3",
+"who": "llambi",
+"t": 0,
+"show": "Richtig. Das war sauber, präzise und ohne Wackler.",
+"text": "Richtig. Das war sauber, präzise und ohne Wackler.",
+"ref": [
+"Richtig. Das war sauber, präzise und ohne Wackler."
+]
+},
+{
+"id": "lr4",
+"who": "llambi",
+"t": 0,
+"show": "Richtig. Bitte sehr, ich habe gerade fast gelächelt.",
+"text": "Richtig. Bitte sehr, ich habe gerade fast gelächelt.",
+"ref": [
+"Richtig. Bitte sehr, ich habe gerade fast gelächelt."
+]
+},
+{
+"id": "lr5",
+"who": "llambi",
+"t": 0,
+"show": "Richtig. Es ist Weihnachten, aber diese Zehn hast du dir verdient.",
+"text": "Richtig. Es ist Weihnachten, aber diese Zehn hast du dir verdient.",
+"ref": [
+"Richtig. Es ist Weihnachten, aber diese Zehn hast du dir verdient."
+]
+},
+{
+"id": "jw1",
+"who": "jorge",
+"t": 0,
+"show": "Falsch! Aber du hast wunderschön danebengelegen!",
+"text": "Falsch! Aber du hast wunderschön danebengelegen!",
+"ref": [
+"Falsch! Aber du hast wunderschön danebengelegen!"
+]
+},
+{
+"id": "jw2",
+"who": "jorge",
+"t": 0,
+"show": "Leider falsch! Mir ist vor Schreck eine Feder ausgefallen!",
+"text": "Leider falsch! Mir ist vor Schreck eine Feder ausgefallen!",
+"ref": [
+"Leider falsch! Mir ist vor Schreck eine Feder ausgefallen!"
+]
+},
+{
+"id": "jw3",
+"who": "jorge",
+"t": 0,
+"show": "Oh nein, falsch! Du bist gestolpert, aber mit ganz viel Glanz!",
+"text": "Oh nein, falsch! Du bist gestolpert, aber mit ganz viel Glanz!",
+"ref": [
+"Oh nein, falsch! Du bist gestolpert, aber mit ganz viel Glanz!"
+]
+},
+{
+"id": "jw4",
+"who": "jorge",
+"t": 0,
+"show": "Das ist falsch! Kopf hoch, sonst rutscht die Frisur!",
+"text": "Das ist falsch! Kopf hoch, sonst rutscht die Frisur!",
+"ref": [
+"Das ist falsch! Kopf hoch, sonst rutscht die Frisur!"
+]
+},
+{
+"id": "jw5",
+"who": "jorge",
+"t": 0,
+"show": "Falsch! Das wusste sogar mein Papagei. Und ich habe gar keinen!",
+"text": "Falsch! Das wusste sogar mein Papagei. Und ich habe gar keinen!",
+"ref": [
+"Falsch! Das wusste sogar mein Papagei. Und ich habe gar keinen!"
+]
+},
+{
+"id": "mw1",
+"who": "motsi",
+"t": 0,
+"show": "Oh, das ist leider falsch. Aber dein Lächeln war eine Zehn!",
+"text": "Oh, das ist leider falsch. Aber dein Lächeln war eine Zehn!",
+"ref": [
+"Oh, das ist leider falsch. Aber dein Lächeln war eine Zehn!"
+]
+},
+{
+"id": "mw2",
+"who": "motsi",
+"t": 0,
+"show": "Leider falsch! Aber egal, einmal schütteln, und weiter!",
+"text": "Leider falsch! Aber egal, einmal schütteln, und weiter!",
+"ref": [
+"Leider falsch! Aber egal, einmal schütteln, und weiter!"
+]
+},
+{
+"id": "mw3",
+"who": "motsi",
+"t": 0,
+"show": "Das ist leider falsch. Von mir gibt es dafür eine dicke Umarmung!",
+"text": "Das ist leider falsch. Von mir gibt es dafür eine dicke Umarmung!",
+"ref": [
+"Das ist leider falsch. Von mir gibt es dafür eine dicke Umarmung!"
+]
+},
+{
+"id": "mw4",
+"who": "motsi",
+"t": 0,
+"show": "Das war leider falsch. Aber neue Frage, neues Glück!",
+"text": "Das war leider falsch. Aber neue Frage, neues Glück!",
+"ref": [
+"Das war leider falsch. Aber neue Frage, neues Glück!"
+]
+},
+{
+"id": "mw5",
+"who": "motsi",
+"t": 0,
+"show": "Falsch, mein Schatz! Aber du fällst mit so viel Gefühl!",
+"text": "Falsch, mein Schatz! Aber du fällst mit so viel Gefühl!",
+"ref": [
+"Falsch, mein Schatz! Aber du fällst mit so viel Gefühl!"
+]
+},
+{
+"id": "lw1",
+"who": "llambi",
+"t": 0,
+"show": "Das ist falsch. Das war nichts. Null Punkte.",
+"text": "Das ist falsch. Das war nichts. Null Punkte.",
+"ref": [
+"Das ist falsch. Das war nichts. Null Punkte."
+]
+},
+{
+"id": "lw2",
+"who": "llambi",
+"t": 0,
+"show": "Das ist falsch. Da hat ja mein Taschenrechner mehr Rhythmus.",
+"text": "Das ist falsch. Da hat ja mein Taschenrechner mehr Rhythmus.",
+"ref": [
+"Das ist falsch. Da hat ja mein Taschenrechner mehr Rhythmus."
+]
+},
+{
+"id": "lw3",
+"who": "llambi",
+"t": 0,
+"show": "Leider falsch. Und nein, die Null ist kein Buchstabe.",
+"text": "Leider falsch. Und nein, die Null ist kein Buchstabe.",
+"ref": [
+"Leider falsch. Und nein, die Null ist kein Buchstabe."
+]
+},
+{
+"id": "lw4",
+"who": "llambi",
+"t": 0,
+"show": "Leider falsch. Ich habe schon Christbäume mit mehr Taktgefühl gesehen.",
+"text": "Leider falsch. Ich habe schon Christbäume mit mehr Taktgefühl gesehen.",
+"ref": [
+"Leider falsch. Ich habe schon Christbäume mit mehr Taktgefühl gesehen."
+]
+},
+{
+"id": "lw5",
+"who": "llambi",
+"t": 0,
+"show": "Das ist leider falsch. Aber immerhin: falsch mit Haltung.",
+"text": "Das ist leider falsch. Aber immerhin, falsch mit Haltung.",
+"ref": [
+"Das ist leider falsch. Aber immerhin: falsch mit Haltung.",
+"Das ist leider falsch. Aber immerhin, falsch mit Haltung."
+]
+},
+{
+"id": "f0",
+"who": "victoria",
+"t": 0,
+"show": "Das waren zwanzig Fragen! Jetzt wird zusammengezählt.",
+"text": "Das waren zwanzig Fragen! Jetzt wird zusammengezählt.",
+"ref": [
+"Das waren zwanzig Fragen! Jetzt wird zusammengezählt."
+]
+},
+{
+"id": "k1",
+"who": "daniel",
+"t": 0,
+"show": "Mehr als achtzig Prozent! Nicola, du hast es geschafft!",
+"text": "Mehr als achtzig Prozent! Nicola, du hast es geschafft!",
+"ref": [
+"Mehr als achtzig Prozent! Nicola, du hast es geschafft!"
+]
+},
+{
+"id": "k2",
+"who": "daniel",
+"t": 0,
+"show": "Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ostendorf!",
+"text": [
+"Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ostendorf!",
+"Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ostendorf!"
+],
+"ref": [
+"Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ostendorf!"
+]
+},
+{
+"id": "k2o",
+"who": "daniel",
+"t": 0,
+"show": "Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ossendorf!",
+"text": [
+"Königin kann ja jeder! Hiermit krönen wir dich zum König von Köln Ossendorf!",
+"Königin kann ja jeder. Hiermit krönen wir dich, zum König von Köln Ossendorf!"
+],
+"ref": [
+"Königin kann ja jeder. Hiermit krönen wir dich zum König von Köln-Ossendorf!"
+]
+},
+{
+"id": "k3",
+"who": "nicola",
+"t": 0,
+"show": "Ich bin König! Weimar, ich komme mit Krone nach Hause!",
+"text": "Ich bin König! Weimar, ich komme mit Krone nach Hause!",
+"ref": [
+"Ich bin König! Weimar, ich komme mit Krone nach Hause!"
+]
+},
+{
+"id": "k4",
+"who": "llambi",
+"t": 0,
+"show": "Majestät. Ich verneige mich. Einmal.",
+"text": "Majestät. Ich verneige mich. Einmal.",
+"ref": [
+"Majestät. Ich verneige mich. Einmal."
+]
+},
+{
+"id": "v1",
+"who": "victoria",
+"t": 0,
+"show": "So knapp an der Krone vorbei! Für uns bist du trotzdem königlich.",
+"text": "So knapp an der Krone vorbei! Für uns bist du trotzdem königlich.",
+"ref": [
+"So knapp an der Krone vorbei! Für uns bist du trotzdem königlich."
+]
+},
+{
+"id": "v2",
+"who": "daniel",
+"t": 0,
+"show": "Die Krone bleibt heute im Schrank. Aber die Plätzchen gehören dir!",
+"text": "Die Krone bleibt heute im Schrank. Aber die Plätzchen gehören dir!",
+"ref": [
+"Die Krone bleibt heute im Schrank. Aber die Plätzchen gehören dir!"
+]
+},
+{
+"id": "v3",
+"who": "llambi",
+"t": 0,
+"show": "Üben, üben, üben. Und dann kommst du wieder.",
+"text": "Üben, üben, üben. Und dann kommst du wieder.",
+"ref": [
+"Üben, üben, üben. Und dann kommst du wieder."
+]
+}
+]

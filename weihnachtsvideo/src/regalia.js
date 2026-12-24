@@ -1,0 +1,21 @@
+/* Krone, Königsmantel und Punktetafeln für das Quiz */
+import * as THREE from 'three';
+import {V,M,merge,TAU,tex,Grid,lerp,ss} from './lib.js';
+const std=o=>new THREE.MeshStandardMaterial(o);
+export function makeCrown(){const G=new THREE.Group();const gold=std({color:0xf0b93c,metalness:1,roughness:.2,emissive:0x5a3500,emissiveIntensity:.35,side:THREE.DoubleSide});const R=.100;
+  const band=new THREE.Mesh(new THREE.CylinderGeometry(R*1.06,R,.040,40,1,true),gold);band.position.y=.026;G.add(band);
+  const sp=new THREE.SphereGeometry(1,14,10),L=[],P=[];const n=8;for(let i=0;i<n;i++){const a=i/n*TAU,s=Math.sin(a),c=Math.cos(a),big=i%2===0;const h=big?.095:.066;const g=new THREE.ConeGeometry(.030,h,4);L.push({g,m:M(s*R*1.09,.044+h/2,c*R*1.09,.10,a,0,1,1,.32),c:'#ffffff'});P.push({g:sp,m:M(s*R*1.13,.050+h,c*R*1.13,0,0,0,big?.0135:.010)})}
+  G.add(new THREE.Mesh(merge(L),gold));G.add(new THREE.Mesh(merge(P),std({color:0xfff4dc,metalness:.2,roughness:.2,emissive:0x8a7040,emissiveIntensity:.3})));
+  const gem=[];for(let i=0;i<16;i++){const a=(i+.5)/16*TAU;gem.push({g:sp,m:M(Math.sin(a)*R*1.05,.027,Math.cos(a)*R*1.05,0,a,0,.0095,.0115,.006),c:['#e0102e','#1450d8','#0c9a4a','#e0102e'][i%4]})}G.add(new THREE.Mesh(merge(gem),std({vertexColors:true,metalness:.1,roughness:.08,emissive:0x222222})));
+  const vel=new THREE.Mesh(new THREE.SphereGeometry(R*.96,24,12,0,TAU,0,Math.PI/2),std({color:0xa5102c,roughness:.8}));vel.scale.y=.75;vel.position.y=.03;G.add(vel);
+  const fur=new THREE.Mesh(new THREE.TorusGeometry(R*1.0,.0165,10,48),std({color:0xfbfaf6,roughness:.95}));fur.rotation.x=Math.PI/2;fur.position.y=.004;G.add(fur);G.traverse(m=>m.castShadow=true);return G}
+/* Mantel: Hermelinkragen und roter Umhang, folgt dem Brustkorb der Figur */
+export function makeCape(){const G=new THREE.Group();const dots=tex(512,64,(c,w,h)=>{c.fillStyle='#fbfaf6';c.fillRect(0,0,w,h);c.fillStyle='#15131a';for(let i=0;i<26;i++){const x=(i+.5)/26*w,y=(i%3+.5)/3*h;c.beginPath();c.ellipse(x,y,3,8,0,0,TAU);c.fill()}});
+  const col=new THREE.Mesh(new THREE.TorusGeometry(.150,.047,14,56),std({map:dots,roughness:.95}));col.rotation.x=Math.PI/2+.22;col.scale.set(1.12,.86,1);G.add(col);
+  const cloth=new Grid(40,16,std({color:0xb01030,roughness:.7,side:THREE.DoubleSide}),{wrap:false});const edge=new Grid(40,3,std({color:0xfbfaf6,roughness:.95,side:THREE.DoubleSide}),{wrap:false});G.add(cloth.mesh,edge.mesh);
+  return{G,update(f,p,t){G.position.set(0,0,0);const N=f.N;col.position.set(N.x,N.y-.040,N.z);col.rotation.set(0,0,0);col.quaternion.copy(f.qc).multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(Math.PI/2+.20,0,0)));
+    const y=p.yaw,cs=Math.cos(y),sn=Math.sin(y);const pt=(u,v)=>{const a=lerp(-1.95,1.95,u);const r=lerp(.165,.40,Math.pow(v,.8))+.018*v*Math.sin(u*34+t*1.1);const x=Math.sin(a)*r*1.12,z=-Math.cos(a)*r*.86-.02;const yy=lerp(N.y-.055,.05,v);return[N.x+cs*x+sn*z,yy,N.z-sn*x+cs*z]};
+    for(let j=0;j<16;j++)for(let i=0;i<=40;i++)cloth.set(i,j,...pt(i/40,j/15));cloth.done(1);for(let j=0;j<3;j++)for(let i=0;i<=40;i++){const q=pt(i/40,.95+.05*j/2);q[1]+=0;edge.set(i,j,(q[0]-N.x)*1.02+N.x,q[1],(q[2]-N.z)*1.02+N.z)}edge.done(1);cloth.g.boundingSphere.center.copy(N);edge.g.boundingSphere.center.copy(N)}}}
+/* Punktetafel: runde Scheibe mit Griff, Vorderseite +z */
+export function makePaddle(num,good){const G=new THREE.Group();const face=tex(256,256,(c,w,h)=>{const g=c.createRadialGradient(w/2,h*.4,8,w/2,h/2,w*.55);g.addColorStop(0,good?'#d8203c':'#5a6070');g.addColorStop(1,good?'#7a0a22':'#23262f');c.fillStyle=g;c.fillRect(0,0,w,h);c.strokeStyle='#f3cf78';c.lineWidth=9;c.beginPath();c.arc(w/2,h/2,w*.42,0,TAU);c.stroke();c.fillStyle='#fff6dc';c.textAlign='center';c.textBaseline='middle';c.font=`600 ${num.length>1?128:150}px Montserrat`;c.fillText(num,w/2-(num.length>1?5:0),h/2+8)});
+  const d=new THREE.Mesh(new THREE.CircleGeometry(.165,48),std({map:face,roughness:.55,emissive:0xffffff,emissiveMap:face,emissiveIntensity:.35}));d.position.z=.0125;const rim=new THREE.Mesh(new THREE.CylinderGeometry(.176,.176,.022,48),std({color:0xe2b04a,metalness:1,roughness:.25}));rim.rotation.x=Math.PI/2;const h=new THREE.Mesh(new THREE.CylinderGeometry(.013,.016,.22,12),std({color:0xe2b04a,metalness:1,roughness:.3}));h.position.y=-.27;G.add(d,rim,h);G.traverse(m=>m.castShadow=true);return G}

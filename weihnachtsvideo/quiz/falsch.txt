@@ -1,0 +1,150 @@
+1|Massimo Sinató|Christian Polanc|Renata Lusin
+2|Evgeny Vinokurov|Zsolt Sándor Cseke|Massimo Sinató
+3|Oliver Pocher|Giovanni Zarrella|Moritz Hans
+4|Sophia Thomalla|Lili Paul-Roncalli|Minh-Khai Phan-Thi
+5|Graz|Salzburg|München
+6|Motsi Mabuse|Oana Nechiti|Ekaterina Leonova
+7|Luft|Arndt|Maksina
+8|Massimo Sinató|Erich Klann|Christian Bärens
+9|Österreich|Kanada|Russland
+10|Valentin Lusin|Evgeny Vinokurov|Alexandru Ionel
+11|Moskau|Sankt Petersburg|Kasan
+12|Sportwissenschaft|Medizin|Jura
+13|Psychologie|Modedesign|Architektur
+14|Moskau|Wolgograd|Kiew
+15|Ungarn|Slowakei|Österreich
+16|Valentin Lusin|Massimo Sinató|Erich Klann
+17|Christian Polanc|Vadim Garbuzov|Valentin Lusin
+18|Einmal|Zweimal|Fünfmal
+19|Christian Polanc und Zsolt Sándor Cseke|Vadim Garbuzov und Evgeny Vinokurov|Alexandru Ionel und Mikael Tatarkin
+20|Malika Dzumaev|Patricija Ionel|Mariia Maksina
+21|Milano|Vanessa Borck|Diego Pooth
+22|Fabian Hambüchen|Taliso Engel|Gabriel Kelly
+23|Jana Wosnitza|Detlef Soost|Tony Bauer
+24|Julia Beautx|Philipp Boy|Mimi Kraus
+25|Janin Ullmann|Mathias Mester|Amira Pocher
+26|Valentina Pahde|Nicolas Puschmann|Simon Zachenhuber
+27|Moritz Hans|Luca Hänni|Laura Müller
+28|Ella Endlich|Benjamin Piwko|Oliver Pocher
+29|Judith Williams|Julia Dietze|Barbara Meier
+30|Sylvie Meis|Nazan Eckes|Rebecca Mir
+31|Sıla Şahin|Paul Janke|Balian Buschbaum
+32|Wolke Hegenbarth|Heide Simonis|Jürgen Hingsen
+33|Rebecca Mir|Joana Zimmer|Gitte Hænning
+34|Enissa Amani|Cora Schumacher|Panagiota Petridou
+35|Luca Hänni|Tijan Njie|Martin Klempnow
+36|Taliso Engel|Marc Eggers|Ben Blümel
+37|Jana Pallaske|Sonja Kirchberger|Nastassja Kinski
+38|Ilse DeLange|Lola Weippert|Auma Obama
+39|Hans Sarpei|Wayne Carpendale|Pascal Hens
+40|2007 und 2008|2009 und 2010|2011 und 2012
+41|2004|2008|2010
+42|Motsi Mabuse|Jorge González|Harald Glööckler
+43|20|40|50
+44|Dancing with the Stars|Dancing on Ice|So You Think You Can Dance
+45|Berlin|Hamburg|München
+46|Hape Kerkeling|Thore Schölermann|Marco Schreyl
+47|Dancing Queen|Dance Champion|Tanzkönig
+48|Nigeria|Ghana|Kenia
+49|Das Supertalent|Deutschland sucht den Superstar|Popstars
+50|Spanien|Mexiko|Brasilien
+51|Nazan Eckes und Daniel Hartwich|Sylvie Meis und Daniel Hartwich|Sonja Zietlow und Dirk Bach
+52|Steuerberater|Rechtsanwalt|Polizist
+53|Modedesign|Choreografie|Architektur
+54|Tanja Szewczenko|Kati Winkler|Marika Kilius
+55|Thomas Rath|Guido Maria Kretschmer|Wolfgang Joop
+56|Pascal Hens|Christian Polanc|Jan Köppen
+57|20|30|50
+58|Köln|Hamburg|München
+59|2007|2010|2013
+60|Samba|Jive|Quickstep
+61|Ekaterina Leonova|Kathrin Menzinger|Christina Luft
+62|Renata Lusin|Kathrin Menzinger|Ekaterina Leonova
+63|Malika Dzumaev|Anastasia Maruster|Patricija Ionel
+64|Massimo Sinató|Christian Polanc|Vadim Garbuzov
+65|Valentin Lusin|Christian Polanc|Erich Klann
+66|Valentin Lusin|Massimo Sinató|Erich Klann
+67|Ekaterina Leonova|Malika Dzumaev|Kathrin Menzinger
+68|Massimo Sinató|Andrzej Cibis|Christian Polanc
+69|Ekaterina Leonova|Oana Nechiti|Isabel Edvardsson
+70|Evgeny Vinokurov|Valentin Lusin|Andrzej Cibis
+71|Malika Dzumaev|Victoria Sauerwald|Renata Lusin
+72|Ekaterina Leonova|Kathrin Menzinger|Patricija Ionel
+73|Renata Lusin|Christina Luft|Isabel Edvardsson
+74|Malika Dzumaev|Renata Lusin|Patricija Ionel
+75|Massimo Sinató|Valentin Lusin|Andrzej Cibis
+76|Motsi Mabuse|Oana Nechiti|Helena Kaschurow
+77|Isabel Edvardsson|Oana Nechiti|Kathrin Menzinger
+78|Christian Polanc|Massimo Sinató|Robert Beitsch
+79|Gil Ofarim|Bastiaan Ragas|Maximilian Arland
+80|Ekaterina Leonova|Kathrin Menzinger|Isabel Edvardsson
+101|Ella Endlich|Gabriel Kelly|Valentina Pahde
+102|Rund 3,2 Millionen|Rund 5,4 Millionen|Rund 10,8 Millionen
+103|6|9|12
+104|Null|Minus zehn|Elf
+105|11|20|100
+106|Den Jive von Milano|Den Freestyle von Milano|Den Tango von Vanessa Borck
+107|Harry Wijnvoord|Karl Dall|Dieter Thomas Heck
+108|8|10|12
+109|Die 50. Ausgabe|Die 200. Ausgabe|20 Jahre Let’s Dance
+110|Gabriel Kelly|Taliso Engel|Fabian Hambüchen
+111|Anna Ermakova|Ella Endlich|Vanessa Mai
+112|51,84 Prozent|55,10 Prozent|63,27 Prozent
+113|24,15|26,90|29,95
+114|Angelina Kirsch|Ann-Kathrin Brömmel|Cheyenne Pahde
+115|8,40|12,75|17,30
+116|30|35|50
+117|Gabriel Kelly und Malika Dzumaev|Diego Pooth und Ekaterina Leonova|Anna Ermakova und Valentin Lusin
+118|Manuel Cortez|Maite Kelly|Sylvie van der Vaart
+119|Judith Williams|Julia Dietze|Barbara Meier
+120|Eric Stehfest|Michael Wendler|Niels Ruf
+121|Bis zu 10 Stunden|Bis zu 25 Stunden|Bis zu 200 Stunden
+122|100 bis 300 Euro|5.000 bis 8.000 Euro|10.000 bis 15.000 Euro
+123|Klatschen|Lachen|Mitsingen
+124|250|512|2.100
+125|Montagmorgen|Donnerstagabend|Freitagmittag
+126|Einen Stier|Einen Matrosen|Einen König
+127|Brasilien|Argentinien|Spanien
+128|Nach einem Tänzer|Nach einem Schuh|Nach einem Cocktail
+129|Die Stimme von Joachim Llambi|Ein Stechen auf dem Parkett|Das Los
+130|Pascal Hens|Heinrich Popow|Mathias Mester
+131|Harald Glööckler|Guido Maria Kretschmer|Anja Gockel
+132|Egon Hoegen|Manfred Lehmann|Tommi Piper
+133|Florian Wieder|Katia Convents|Ute Lemper
+134|Hape Kerkeling|Thomas Gottschalk|Frank Elstner
+135|60|150|2.500
+136|30 Sekunden|10 Minuten|20 Minuten
+137|Massimo Sinató|Erich Klann|Evgeny Vinokurov
+138|Pérez Prado|Astor Piazzolla|Tito Puente
+139|Fast Swing and Polka|Rapid Charleston Step|Quick Tango and Twostep
+140|30|90|120
+141|Moritz Hans|Rúrik Gíslason|Fabian Hambüchen
+142|Als Bootsverleiher|Als Rettungsschwimmer|Als Fischverkäufer
+143|Modedesign|Schauspiel|Jura
+144|Medizin|Architektur|Betriebswirtschaft
+145|Bäcker|Friseur|Elektriker
+146|Der Preis ist heiß|Ruck Zuck|Glücksrad
+147|Krawattenmann des Jahres|Bart des Jahres|Tanzbär des Jahres
+148|Norwegen|Dänemark|Finnland
+149|Musik und Deutsch|Mathematik und Physik|Kunst und Geschichte
+150|In den USA|In Spanien|In Norwegen
+151|Für das Präsidentenamt|Für den Fußballverband|Für das Bürgermeisteramt
+152|Beim Eurovision Song Contest|Bei der Oscar-Verleihung|Im Buckingham-Palast
+153|Bei Olympischen Spielen|Beim Eurovision Song Contest|Bei Holiday on Ice
+154|Mit zu hohen Absätzen|Mit einem Schlager|Mit einer Modenschau
+155|Moskau|Taschkent|Almaty
+156|Lettland|Estland|Polen
+157|Sportmanagement|Psychologie|Germanistik
+158|Jura|Medizin|Modedesign
+159|6-mal|12-mal|41-mal
+160|Phil Taylor|Gerwyn Price|Max Hopp
+161|Ingolf Lück|Wayne Carpendale|Pascal Hens
+162|Motsi Mabuse|Heidi Klum|Das Sofakissen
+163|Ingolf Lück|Diego Pooth|René Casselly
+164|Victoria Swarovski|Anna Ermakova|Magdalena Brzeska
+165|Der Abspann|Die Wettervorhersage|Das Sandmännchen
+166|Rúrik Gíslason|Wayne Carpendale|Gabriel Kelly
+167|Joachim Llambi|Hape Kerkeling|Ingolf Lück
+168|Joachim Llambi|Daniel Hartwich|Das Buffet
+169|Joachim Llambi|Jorge González|Harald Glööckler
+170|Tango|Langsamer Walzer|Rumba

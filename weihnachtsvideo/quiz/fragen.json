@@ -1,0 +1,2185 @@
+{
+"kategorien": [
+"Profitänzer",
+"Gewinner der Jahre",
+"Rund um die Show",
+"Wer tanzte mit wem?",
+"Wahr oder falsch",
+"Rekorde und Kurioses",
+"Hinter den Kulissen",
+"Leben neben dem Parkett",
+"Mit Augenzwinkern"
+],
+"fragen": [
+{
+"n": 1,
+"k": 0,
+"s": "Fan",
+"q": "Wer hat Let’s Dance als Profi am häufigsten gewonnen (Stand 2026)?",
+"a": "Ekaterina Leonova",
+"f": [
+"Massimo Sinató",
+"Christian Polanc",
+"Renata Lusin"
+],
+"e": "Ekaterina Leonova hat viermal gewonnen: 2017, 2018, 2019 und 2025."
+},
+{
+"n": 2,
+"k": 0,
+"s": "Fan",
+"q": "Mit welchem Profitänzer ist Renata Lusin verheiratet?",
+"a": "Valentin Lusin",
+"f": [
+"Evgeny Vinokurov",
+"Zsolt Sándor Cseke",
+"Massimo Sinató"
+],
+"e": "Renata und Valentin Lusin haben 2014 geheiratet."
+},
+{
+"n": 3,
+"k": 0,
+"s": "Fan",
+"q": "Welchen ihrer Tanzpartner hat Christina Luft 2023 geheiratet?",
+"a": "Luca Hänni",
+"f": [
+"Oliver Pocher",
+"Giovanni Zarrella",
+"Moritz Hans"
+],
+"e": "Es war Luca Hänni. Die beiden tanzten 2020 zusammen und heirateten im August 2023."
+},
+{
+"n": 4,
+"k": 0,
+"s": "Fan",
+"q": "Welche Tanzpartnerin wurde später die Ehefrau von Massimo Sinató?",
+"a": "Rebecca Mir",
+"f": [
+"Sophia Thomalla",
+"Lili Paul-Roncalli",
+"Minh-Khai Phan-Thi"
+],
+"e": "Rebecca Mir und Massimo Sinató tanzten 2012 zusammen und heirateten 2015 auf Sizilien."
+},
+{
+"n": 5,
+"k": 0,
+"s": "Fan",
+"q": "Aus welcher Stadt kommt Kathrin Menzinger?",
+"a": "Wien",
+"f": [
+"Graz",
+"Salzburg",
+"München"
+],
+"e": "Kathrin Menzinger wurde 1988 in Wien geboren."
+},
+{
+"n": 6,
+"k": 0,
+"s": "Fan",
+"q": "Welche Profitänzerin gewann 2006 die allererste Staffel?",
+"a": "Isabel Edvardsson",
+"f": [
+"Motsi Mabuse",
+"Oana Nechiti",
+"Ekaterina Leonova"
+],
+"e": "Isabel Edvardsson gewann 2006 zusammen mit Wayne Carpendale."
+},
+{
+"n": 7,
+"k": 0,
+"s": "Fan",
+"q": "Wie hieß Patricija Ionel vor ihrer Hochzeit?",
+"a": "Belousova",
+"f": [
+"Luft",
+"Arndt",
+"Maksina"
+],
+"e": "Sie hieß Patricija Belousova. 2022 heiratete sie den Profitänzer Alexandru Ionel."
+},
+{
+"n": 8,
+"k": 0,
+"s": "Fan",
+"q": "Wer gewann mit Susan Sideropoulos und später mit Maite Kelly?",
+"a": "Christian Polanc",
+"f": [
+"Massimo Sinató",
+"Erich Klann",
+"Christian Bärens"
+],
+"e": "Christian Polanc gewann 2007 mit Susan Sideropoulos und 2011 mit Maite Kelly."
+},
+{
+"n": 9,
+"k": 0,
+"s": "Fan",
+"q": "In welchem Land wurde Vadim Garbuzov geboren?",
+"a": "Ukraine",
+"f": [
+"Österreich",
+"Kanada",
+"Russland"
+],
+"e": "Vadim Garbuzov wurde in Charkiw in der Ukraine geboren. Als Kind zog er mit seinen Eltern nach Kanada."
+},
+{
+"n": 10,
+"k": 0,
+"s": "Fan",
+"q": "Mit wem gewann Malika Dzumaev 2023 die Profi-Challenge?",
+"a": "Zsolt Sándor Cseke",
+"f": [
+"Valentin Lusin",
+"Evgeny Vinokurov",
+"Alexandru Ionel"
+],
+"e": "Malika Dzumaev und Zsolt Sándor Cseke holten 2023 gemeinsam den Sieg."
+},
+{
+"n": 11,
+"k": 0,
+"s": "Profi",
+"q": "In welcher Stadt wurde Ekaterina Leonova geboren?",
+"a": "Wolgograd",
+"f": [
+"Moskau",
+"Sankt Petersburg",
+"Kasan"
+],
+"e": "Ekaterina Leonova kommt aus Wolgograd. 2008 zog sie nach Köln."
+},
+{
+"n": 12,
+"k": 0,
+"s": "Profi",
+"q": "Welches Fach hat Christina Hänni studiert?",
+"a": "Psychologie",
+"f": [
+"Sportwissenschaft",
+"Medizin",
+"Jura"
+],
+"e": "Christina Hänni hat in Marburg Psychologie studiert und 2017 ihren Abschluss gemacht."
+},
+{
+"n": 13,
+"k": 0,
+"s": "Profi",
+"q": "Welches Fach studierte Ekaterina Leonova in Köln?",
+"a": "Betriebswirtschaft",
+"f": [
+"Psychologie",
+"Modedesign",
+"Architektur"
+],
+"e": "Sie studierte Betriebswirtschaftslehre und machte 2014 ihren Bachelor."
+},
+{
+"n": 14,
+"k": 0,
+"s": "Profi",
+"q": "In welcher Stadt wurde Renata Lusin geboren?",
+"a": "Kasan",
+"f": [
+"Moskau",
+"Wolgograd",
+"Kiew"
+],
+"e": "Renata Lusin wurde in Kasan geboren. Mit 16 Jahren kam sie nach Deutschland."
+},
+{
+"n": 15,
+"k": 0,
+"s": "Profi",
+"q": "In welchem Land wurde Zsolt Sándor Cseke geboren?",
+"a": "Rumänien",
+"f": [
+"Ungarn",
+"Slowakei",
+"Österreich"
+],
+"e": "Der Name klingt ungarisch, geboren wurde er aber in Salonta in Rumänien."
+},
+{
+"n": 16,
+"k": 0,
+"s": "Profi",
+"q": "Mit wem wurde Kathrin Menzinger von 2015 bis 2017 Weltmeisterin im Showdance?",
+"a": "Vadim Garbuzov",
+"f": [
+"Valentin Lusin",
+"Massimo Sinató",
+"Erich Klann"
+],
+"e": "Das war Vadim Garbuzov. Die beiden waren auch privat eine Zeit lang ein Paar."
+},
+{
+"n": 17,
+"k": 0,
+"s": "Profi",
+"q": "Wer war von 2005 bis 2016 der Turnierpartner von Christina Hänni?",
+"a": "Evgeny Vinokurov",
+"f": [
+"Christian Polanc",
+"Vadim Garbuzov",
+"Valentin Lusin"
+],
+"e": "Es war Evgeny Vinokurov. Die beiden waren sogar verlobt."
+},
+{
+"n": 18,
+"k": 0,
+"s": "Profi",
+"q": "Wie oft gewann Vadim Garbuzov die österreichische Show „Dancing Stars“ (Stand 2026)?",
+"a": "Dreimal",
+"f": [
+"Einmal",
+"Zweimal",
+"Fünfmal"
+],
+"e": "Er gewann dreimal: 2012 mit Petra Frey, 2014 mit Roxanne Rapp und 2020 mit Michaela Kirchgasser."
+},
+{
+"n": 19,
+"k": 0,
+"s": "Profi",
+"q": "Welches Männer-Duo gewann 2024 die Profi-Challenge?",
+"a": "Massimo Sinató und Valentin Lusin",
+"f": [
+"Christian Polanc und Zsolt Sándor Cseke",
+"Vadim Garbuzov und Evgeny Vinokurov",
+"Alexandru Ionel und Mikael Tatarkin"
+],
+"e": "Massimo Sinató und Valentin Lusin gewannen 2024 zusammen."
+},
+{
+"n": 20,
+"k": 0,
+"s": "Profi",
+"q": "Welche Profitänzerin war 2026 zum ersten Mal dabei?",
+"a": "Victoria Sauerwald",
+"f": [
+"Malika Dzumaev",
+"Patricija Ionel",
+"Mariia Maksina"
+],
+"e": "Victoria Sauerwald war 2026 neu und tanzte mit Vanessa Borck."
+},
+{
+"n": 21,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2026?",
+"a": "Anna-Carina Woitschack",
+"f": [
+"Milano",
+"Vanessa Borck",
+"Diego Pooth"
+],
+"e": "Anna-Carina Woitschack gewann 2026 mit Evgeny Vinokurov."
+},
+{
+"n": 22,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2025?",
+"a": "Diego Pooth",
+"f": [
+"Fabian Hambüchen",
+"Taliso Engel",
+"Gabriel Kelly"
+],
+"e": "Diego Pooth gewann 2025 mit Ekaterina Leonova."
+},
+{
+"n": 23,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2024?",
+"a": "Gabriel Kelly",
+"f": [
+"Jana Wosnitza",
+"Detlef Soost",
+"Tony Bauer"
+],
+"e": "Gabriel Kelly gewann 2024 mit Malika Dzumaev."
+},
+{
+"n": 24,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2023?",
+"a": "Anna Ermakova",
+"f": [
+"Julia Beautx",
+"Philipp Boy",
+"Mimi Kraus"
+],
+"e": "Anna Ermakova gewann 2023 mit Valentin Lusin."
+},
+{
+"n": 25,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2022?",
+"a": "René Casselly",
+"f": [
+"Janin Ullmann",
+"Mathias Mester",
+"Amira Pocher"
+],
+"e": "René Casselly gewann 2022 mit Kathrin Menzinger."
+},
+{
+"n": 26,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2021?",
+"a": "Rúrik Gíslason",
+"f": [
+"Valentina Pahde",
+"Nicolas Puschmann",
+"Simon Zachenhuber"
+],
+"e": "Der frühere isländische Fußballer Rúrik Gíslason gewann 2021 mit Renata Lusin."
+},
+{
+"n": 27,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2020?",
+"a": "Lili Paul-Roncalli",
+"f": [
+"Moritz Hans",
+"Luca Hänni",
+"Laura Müller"
+],
+"e": "Lili Paul-Roncalli gewann 2020 mit Massimo Sinató."
+},
+{
+"n": 28,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2019?",
+"a": "Pascal Hens",
+"f": [
+"Ella Endlich",
+"Benjamin Piwko",
+"Oliver Pocher"
+],
+"e": "Der frühere Handballer Pascal Hens gewann 2019 mit Ekaterina Leonova."
+},
+{
+"n": 29,
+"k": 1,
+"s": "Fan",
+"q": "Wer wurde Dancing Star 2018?",
+"a": "Ingolf Lück",
+"f": [
+"Judith Williams",
+"Julia Dietze",
+"Barbara Meier"
+],
+"e": "Ingolf Lück gewann 2018 mit Ekaterina Leonova."
+},
+{
+"n": 30,
+"k": 1,
+"s": "Fan",
+"q": "Wer gewann die Show und wurde zwei Jahre später ihre Moderatorin?",
+"a": "Victoria Swarovski",
+"f": [
+"Sylvie Meis",
+"Nazan Eckes",
+"Rebecca Mir"
+],
+"e": "Victoria Swarovski gewann 2016 mit Erich Klann. Seit 2018 moderiert sie."
+},
+{
+"n": 31,
+"k": 1,
+"s": "Profi",
+"q": "Wer gewann 2013?",
+"a": "Manuel Cortez",
+"f": [
+"Sıla Şahin",
+"Paul Janke",
+"Balian Buschbaum"
+],
+"e": "Manuel Cortez gewann 2013 mit Melissa Ortiz-Gomez."
+},
+{
+"n": 32,
+"k": 1,
+"s": "Profi",
+"q": "Wer gewann 2006 die erste Staffel?",
+"a": "Wayne Carpendale",
+"f": [
+"Wolke Hegenbarth",
+"Heide Simonis",
+"Jürgen Hingsen"
+],
+"e": "Wayne Carpendale war der erste Sieger. Wolke Hegenbarth wurde Zweite."
+},
+{
+"n": 33,
+"k": 1,
+"s": "Profi",
+"q": "Wer gewann 2012, obwohl sie zwischendurch schon ausgeschieden war?",
+"a": "Magdalena Brzeska",
+"f": [
+"Rebecca Mir",
+"Joana Zimmer",
+"Gitte Hænning"
+],
+"e": "Magdalena Brzeska rückte für Gitte Hænning nach und gewann mit Erich Klann."
+},
+{
+"n": 34,
+"k": 1,
+"s": "Profi",
+"q": "Wer wurde 2015 Zweite hinter Hans Sarpei?",
+"a": "Minh-Khai Phan-Thi",
+"f": [
+"Enissa Amani",
+"Cora Schumacher",
+"Panagiota Petridou"
+],
+"e": "Minh-Khai Phan-Thi wurde mit Massimo Sinató Zweite, obwohl die Jury ihr im Finale mehr Punkte gab."
+},
+{
+"n": 35,
+"k": 1,
+"s": "Profi",
+"q": "Wer wurde 2020 Zweiter hinter Lili Paul-Roncalli?",
+"a": "Moritz Hans",
+"f": [
+"Luca Hänni",
+"Tijan Njie",
+"Martin Klempnow"
+],
+"e": "Der Kletterer Moritz Hans wurde mit Renata Lusin Zweiter. Luca Hänni kam auf Platz drei."
+},
+{
+"n": 36,
+"k": 1,
+"s": "Profi",
+"q": "Wer bekam im Finale 2025 alle 90 Jurypunkte und gewann trotzdem nicht?",
+"a": "Fabian Hambüchen",
+"f": [
+"Taliso Engel",
+"Marc Eggers",
+"Ben Blümel"
+],
+"e": "Fabian Hambüchen hatte 90 Punkte, Taliso Engel 89 und Diego Pooth 87. Das Publikum wählte Diego."
+},
+{
+"n": 37,
+"k": 1,
+"s": "Profi",
+"q": "Wer wurde 2016 Zweite hinter Victoria Swarovski?",
+"a": "Sarah Lombardi",
+"f": [
+"Jana Pallaske",
+"Sonja Kirchberger",
+"Nastassja Kinski"
+],
+"e": "Sarah Lombardi wurde mit Robert Beitsch Zweite."
+},
+{
+"n": 38,
+"k": 1,
+"s": "Profi",
+"q": "Wer bekam im Finale 2021 alle 90 Jurypunkte und wurde Zweite?",
+"a": "Valentina Pahde",
+"f": [
+"Ilse DeLange",
+"Lola Weippert",
+"Auma Obama"
+],
+"e": "Valentina Pahde hatte 90 Punkte. Rúrik Gíslason bekam 89 und gewann durch das Publikum."
+},
+{
+"n": 39,
+"k": 1,
+"s": "Profi",
+"q": "Wer gewann im Alter von 60 Jahren und ist damit der älteste Sieger (Stand 2026)?",
+"a": "Ingolf Lück",
+"f": [
+"Hans Sarpei",
+"Wayne Carpendale",
+"Pascal Hens"
+],
+"e": "Ingolf Lück war bei seinem Sieg 2018 schon 60 Jahre alt."
+},
+{
+"n": 40,
+"k": 1,
+"s": "Profi",
+"q": "In welchen beiden Jahren gab es keine Staffel?",
+"a": "2008 und 2009",
+"f": [
+"2007 und 2008",
+"2009 und 2010",
+"2011 und 2012"
+],
+"e": "Nach der zweiten Staffel 2007 war Pause. Erst 2010 ging es weiter."
+},
+{
+"n": 41,
+"k": 2,
+"s": "Fan",
+"q": "In welchem Jahr lief Let’s Dance zum ersten Mal im deutschen Fernsehen?",
+"a": "2006",
+"f": [
+"2004",
+"2008",
+"2010"
+],
+"e": "Die erste Show lief am 3. April 2006 bei RTL."
+},
+{
+"n": 42,
+"k": 2,
+"s": "Fan",
+"q": "Wer sitzt schon seit der ersten Staffel in der Jury?",
+"a": "Joachim Llambi",
+"f": [
+"Motsi Mabuse",
+"Jorge González",
+"Harald Glööckler"
+],
+"e": "Joachim Llambi ist seit 2006 dabei. Motsi Mabuse kam 2011 dazu, Jorge González 2013."
+},
+{
+"n": 43,
+"k": 2,
+"s": "Fan",
+"q": "Wie viele Punkte kann die dreiköpfige Jury höchstens für einen Tanz geben?",
+"a": "30",
+"f": [
+"20",
+"40",
+"50"
+],
+"e": "Es sind 30 Punkte, also zehn von jedem Jurymitglied."
+},
+{
+"n": 44,
+"k": 2,
+"s": "Fan",
+"q": "Wie heißt das britische Original von Let’s Dance?",
+"a": "Strictly Come Dancing",
+"f": [
+"Dancing with the Stars",
+"Dancing on Ice",
+"So You Think You Can Dance"
+],
+"e": "Das Original heißt „Strictly Come Dancing“ und läuft bei der BBC."
+},
+{
+"n": 45,
+"k": 2,
+"s": "Fan",
+"q": "Aus welcher Stadt kommen die Shows seit 2011?",
+"a": "Köln",
+"f": [
+"Berlin",
+"Hamburg",
+"München"
+],
+"e": "Gedreht wird in den MMC-Studios in Köln."
+},
+{
+"n": 46,
+"k": 2,
+"s": "Fan",
+"q": "Wer wurde 2018 der feste Moderationspartner von Victoria Swarovski?",
+"a": "Daniel Hartwich",
+"f": [
+"Hape Kerkeling",
+"Thore Schölermann",
+"Marco Schreyl"
+],
+"e": "Daniel Hartwich moderierte schon seit 2010 und bekam 2018 Victoria Swarovski an die Seite."
+},
+{
+"n": 47,
+"k": 2,
+"s": "Fan",
+"q": "Welchen Titel bekommt der Sieger oder die Siegerin?",
+"a": "Dancing Star",
+"f": [
+"Dancing Queen",
+"Dance Champion",
+"Tanzkönig"
+],
+"e": "Wer gewinnt, heißt „Dancing Star“ mit der jeweiligen Jahreszahl."
+},
+{
+"n": 48,
+"k": 2,
+"s": "Fan",
+"q": "In welchem Land wurde Motsi Mabuse geboren?",
+"a": "Südafrika",
+"f": [
+"Nigeria",
+"Ghana",
+"Kenia"
+],
+"e": "Motsi Mabuse wurde 1981 in Südafrika geboren."
+},
+{
+"n": 49,
+"k": 2,
+"s": "Fan",
+"q": "In welcher Show war Jorge González früher Laufstegtrainer?",
+"a": "Germany’s Next Topmodel",
+"f": [
+"Das Supertalent",
+"Deutschland sucht den Superstar",
+"Popstars"
+],
+"e": "Er trainierte die Kandidatinnen von „Germany’s Next Topmodel“, bevor er 2013 in die Jury kam."
+},
+{
+"n": 50,
+"k": 2,
+"s": "Fan",
+"q": "Aus welchem Land kommt Jorge González?",
+"a": "Kuba",
+"f": [
+"Spanien",
+"Mexiko",
+"Brasilien"
+],
+"e": "Jorge González ist gebürtiger Kubaner."
+},
+{
+"n": 51,
+"k": 2,
+"s": "Profi",
+"q": "Wer moderierte 2006 die erste Staffel?",
+"a": "Nazan Eckes und Hape Kerkeling",
+"f": [
+"Nazan Eckes und Daniel Hartwich",
+"Sylvie Meis und Daniel Hartwich",
+"Sonja Zietlow und Dirk Bach"
+],
+"e": "Nazan Eckes und Hape Kerkeling führten durch die ersten beiden Staffeln."
+},
+{
+"n": 52,
+"k": 2,
+"s": "Profi",
+"q": "Welchen Beruf hatte Joachim Llambi vor seiner Fernsehkarriere?",
+"a": "Börsenmakler",
+"f": [
+"Steuerberater",
+"Rechtsanwalt",
+"Polizist"
+],
+"e": "Er lernte Bankkaufmann und arbeitete lange als Börsenmakler."
+},
+{
+"n": 53,
+"k": 2,
+"s": "Profi",
+"q": "Was hat Jorge González studiert?",
+"a": "Nuklearökologie",
+"f": [
+"Modedesign",
+"Choreografie",
+"Architektur"
+],
+"e": "Er studierte Nuklearökologie in Bratislava und schloss 1991 ab."
+},
+{
+"n": 54,
+"k": 2,
+"s": "Profi",
+"q": "Welche Eiskunstläuferin saß 2006 in der Jury?",
+"a": "Katarina Witt",
+"f": [
+"Tanja Szewczenko",
+"Kati Winkler",
+"Marika Kilius"
+],
+"e": "Es war Katarina Witt. In der zweiten Staffel übernahm Ute Lemper ihren Platz."
+},
+{
+"n": 55,
+"k": 2,
+"s": "Profi",
+"q": "Welcher Modedesigner saß 2010 in der Jury?",
+"a": "Harald Glööckler",
+"f": [
+"Thomas Rath",
+"Guido Maria Kretschmer",
+"Wolfgang Joop"
+],
+"e": "Harald Glööckler war 2010 und 2011 Juror. Thomas Rath machte später als Kandidat mit."
+},
+{
+"n": 56,
+"k": 2,
+"s": "Profi",
+"q": "Wer vertrat Joachim Llambi 2022 in der Kennenlernshow?",
+"a": "Rúrik Gíslason",
+"f": [
+"Pascal Hens",
+"Christian Polanc",
+"Jan Köppen"
+],
+"e": "Rúrik Gíslason sprang ein, weil Joachim Llambi Corona hatte."
+},
+{
+"n": 57,
+"k": 2,
+"s": "Profi",
+"q": "Wie viele Jurypunkte waren 2012 für einen Tanz höchstens möglich?",
+"a": "40",
+"f": [
+"20",
+"30",
+"50"
+],
+"e": "Damals saßen noch vier Personen in der Jury. Seit 2013 sind es drei, also 30 Punkte."
+},
+{
+"n": 58,
+"k": 2,
+"s": "Profi",
+"q": "Aus welcher Stadt kam die dritte Staffel im Jahr 2010?",
+"a": "Berlin",
+"f": [
+"Köln",
+"Hamburg",
+"München"
+],
+"e": "Die Staffel 2010 kam ausnahmsweise aus Berlin-Adlershof."
+},
+{
+"n": 59,
+"k": 2,
+"s": "Profi",
+"q": "Seit welchem Jahr sitzt Motsi Mabuse in der Jury?",
+"a": "2011",
+"f": [
+"2007",
+"2010",
+"2013"
+],
+"e": "Seit 2011. Davor tanzte sie 2007 und 2010 selbst als Profi mit."
+},
+{
+"n": 60,
+"k": 2,
+"s": "Profi",
+"q": "Welcher Tanz ersetzte 2023 den Discofox-Marathon?",
+"a": "Salsa",
+"f": [
+"Samba",
+"Jive",
+"Quickstep"
+],
+"e": "2023 gab es statt Discofox einen Salsa-Marathon."
+},
+{
+"n": 61,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Rúrik Gíslason 2021?",
+"a": "Renata Lusin",
+"f": [
+"Ekaterina Leonova",
+"Kathrin Menzinger",
+"Christina Luft"
+],
+"e": "Er tanzte mit Renata Lusin und gewann."
+},
+{
+"n": 62,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Gabriel Kelly 2024?",
+"a": "Malika Dzumaev",
+"f": [
+"Renata Lusin",
+"Kathrin Menzinger",
+"Ekaterina Leonova"
+],
+"e": "Es war Malika Dzumaev. Für sie war es der erste Sieg."
+},
+{
+"n": 63,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Diego Pooth 2025?",
+"a": "Ekaterina Leonova",
+"f": [
+"Malika Dzumaev",
+"Anastasia Maruster",
+"Patricija Ionel"
+],
+"e": "Er tanzte mit Ekaterina Leonova, die damit zum vierten Mal gewann."
+},
+{
+"n": 64,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Anna Ermakova 2023?",
+"a": "Valentin Lusin",
+"f": [
+"Massimo Sinató",
+"Christian Polanc",
+"Vadim Garbuzov"
+],
+"e": "Sie tanzte mit Valentin Lusin. Für ihn war es der erste Sieg."
+},
+{
+"n": 65,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Lili Paul-Roncalli 2020?",
+"a": "Massimo Sinató",
+"f": [
+"Valentin Lusin",
+"Christian Polanc",
+"Erich Klann"
+],
+"e": "Sie tanzte mit Massimo Sinató. Es war sein zweiter Sieg nach 2010."
+},
+{
+"n": 66,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem begann Laura Müller 2020 die Staffel?",
+"a": "Christian Polanc",
+"f": [
+"Valentin Lusin",
+"Massimo Sinató",
+"Erich Klann"
+],
+"e": "Sie begann mit Christian Polanc. In der fünften Show vertrat ihn Robert Beitsch."
+},
+{
+"n": 67,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Fabian Hambüchen 2025?",
+"a": "Anastasia Maruster",
+"f": [
+"Ekaterina Leonova",
+"Malika Dzumaev",
+"Kathrin Menzinger"
+],
+"e": "Er tanzte mit Anastasia Maruster und wurde Dritter."
+},
+{
+"n": 68,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Janin Ullmann 2022?",
+"a": "Zsolt Sándor Cseke",
+"f": [
+"Massimo Sinató",
+"Andrzej Cibis",
+"Christian Polanc"
+],
+"e": "Sie tanzte mit Zsolt Sándor Cseke bis ins Finale und wurde Zweite."
+},
+{
+"n": 69,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Oliver Pocher 2019?",
+"a": "Christina Luft",
+"f": [
+"Ekaterina Leonova",
+"Oana Nechiti",
+"Isabel Edvardsson"
+],
+"e": "Er tanzte mit Christina Luft, die heute Christina Hänni heißt."
+},
+{
+"n": 70,
+"k": 3,
+"s": "Fan",
+"q": "Mit wem tanzte Nicolas Puschmann 2021?",
+"a": "Vadim Garbuzov",
+"f": [
+"Evgeny Vinokurov",
+"Valentin Lusin",
+"Andrzej Cibis"
+],
+"e": "Er tanzte mit Vadim Garbuzov. Sie waren das erste Männerpaar der Show und wurden Dritte."
+},
+{
+"n": 71,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte der Rapper Milano 2026?",
+"a": "Marta Arndt",
+"f": [
+"Malika Dzumaev",
+"Victoria Sauerwald",
+"Renata Lusin"
+],
+"e": "Er tanzte mit Marta Arndt und wurde Zweiter."
+},
+{
+"n": 72,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Tony Bauer 2024?",
+"a": "Anastasia Stan",
+"f": [
+"Ekaterina Leonova",
+"Kathrin Menzinger",
+"Patricija Ionel"
+],
+"e": "Er tanzte mit Anastasia Stan, die heute Anastasia Maruster heißt."
+},
+{
+"n": 73,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Tijan Njie 2020?",
+"a": "Kathrin Menzinger",
+"f": [
+"Renata Lusin",
+"Christina Luft",
+"Isabel Edvardsson"
+],
+"e": "Er tanzte mit Kathrin Menzinger und kam bis ins Halbfinale."
+},
+{
+"n": 74,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte der frühere Handballer Mimi Kraus 2023?",
+"a": "Mariia Maksina",
+"f": [
+"Malika Dzumaev",
+"Renata Lusin",
+"Patricija Ionel"
+],
+"e": "Er tanzte mit Mariia Maksina. Sie war 2024 auch die Partnerin von Stefano Zarrella."
+},
+{
+"n": 75,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Ilse DeLange 2021?",
+"a": "Evgeny Vinokurov",
+"f": [
+"Massimo Sinató",
+"Valentin Lusin",
+"Andrzej Cibis"
+],
+"e": "Sie tanzte mit Evgeny Vinokurov, bis sie verletzt aufgeben musste."
+},
+{
+"n": 76,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte der Fußballer Giovane Élber 2007?",
+"a": "Isabel Edvardsson",
+"f": [
+"Motsi Mabuse",
+"Oana Nechiti",
+"Helena Kaschurow"
+],
+"e": "Er tanzte mit Isabel Edvardsson und wurde Dritter."
+},
+{
+"n": 77,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Guildo Horn 2007?",
+"a": "Motsi Mabuse",
+"f": [
+"Isabel Edvardsson",
+"Oana Nechiti",
+"Kathrin Menzinger"
+],
+"e": "Es war Motsi Mabuse. Damals war sie noch als Profitänzerin dabei."
+},
+{
+"n": 78,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Ella Endlich 2019?",
+"a": "Valentin Lusin",
+"f": [
+"Christian Polanc",
+"Massimo Sinató",
+"Robert Beitsch"
+],
+"e": "Sie tanzte mit Valentin Lusin und wurde Zweite hinter Pascal Hens."
+},
+{
+"n": 79,
+"k": 3,
+"s": "Profi",
+"q": "Für wen sprang Giovanni Zarrella 2017 ein?",
+"a": "Pietro Lombardi",
+"f": [
+"Gil Ofarim",
+"Bastiaan Ragas",
+"Maximilian Arland"
+],
+"e": "Pietro Lombardi hatte sich am Fuß verletzt. Giovanni Zarrella übernahm und wurde am Ende Vierter."
+},
+{
+"n": 80,
+"k": 3,
+"s": "Profi",
+"q": "Mit wem tanzte Kerstin Ott 2019?",
+"a": "Regina Luca",
+"f": [
+"Ekaterina Leonova",
+"Kathrin Menzinger",
+"Isabel Edvardsson"
+],
+"e": "Sie tanzte mit Regina Luca. Es war das erste Frauenpaar der Show."
+},
+{
+"n": 81,
+"k": 4,
+"s": "Fan",
+"q": "Victoria Swarovski hat Let’s Dance gewonnen, bevor sie die Show moderierte.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Sie gewann 2016 und moderiert seit 2018."
+},
+{
+"n": 82,
+"k": 4,
+"s": "Fan",
+"q": "Ekaterina Leonova gewann drei Staffeln direkt hintereinander.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Sie gewann 2017, 2018 und 2019."
+},
+{
+"n": 83,
+"k": 4,
+"s": "Fan",
+"q": "Motsi Mabuse hat bei Let’s Dance nie selbst als Profi getanzt.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sie tanzte 2007 mit Guildo Horn und 2010 mit Rolf Scheider."
+},
+{
+"n": 84,
+"k": 4,
+"s": "Fan",
+"q": "Gabriel Kelly ist der Sohn von Joey Kelly.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sein Vater ist Angelo Kelly."
+},
+{
+"n": 85,
+"k": 4,
+"s": "Fan",
+"q": "Im Finale 2025 waren alle drei Promis Männer.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Im Finale standen Diego Pooth, Taliso Engel und Fabian Hambüchen."
+},
+{
+"n": 86,
+"k": 4,
+"s": "Fan",
+"q": "Luca Hänni und Christina Luft haben die Staffel 2020 gewonnen.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sie wurden Dritte. Gewonnen haben Lili Paul-Roncalli und Massimo Sinató."
+},
+{
+"n": 87,
+"k": 4,
+"s": "Fan",
+"q": "Renata und Valentin Lusin standen 2021 beide im Finale, aber mit verschiedenen Promis.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Renata gewann mit Rúrik Gíslason. Valentin wurde mit Valentina Pahde Zweiter."
+},
+{
+"n": 88,
+"k": 4,
+"s": "Fan",
+"q": "Jorge González sitzt seit der ersten Staffel in der Jury.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Jorge González kam erst 2013 dazu."
+},
+{
+"n": 89,
+"k": 4,
+"s": "Fan",
+"q": "Diego Pooth ist der Sohn von Verona Pooth.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Er war 21 Jahre alt, als er 2025 gewann."
+},
+{
+"n": 90,
+"k": 4,
+"s": "Fan",
+"q": "Das Finale 2020 fand vor vollem Publikum statt.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Wegen der Pandemie tanzten die Paare damals ohne Publikum im Studio."
+},
+{
+"n": 91,
+"k": 4,
+"s": "Profi",
+"q": "Kathrin Menzinger hat das Buch „Let’s bake!“ veröffentlicht.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Es erschien 2021 und bekam sogar einen Preis."
+},
+{
+"n": 92,
+"k": 4,
+"s": "Profi",
+"q": "Dieter Bohlen saß schon einmal in der Jury von Let’s Dance.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Er vertrat Ute Lemper im Finale 2007."
+},
+{
+"n": 93,
+"k": 4,
+"s": "Profi",
+"q": "Rebecca Mir und Massimo Sinató haben 2012 gewonnen.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sie wurden Zweite. Gewonnen haben Magdalena Brzeska und Erich Klann."
+},
+{
+"n": 94,
+"k": 4,
+"s": "Profi",
+"q": "In den ersten beiden Staffeln spielte eine Band live im Studio.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Es war die Pepe Lienhard Band."
+},
+{
+"n": 95,
+"k": 4,
+"s": "Profi",
+"q": "Motsi Mabuse wurde 2019 Jurorin beim britischen Original.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Seit 2019 sitzt sie bei „Strictly Come Dancing“ in der Jury."
+},
+{
+"n": 96,
+"k": 4,
+"s": "Profi",
+"q": "Erich Klann hat Let’s Dance nie gewonnen.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Er gewann sogar zweimal: 2012 mit Magdalena Brzeska und 2016 mit Victoria Swarovski."
+},
+{
+"n": 97,
+"k": 4,
+"s": "Profi",
+"q": "Renata Lusin tanzte 2024 mit einem Promi in der Staffel.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sie setzte aus. Im März 2024 kam ihre Tochter zur Welt."
+},
+{
+"n": 98,
+"k": 4,
+"s": "Profi",
+"q": "Anna-Carina Woitschack bekam im Finale 2026 alle 90 Jurypunkte.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Sie bekam dreimal 30 Punkte und gewann auch die Staffel."
+},
+{
+"n": 99,
+"k": 4,
+"s": "Profi",
+"q": "Ekaterina Leonova war früher „Miss Moskau“.",
+"a": "Falsch",
+"f": [
+"Wahr"
+],
+"e": "Sie war 2008 „Miss Wolgograd“."
+},
+{
+"n": 100,
+"k": 4,
+"s": "Profi",
+"q": "Sylvie Meis tanzte selbst mit, bevor sie die Show moderierte.",
+"a": "Wahr",
+"f": [
+"Falsch"
+],
+"e": "Sie wurde 2010 Zweite, damals noch als Sylvie van der Vaart. Ab 2011 moderierte sie."
+},
+{
+"n": 101,
+"k": 5,
+"s": "Fan",
+"q": "Wer bekam in einer einzigen Staffel elfmal 30 Punkte?",
+"a": "Anna Ermakova",
+"f": [
+"Ella Endlich",
+"Gabriel Kelly",
+"Valentina Pahde"
+],
+"e": "Anna Ermakova schaffte das 2023 mit Valentin Lusin. Ella Endlich und Gabriel Kelly kamen je auf zehnmal."
+},
+{
+"n": 102,
+"k": 5,
+"s": "Fan",
+"q": "Wie viele Menschen sahen 2006 die allererste Sendung?",
+"a": "Rund 7,1 Millionen",
+"f": [
+"Rund 3,2 Millionen",
+"Rund 5,4 Millionen",
+"Rund 10,8 Millionen"
+],
+"e": "Es waren 7,12 Millionen. Das ist bis heute die beste Quote der Show."
+},
+{
+"n": 103,
+"k": 5,
+"s": "Fan",
+"q": "Wie viele Jurypunkte bekam Ulli Potofski 2016 für seinen Rock ’n’ Roll?",
+"a": "3",
+"f": [
+"6",
+"9",
+"12"
+],
+"e": "Nur drei, von jedem einen. Joachim Llambi hätte am liebsten null gegeben, aber ein Punkt ist Pflicht."
+},
+{
+"n": 104,
+"k": 5,
+"s": "Fan",
+"q": "Welche eigentlich ungültige Note zog Joachim Llambi 2015?",
+"a": "Minus eins",
+"f": [
+"Null",
+"Minus zehn",
+"Elf"
+],
+"e": "Er gab minus eins für den Jive von Cora Schumacher. Gewertet wurde es als ein Punkt."
+},
+{
+"n": 105,
+"k": 5,
+"s": "Fan",
+"q": "Wie viele Punkte wollte Joachim Llambi 2019 für Ella Endlichs Samba geben?",
+"a": "15",
+"f": [
+"11",
+"20",
+"100"
+],
+"e": "Er hätte gern 15 gegeben, erlaubt sind aber höchstens zehn."
+},
+{
+"n": 106,
+"k": 5,
+"s": "Fan",
+"q": "Welchen Finaltanz 2026 nannte Joachim Llambi den besten der Staffel?",
+"a": "Den Paso Doble von Anna-Carina",
+"f": [
+"Den Jive von Milano",
+"Den Freestyle von Milano",
+"Den Tango von Vanessa Borck"
+],
+"e": "Anna-Carina Woitschack und Evgeny Vinokurov tanzten ihn zu „Malagueña“ und bekamen 30 Punkte."
+},
+{
+"n": 107,
+"k": 5,
+"s": "Fan",
+"q": "Wer tanzte 2017 im Alter von 71 Jahren mit?",
+"a": "Jörg Draeger",
+"f": [
+"Harry Wijnvoord",
+"Karl Dall",
+"Dieter Thomas Heck"
+],
+"e": "Es war der Moderator Jörg Draeger. Er schied in der ersten Runde aus."
+},
+{
+"n": 108,
+"k": 5,
+"s": "Fan",
+"q": "Wie viele Paare starteten 2015, so viele wie nie zuvor?",
+"a": "14",
+"f": [
+"8",
+"10",
+"12"
+],
+"e": "Zum ersten Mal waren es 14 Paare. In der ersten Staffel tanzten nur acht."
+},
+{
+"n": 109,
+"k": 5,
+"s": "Fan",
+"q": "Welches Jubiläum feierte die Show beim Staffelstart 2018?",
+"a": "Die 100. Ausgabe",
+"f": [
+"Die 50. Ausgabe",
+"Die 200. Ausgabe",
+"20 Jahre Let’s Dance"
+],
+"e": "Der Auftakt der elften Staffel war die 100. Ausgabe von Let’s Dance."
+},
+{
+"n": 110,
+"k": 5,
+"s": "Fan",
+"q": "Wer gewann 2025 die Staffel und auch noch die Weihnachtsshow?",
+"a": "Diego Pooth",
+"f": [
+"Gabriel Kelly",
+"Taliso Engel",
+"Fabian Hambüchen"
+],
+"e": "Diego Pooth gewann beides mit Ekaterina Leonova."
+},
+{
+"n": 111,
+"k": 5,
+"s": "Profi",
+"q": "Wer bekam als erster Promi 30 Punkte für einen Wiener Walzer?",
+"a": "Valentina Pahde",
+"f": [
+"Anna Ermakova",
+"Ella Endlich",
+"Vanessa Mai"
+],
+"e": "Das gelang Valentina Pahde 2021 mit Valentin Lusin."
+},
+{
+"n": 112,
+"k": 5,
+"s": "Profi",
+"q": "Wie viel Prozent der Anrufe bekam Manuel Cortez im Finale 2013?",
+"a": "50,06 Prozent",
+"f": [
+"51,84 Prozent",
+"55,10 Prozent",
+"63,27 Prozent"
+],
+"e": "Es waren 50,06 Prozent. Knapper geht es fast nicht. Zweite wurde Sıla Şahin."
+},
+{
+"n": 113,
+"k": 5,
+"s": "Profi",
+"q": "Welchen Punkteschnitt hatte Anna Ermakova 2023 in den Paartänzen?",
+"a": "28,63",
+"f": [
+"24,15",
+"26,90",
+"29,95"
+],
+"e": "Mit 28,63 Punkten im Schnitt war sie besser als alle Promis vor ihr."
+},
+{
+"n": 114,
+"k": 5,
+"s": "Profi",
+"q": "Wer hatte 2017 den besten Punkteschnitt und gewann trotzdem nicht?",
+"a": "Vanessa Mai",
+"f": [
+"Angelina Kirsch",
+"Ann-Kathrin Brömmel",
+"Cheyenne Pahde"
+],
+"e": "Vanessa Mai kam auf 27,84 Punkte im Schnitt, Sieger Gil Ofarim auf 26,68."
+},
+{
+"n": 115,
+"k": 5,
+"s": "Profi",
+"q": "Mit welchem Punkteschnitt wurde Ulli Potofski 2016 noch Sechster?",
+"a": "5,11",
+"f": [
+"8,40",
+"12,75",
+"17,30"
+],
+"e": "Es waren nur 5,11 Punkte je Tanz. Das Publikum rief trotzdem immer wieder für ihn an."
+},
+{
+"n": 116,
+"k": 5,
+"s": "Profi",
+"q": "Wie viele Punkte sammelte Anna Ermakova 2023 in Show 7 an einem Abend?",
+"a": "41",
+"f": [
+"30",
+"35",
+"50"
+],
+"e": "Es waren 30 für den Tanz, ein Bonuspunkt und zehn Punkte für ihr Team."
+},
+{
+"n": 117,
+"k": 5,
+"s": "Profi",
+"q": "Wer gewann am 18. Dezember 2026 die Weihnachtsshow?",
+"a": "Oli.P und Renata Lusin",
+"f": [
+"Gabriel Kelly und Malika Dzumaev",
+"Diego Pooth und Ekaterina Leonova",
+"Anna Ermakova und Valentin Lusin"
+],
+"e": "Drei Paare hatten 60 Punkte. Das Publikum wählte Oli.P und Renata Lusin."
+},
+{
+"n": 118,
+"k": 5,
+"s": "Profi",
+"q": "Wer gewann 2013 die erste Weihnachtsausgabe der Show?",
+"a": "Magdalena Brzeska",
+"f": [
+"Manuel Cortez",
+"Maite Kelly",
+"Sylvie van der Vaart"
+],
+"e": "Magdalena Brzeska gewann mit Erich Klann. Die Ausgabe hieß „Let’s Christmas“."
+},
+{
+"n": 119,
+"k": 5,
+"s": "Profi",
+"q": "Wer hatte 2018 im Halbfinale die schwächste Jurywertung und siegte am Ende?",
+"a": "Ingolf Lück",
+"f": [
+"Judith Williams",
+"Julia Dietze",
+"Barbara Meier"
+],
+"e": "Ingolf Lück bekam die meisten Anrufe. Im Finale war er dann auch bei der Jury vorn."
+},
+{
+"n": 120,
+"k": 5,
+"s": "Profi",
+"q": "Wer tanzte 2016 weiter mit, weil eine andere Kandidatin verletzt ausfiel?",
+"a": "Ulli Potofski",
+"f": [
+"Eric Stehfest",
+"Michael Wendler",
+"Niels Ruf"
+],
+"e": "Er rückte für Franziska Traub nach und schaffte es noch auf Platz sechs."
+},
+{
+"n": 121,
+"k": 6,
+"s": "Fan",
+"q": "Wie lange wird an einem aufwendigen Kostüm höchstens gearbeitet?",
+"a": "Bis zu 60 Stunden",
+"f": [
+"Bis zu 10 Stunden",
+"Bis zu 25 Stunden",
+"Bis zu 200 Stunden"
+],
+"e": "Laut RTL sind es bis zu 60 Stunden. Trotzdem bleibt dafür nur etwa eine halbe Woche Zeit."
+},
+{
+"n": 122,
+"k": 6,
+"s": "Fan",
+"q": "Was kostet ein Kostüm ungefähr?",
+"a": "1.000 bis 3.000 Euro",
+"f": [
+"100 bis 300 Euro",
+"5.000 bis 8.000 Euro",
+"10.000 bis 15.000 Euro"
+],
+"e": "Jedes Stück ist eine Einzelanfertigung. Die Promis dürfen ihr Kostüm später auch kaufen."
+},
+{
+"n": 123,
+"k": 6,
+"s": "Fan",
+"q": "Was ist dem Publikum im Studio während der Tänze verboten?",
+"a": "Aufstehen",
+"f": [
+"Klatschen",
+"Lachen",
+"Mitsingen"
+],
+"e": "Wer aufsteht, verdeckt den Kameras die Sicht auf die Tanzfläche."
+},
+{
+"n": 124,
+"k": 6,
+"s": "Fan",
+"q": "Wie viele Menschen passten 2017 ins Studio?",
+"a": "884",
+"f": [
+"250",
+"512",
+"2.100"
+],
+"e": "In der zehnten Staffel gab es 884 Plätze."
+},
+{
+"n": 125,
+"k": 6,
+"s": "Fan",
+"q": "Wann müssen die Kostüme für die Freitagsshow fertig sein?",
+"a": "Mittwochabend",
+"f": [
+"Montagmorgen",
+"Donnerstagabend",
+"Freitagmittag"
+],
+"e": "Mittwochabend. Am Donnerstag ist Generalprobe, dann wird nur noch geändert."
+},
+{
+"n": 126,
+"k": 6,
+"s": "Fan",
+"q": "Wen stellt der Herr beim Paso Doble dar?",
+"a": "Einen Torero",
+"f": [
+"Einen Stier",
+"Einen Matrosen",
+"Einen König"
+],
+"e": "Er ist der Torero. Die Dame ist das rote Tuch oder sein Schatten."
+},
+{
+"n": 127,
+"k": 6,
+"s": "Fan",
+"q": "Aus welchem Land stammt der Cha-Cha-Cha?",
+"a": "Kuba",
+"f": [
+"Brasilien",
+"Argentinien",
+"Spanien"
+],
+"e": "Er kommt aus Kuba, genau wie Jorge González."
+},
+{
+"n": 128,
+"k": 6,
+"s": "Fan",
+"q": "Wonach ist der Charleston benannt?",
+"a": "Nach einer Hafenstadt",
+"f": [
+"Nach einem Tänzer",
+"Nach einem Schuh",
+"Nach einem Cocktail"
+],
+"e": "Charleston ist eine Hafenstadt in South Carolina in den USA."
+},
+{
+"n": 129,
+"k": 6,
+"s": "Fan",
+"q": "Zwei Paare haben gleich viele Punkte. Was entscheidet, wer geht?",
+"a": "Die Zuschauerwertung",
+"f": [
+"Die Stimme von Joachim Llambi",
+"Ein Stechen auf dem Parkett",
+"Das Los"
+],
+"e": "Bei Gleichstand zählt, wen das Publikum lieber mochte."
+},
+{
+"n": 130,
+"k": 6,
+"s": "Fan",
+"q": "Für wen wurden 2019 die Jurywertungen live in Gebärdensprache übersetzt?",
+"a": "Benjamin Piwko",
+"f": [
+"Pascal Hens",
+"Heinrich Popow",
+"Mathias Mester"
+],
+"e": "Benjamin Piwko ist gehörlos. Mit Isabel Edvardsson wurde er Dritter."
+},
+{
+"n": 131,
+"k": 6,
+"s": "Profi",
+"q": "Wer entwirft seit 2006 die Kostüme?",
+"a": "Katia Convents",
+"f": [
+"Harald Glööckler",
+"Guido Maria Kretschmer",
+"Anja Gockel"
+],
+"e": "Katia Convents aus Bonn war früher selbst Profitänzerin."
+},
+{
+"n": 132,
+"k": 6,
+"s": "Profi",
+"q": "Wer ist seit der ersten Staffel der Sprecher der Show?",
+"a": "Patrick Linke",
+"f": [
+"Egon Hoegen",
+"Manfred Lehmann",
+"Tommi Piper"
+],
+"e": "Die Stimme aus dem Off gehört Patrick Linke."
+},
+{
+"n": 133,
+"k": 6,
+"s": "Profi",
+"q": "Wer gestaltet seit Beginn das Bühnenbild?",
+"a": "Paola von Griesheim",
+"f": [
+"Florian Wieder",
+"Katia Convents",
+"Ute Lemper"
+],
+"e": "Paola von Griesheim ist seit der ersten Staffel für das Bühnenbild zuständig."
+},
+{
+"n": 134,
+"k": 6,
+"s": "Profi",
+"q": "Wer wollte die Show ursprünglich für die ARD holen?",
+"a": "Rudi Carrell",
+"f": [
+"Hape Kerkeling",
+"Thomas Gottschalk",
+"Frank Elstner"
+],
+"e": "Rudi Carrell hatte die Idee. Die Rechte sicherte sich 2005 dann RTL."
+},
+{
+"n": 135,
+"k": 6,
+"s": "Profi",
+"q": "Wie viele Scheinwerfer leuchten im Studio ungefähr?",
+"a": "600",
+"f": [
+"60",
+"150",
+"2.500"
+],
+"e": "Rund 600 Scheinwerfer setzen die Tänze ins richtige Licht."
+},
+{
+"n": 136,
+"k": 6,
+"s": "Profi",
+"q": "Wie viel Vorbereitungszeit gab es 2017 für den Impro-Tanz im Halbfinale?",
+"a": "180 Sekunden",
+"f": [
+"30 Sekunden",
+"10 Minuten",
+"20 Minuten"
+],
+"e": "Nur 180 Sekunden. Zwei Jahre vorher waren es noch 20 Minuten."
+},
+{
+"n": 137,
+"k": 6,
+"s": "Profi",
+"q": "Wer sprang 2010 als Partner von Sylvie van der Vaart ein?",
+"a": "Christian Polanc",
+"f": [
+"Massimo Sinató",
+"Erich Klann",
+"Evgeny Vinokurov"
+],
+"e": "Ihr Partner Christian Bärens hatte sich in der Generalprobe verletzt. Mit Polanc wurde sie Zweite."
+},
+{
+"n": 138,
+"k": 6,
+"s": "Profi",
+"q": "Wer gilt als Erfinder des Cha-Cha-Cha?",
+"a": "Enrique Jorrín",
+"f": [
+"Pérez Prado",
+"Astor Piazzolla",
+"Tito Puente"
+],
+"e": "Der kubanische Geiger und Komponist stellte den Rhythmus 1951 vor."
+},
+{
+"n": 139,
+"k": 6,
+"s": "Profi",
+"q": "Wie hieß der Quickstep ursprünglich?",
+"a": "Quick Foxtrot and Onestep",
+"f": [
+"Fast Swing and Polka",
+"Rapid Charleston Step",
+"Quick Tango and Twostep"
+],
+"e": "Er entstand aus Foxtrott und Onestep. Der lange Name wurde einfach verkürzt."
+},
+{
+"n": 140,
+"k": 6,
+"s": "Profi",
+"q": "Wie viele Takte pro Minute hat ein Wiener Walzer etwa?",
+"a": "60",
+"f": [
+"30",
+"90",
+"120"
+],
+"e": "Etwa 60. Damit ist er doppelt so schnell wie der Langsame Walzer."
+},
+{
+"n": 141,
+"k": 7,
+"s": "Fan",
+"q": "Wer wurde 2021 der erste deutsche „Ninja Warrior“?",
+"a": "René Casselly",
+"f": [
+"Moritz Hans",
+"Rúrik Gíslason",
+"Fabian Hambüchen"
+],
+"e": "René Casselly war dabei schneller als Moritz Hans, der 2020 bei Let’s Dance Zweiter wurde."
+},
+{
+"n": 142,
+"k": 7,
+"s": "Fan",
+"q": "Womit verdiente Gabriel Kelly in Warnemünde eine Zeit lang sein Geld?",
+"a": "Als Straßenkünstler",
+"f": [
+"Als Bootsverleiher",
+"Als Rettungsschwimmer",
+"Als Fischverkäufer"
+],
+"e": "Er trat als Straßenkünstler auf. 2024 gewann er dann bei Let’s Dance."
+},
+{
+"n": 143,
+"k": 7,
+"s": "Fan",
+"q": "Was hat Anna Ermakova studiert?",
+"a": "Kunstgeschichte",
+"f": [
+"Modedesign",
+"Schauspiel",
+"Jura"
+],
+"e": "Sie studierte Kunstgeschichte am Courtauld Institute of Art."
+},
+{
+"n": 144,
+"k": 7,
+"s": "Fan",
+"q": "Welches Studium brach Motsi Mabuse für das Tanzen ab?",
+"a": "Jura",
+"f": [
+"Medizin",
+"Architektur",
+"Betriebswirtschaft"
+],
+"e": "Sie sollte eigentlich einmal die Kanzlei ihres Vaters übernehmen."
+},
+{
+"n": 145,
+"k": 7,
+"s": "Fan",
+"q": "Welchen Beruf hat Christian Polanc gelernt?",
+"a": "Eisenbahner",
+"f": [
+"Bäcker",
+"Friseur",
+"Elektriker"
+],
+"e": "Er machte eine Ausbildung zum Eisenbahner im Betriebsdienst."
+},
+{
+"n": 146,
+"k": 7,
+"s": "Fan",
+"q": "Welche Quizshow moderierte Joachim Llambi von 2016 bis 2018?",
+"a": "Jeopardy!",
+"f": [
+"Der Preis ist heiß",
+"Ruck Zuck",
+"Glücksrad"
+],
+"e": "Er moderierte die Neuauflage von „Jeopardy!“."
+},
+{
+"n": 147,
+"k": 7,
+"s": "Fan",
+"q": "Welchen Preis bekam Daniel Hartwich 2019?",
+"a": "Brillenträger des Jahres",
+"f": [
+"Krawattenmann des Jahres",
+"Bart des Jahres",
+"Tanzbär des Jahres"
+],
+"e": "Die Brille gehört bei ihm eben einfach dazu."
+},
+{
+"n": 148,
+"k": 7,
+"s": "Fan",
+"q": "Aus welchem Land kommt Isabel Edvardsson?",
+"a": "Schweden",
+"f": [
+"Norwegen",
+"Dänemark",
+"Finnland"
+],
+"e": "Sie wurde bei Göteborg geboren. 2011 saß sie sogar in der Jury der schwedischen Ausgabe."
+},
+{
+"n": 149,
+"k": 7,
+"s": "Fan",
+"q": "Welche Fächer hat Valentin Lusin auf Lehramt studiert?",
+"a": "Sport und Biologie",
+"f": [
+"Musik und Deutsch",
+"Mathematik und Physik",
+"Kunst und Geschichte"
+],
+"e": "Er studierte Sport und Biologie in Köln."
+},
+{
+"n": 150,
+"k": 7,
+"s": "Fan",
+"q": "Wo wuchs Gabriel Kelly auf?",
+"a": "In Irland",
+"f": [
+"In den USA",
+"In Spanien",
+"In Norwegen"
+],
+"e": "Er wuchs in Irland auf. Zeitweise reiste die Familie im Wohnmobil durch Europa."
+},
+{
+"n": 151,
+"k": 7,
+"s": "Profi",
+"q": "Wofür kandidierte Rúrik Gíslason 2016 und 2017 in Island?",
+"a": "Für das Parlament",
+"f": [
+"Für das Präsidentenamt",
+"Für den Fußballverband",
+"Für das Bürgermeisteramt"
+],
+"e": "Er trat für die Unabhängigkeitspartei bei der Parlamentswahl an."
+},
+{
+"n": 152,
+"k": 7,
+"s": "Profi",
+"q": "Wo tanzten Kathrin Menzinger und Vadim Garbuzov 2014 einen Walzer?",
+"a": "Beim Wiener Neujahrskonzert",
+"f": [
+"Beim Eurovision Song Contest",
+"Bei der Oscar-Verleihung",
+"Im Buckingham-Palast"
+],
+"e": "Sie tanzten beim Neujahrskonzert der Wiener Philharmoniker."
+},
+{
+"n": 153,
+"k": 7,
+"s": "Profi",
+"q": "Wo kämpfte Joachim Llambi als Profitänzer bis 1991 mit?",
+"a": "Bei Weltmeisterschaften",
+"f": [
+"Bei Olympischen Spielen",
+"Beim Eurovision Song Contest",
+"Bei Holiday on Ice"
+],
+"e": "Mit seiner Partnerin Sylvia nahm er an Welt- und Europameisterschaften der Profis teil."
+},
+{
+"n": 154,
+"k": 7,
+"s": "Profi",
+"q": "Womit bekam Jorge González 1989 Ärger mit den kubanischen Behörden?",
+"a": "Mit Werbung für Limonade",
+"f": [
+"Mit zu hohen Absätzen",
+"Mit einem Schlager",
+"Mit einer Modenschau"
+],
+"e": "Er warb für einen US-Getränkehersteller. Danach versteckte er sich monatelang und bekam Asyl."
+},
+{
+"n": 155,
+"k": 7,
+"s": "Profi",
+"q": "In welcher Stadt wurde Christina Hänni geboren?",
+"a": "Bischkek",
+"f": [
+"Moskau",
+"Taschkent",
+"Almaty"
+],
+"e": "Sie kommt aus Bischkek in Kirgisistan. Die Stadt hieß damals noch Frunse."
+},
+{
+"n": 156,
+"k": 7,
+"s": "Profi",
+"q": "Welches Land vertrat Patricija Ionel 2015 bei „Miss Universe“?",
+"a": "Litauen",
+"f": [
+"Lettland",
+"Estland",
+"Polen"
+],
+"e": "Sie wurde in Vilnius geboren und trat für Litauen an."
+},
+{
+"n": 157,
+"k": 7,
+"s": "Profi",
+"q": "Welches Fach hat Malika Dzumaev in Bremen studiert?",
+"a": "Public Health",
+"f": [
+"Sportmanagement",
+"Psychologie",
+"Germanistik"
+],
+"e": "Public Health heißt Gesundheitswissenschaft. Ihren Bachelor machte sie 2020."
+},
+{
+"n": 158,
+"k": 7,
+"s": "Profi",
+"q": "Was hat Motsi Mabuses Schwester Oti studiert?",
+"a": "Bauingenieurwesen",
+"f": [
+"Jura",
+"Medizin",
+"Modedesign"
+],
+"e": "Oti Mabuse ist studierte Bauingenieurin. 2015 und 2016 tanzte sie selbst bei Let’s Dance."
+},
+{
+"n": 159,
+"k": 7,
+"s": "Profi",
+"q": "Wie oft wurde Magdalena Brzeska Deutsche Meisterin in der Gymnastik?",
+"a": "26-mal",
+"f": [
+"6-mal",
+"12-mal",
+"41-mal"
+],
+"e": "Sie holte 26 deutsche Titel in der Rhythmischen Sportgymnastik."
+},
+{
+"n": 160,
+"k": 7,
+"s": "Profi",
+"q": "Mit wem gewann Pascal Hens 2020 die Promi-Darts-WM?",
+"a": "Michael van Gerwen",
+"f": [
+"Phil Taylor",
+"Gerwyn Price",
+"Max Hopp"
+],
+"e": "Er gewann mit dem niederländischen Weltmeister Michael van Gerwen."
+},
+{
+"n": 161,
+"k": 8,
+"s": "Profi",
+"q": "Wer ist der schönste Dancing Star aller Zeiten?",
+"a": "Rúrik Gíslason",
+"f": [
+"Ingolf Lück",
+"Wayne Carpendale",
+"Pascal Hens"
+],
+"e": "Rúrik Gíslason natürlich. Einspruch ist möglich, aber zwecklos."
+},
+{
+"n": 162,
+"k": 8,
+"s": "Profi",
+"q": "Wer ist die strengste Jurorin auf dem Sofa?",
+"a": "Nicola",
+"f": [
+"Motsi Mabuse",
+"Heidi Klum",
+"Das Sofakissen"
+],
+"e": "Nicola! Gegen dieses Urteil hilft auch kein Anruf."
+},
+{
+"n": 163,
+"k": 8,
+"s": "Profi",
+"q": "Welcher Dancing Star macht am meisten Appetit?",
+"a": "Pascal Hens",
+"f": [
+"Ingolf Lück",
+"Diego Pooth",
+"René Casselly"
+],
+"e": "Sein Spitzname ist „Pommes“. Ketchup oder Mayo, das ist hier die Frage."
+},
+{
+"n": 164,
+"k": 8,
+"s": "Profi",
+"q": "Welche Siegerin passt vermutlich am besten in einen Handkoffer?",
+"a": "Lili Paul-Roncalli",
+"f": [
+"Victoria Swarovski",
+"Anna Ermakova",
+"Magdalena Brzeska"
+],
+"e": "Sie trat im Zirkus als Schlangenfrau auf. Bitte trotzdem nicht ausprobieren."
+},
+{
+"n": 165,
+"k": 8,
+"s": "Profi",
+"q": "Was kommt garantiert, wenn es am spannendsten ist?",
+"a": "Die Werbung",
+"f": [
+"Der Abspann",
+"Die Wettervorhersage",
+"Das Sandmännchen"
+],
+"e": "Immerhin reicht die Zeit, um Chips nachzufüllen."
+},
+{
+"n": 166,
+"k": 8,
+"s": "Profi",
+"q": "Welcher Dancing Star könnte dir am ehesten einen Elefanten vorstellen?",
+"a": "René Casselly",
+"f": [
+"Rúrik Gíslason",
+"Wayne Carpendale",
+"Gabriel Kelly"
+],
+"e": "Seine Zirkusfamilie arbeitet seit Generationen mit Elefanten. Die tanzen aber ohne Jury."
+},
+{
+"n": 167,
+"k": 8,
+"s": "Profi",
+"q": "Wer spricht im Film „Sing“ einen Koala, der eine große Show plant?",
+"a": "Daniel Hartwich",
+"f": [
+"Joachim Llambi",
+"Hape Kerkeling",
+"Ingolf Lück"
+],
+"e": "Daniel Hartwich leiht dem Koala Buster Moon seine Stimme. Shows kann er eben."
+},
+{
+"n": 168,
+"k": 8,
+"s": "Profi",
+"q": "Neben wem solltest du dich aufstellen, wenn du unbedingt gewinnen willst?",
+"a": "Ekaterina Leonova",
+"f": [
+"Joachim Llambi",
+"Daniel Hartwich",
+"Das Buffet"
+],
+"e": "Vier Siege! Das Buffet wäre höchstens der zweite Platz."
+},
+{
+"n": 169,
+"k": 8,
+"s": "Profi",
+"q": "Welches Jurymitglied trat im britischen Fernsehen als Truthahn auf?",
+"a": "Motsi Mabuse",
+"f": [
+"Joachim Llambi",
+"Jorge González",
+"Harald Glööckler"
+],
+"e": "Als „Turkey Crown“ wurde sie Weihnachten 2024 bei „The Masked Singer“ Dritte."
+},
+{
+"n": 170,
+"k": 8,
+"s": "Profi",
+"q": "Welcher Tanz gilt als „Champagner unter den Tänzen“?",
+"a": "Quickstep",
+"f": [
+"Tango",
+"Langsamer Walzer",
+"Rumba"
+],
+"e": "Der Quickstep, weil er so prickelt. Er darf ab null Promille getanzt werden."
+}
+]
+}

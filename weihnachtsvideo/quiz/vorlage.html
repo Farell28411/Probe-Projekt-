@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Das große Quiz</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#140a2c">
+<style>
+/*FONTS*/
+:root{color-scheme:dark;--u:min(1vw,1.778vh);--gold:#f0c869;--creme:#fff3d2;--rot:#b3122f;--wein:#4c0a26;--nacht:#140a2c;--rand:calc(3.3*var(--u) + 8px)}
+@media (max-aspect-ratio:1/1){:root{--u:min(2.05vw,1.2vh)}}
+*{box-sizing:border-box;min-width:0;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--nacht);color:var(--creme);font:500 max(16px,calc(1.9*var(--u)))/1.4 Montserrat,system-ui,sans-serif;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}
+#bg{position:fixed;inset:0;width:100%;height:100%}
+.schirm{position:fixed;inset:0;display:none;flex-direction:column;padding:max(var(--rand),env(safe-area-inset-top)) max(calc(var(--rand) + 1.6*var(--u)),env(safe-area-inset-right)) max(var(--rand),env(safe-area-inset-bottom)) max(calc(var(--rand) + 1.6*var(--u)),env(safe-area-inset-left));overflow-y:auto;overscroll-behavior:contain}
+.schirm.an{display:flex}
+.mitte{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(1.25*var(--u));max-width:100%}
+h1,.schrift{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;color:#ffe3a1;text-shadow:0 0 calc(2.4*var(--u)) #ff8a1a99,0 2px 0 #7a2b00}
+h1{font-size:calc(11.6*var(--u));line-height:.86;padding:.12em .1em .1em}
+h2{font-size:max(22px,calc(4*var(--u)));line-height:1.12;font-weight:700}
+.unter{font-weight:600;font-size:max(15px,calc(2.1*var(--u)))}
+button,select{font:inherit;color:inherit}
+.knopf{appearance:none;border:0;cursor:pointer;border-radius:99px;padding:.72em 1.9em;min-height:48px;font-weight:700;font-size:max(17px,calc(2.3*var(--u)));color:#3b0a14;background:linear-gradient(#ffeeb8,#f0c052 55%,#d1922a);box-shadow:0 .22em 0 #7d4a10,0 .5em 1.4em #0008}
+.knopf:active{transform:translateY(.16em);box-shadow:0 .06em 0 #7d4a10,0 .2em .6em #0008}
+.knopf.leise{background:#ffffff14;color:var(--creme);box-shadow:inset 0 0 0 2px #f0c86999;font-size:max(15px,calc(1.7*var(--u)));min-height:44px}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.klein{font-size:max(13px,calc(1.35*var(--u)));color:#f3d9c4;max-width:62ch}
+.reihe{display:flex;flex-wrap:wrap;gap:calc(1.2*var(--u));justify-content:center;align-items:center}
+label.klein{display:flex;gap:.6em;align-items:center}
+select{background:#2a0a26;border:2px solid #f0c86988;border-radius:10px;padding:.5em .7em;min-height:44px;font-size:max(16px,calc(1.4*var(--u)))}
+/* Frage */
+.kopf{display:flex;justify-content:space-between;align-items:baseline;gap:1em;font-weight:700;font-size:max(14px,calc(1.75*var(--u)))}
+.kopf{padding-left:max(0px,calc(108px - var(--rand) - 1.6*var(--u)))}
+.kopf .kat{color:var(--gold);text-align:center;flex:1}
+@media (max-aspect-ratio:1/1){#quiz{padding-top:max(58px,var(--rand),env(safe-area-inset-top))}.kopf{padding-left:0;flex-wrap:wrap;gap:.2em 1em}.kopf .kat{order:3;flex:1 0 100%}h1{font-size:calc(13*var(--u))}}
+.kopf b{font-variant-numeric:tabular-nums}
+.kugeln{display:flex;gap:calc(.55*var(--u));justify-content:center;margin:calc(1.1*var(--u)) 0 0}
+.kugeln i{flex:0 1 calc(1.75*var(--u));align-self:center;aspect-ratio:1;border-radius:50%;border:2px solid #f0c86977}
+.kugeln i:nth-child(11){margin-left:calc(1.2*var(--u))}
+@media (max-aspect-ratio:1/1){.kugeln{gap:3px}}
+.kugeln .jetzt{border-color:#fff;box-shadow:0 0 0 3px #ffffff3a}
+.kugeln .r{border-color:#ffe9ad;background:radial-gradient(circle at 32% 30%,#fffbe8 0 9%,#ffd766 32%,#c98a1d)}
+.kugeln .f{border-color:#8f86a8;background:radial-gradient(circle at 32% 30%,#b9b3cc 0 8%,#4a4363 34%,#231d38)}
+#frage{margin:auto 0;padding:calc(1.4*var(--u)) 0;text-align:center;font-weight:700;font-size:max(20px,calc(3.7*var(--u)));line-height:1.2;text-wrap:balance}
+#antworten{display:grid;grid-template-columns:1fr 1fr;gap:calc(1.5*var(--u)) calc(1.8*var(--u))}
+@media (max-aspect-ratio:1/1){#antworten{grid-template-columns:1fr;gap:calc(1.5*var(--u))}}
+.a{appearance:none;cursor:pointer;display:flex;align-items:center;gap:.8em;text-align:left;border:0;border-radius:99px;padding:.62em 1.3em .62em .62em;min-height:max(52px,calc(6.6*var(--u)));font-weight:600;font-size:max(16px,calc(2.25*var(--u)));line-height:1.18;background:linear-gradient(#3a1240,#220a34);box-shadow:inset 0 0 0 2px #f0c869aa,0 .3em .9em #0006;transition:opacity .25s,background .25s}
+.a span{flex:none;width:2em;height:2em;border-radius:50%;display:grid;place-items:center;font-weight:700;color:#fff;background:radial-gradient(circle at 34% 28%,#ff9aa5 0 8%,#d3183a 36%,#7a0a20);box-shadow:0 0 0 2px #f0c869}
+@media (hover:hover){.a:not(:disabled):hover{background:linear-gradient(#5a1a55,#34104a)}}
+.a:disabled{cursor:default;color:inherit}
+.a.wahl{background:linear-gradient(#ffe9ad,#e6ad3d);color:#3b0a14}
+.blass .a:not(.wahl):not(.gut):not(.schlecht){opacity:.42}
+@media (max-aspect-ratio:1/1){.fertig .a:not(.gut):not(.schlecht){display:none}}
+.a.gut{background:linear-gradient(#1f9a5e,#0c6238);color:#fff;box-shadow:inset 0 0 0 3px #d9ffe6,0 0 calc(2.4*var(--u)) #35e08a88}
+.a.schlecht{background:linear-gradient(#4b465c,#2b2738);color:#e6e2ee;box-shadow:inset 0 0 0 2px #a7a1ba}.a.schlecht em{text-decoration:line-through}
+.a em{font-style:normal}.a.gut span{background:#fff;color:#0c6238}.a.schlecht span{background:#e6e2ee;color:#2b2738}
+#erg{display:none;grid-template-columns:1fr auto;gap:calc(1*var(--u)) calc(2.4*var(--u));align-items:center;margin-top:calc(1.7*var(--u))}
+#erg.an{display:grid}
+#erg p{font-size:max(15px,calc(1.85*var(--u)));line-height:1.35}
+#erg .wert{display:flex;gap:calc(1.1*var(--u));align-items:center;margin-top:calc(.8*var(--u));font-weight:700;flex-wrap:wrap}
+.tafel{display:flex;align-items:center;gap:.45em;font-size:max(13px,calc(1.45*var(--u)));font-weight:600}
+.tafel b{width:2.2em;height:2.2em;border-radius:50%;display:grid;place-items:center;background:radial-gradient(#d8203c,#7a0a22);box-shadow:inset 0 0 0 2px #f3cf78}
+.null .tafel b{background:radial-gradient(#5a6070,#23262f)}
+.plus{color:var(--gold);font-size:max(16px,calc(2*var(--u)))}
+@media (max-aspect-ratio:1/1){#erg{grid-template-columns:1fr}#erg .knopf{justify-self:center}#erg .wert{justify-content:center}#erg .plus{flex:1 0 100%;text-align:center}#erg p{text-align:center}}
+/* Zwischenstand */
+.zahl{font-weight:700;font-size:max(56px,calc(11*var(--u)));line-height:1;color:#ffe3a1;font-variant-numeric:tabular-nums}
+.latte{width:min(100%,calc(66*var(--u)));height:calc(3.4*var(--u));min-height:22px;border-radius:99px;background:#1b0a30;box-shadow:inset 0 0 0 3px #f0c869;position:relative;margin:calc(5.4*var(--u)) 0 calc(.6*var(--u))}
+.latte i{position:absolute;left:0;top:0;bottom:0;width:0;border-radius:99px;background:linear-gradient(#ffeeb8,#e0a63a);box-shadow:inset 0 0 0 3px #f0c869}
+.latte svg{position:absolute;left:80%;bottom:100%;width:calc(6*var(--u));transform:translateX(-50%);margin-bottom:calc(.5*var(--u))}
+.latte u{position:absolute;left:80%;top:0;bottom:0;width:3px;margin-left:-1px;background:#fff}
+/* Urkunde */
+.ganz{white-space:nowrap}
+.bild{width:min(100%,calc(58*var(--u)));aspect-ratio:16/9;object-fit:cover;border-radius:calc(1*var(--u));box-shadow:0 0 0 calc(.5*var(--u)) #e2b04a,0 0 0 calc(.75*var(--u)) #7d4a10,0 1em 2.4em #000a}
+#ende .mitte{gap:calc(1.1*var(--u))}
+#ende .schrift{font-size:calc(7.4*var(--u))}
+@media (min-aspect-ratio:1/1){#ende .paar{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr);gap:calc(3.4*var(--u));align-items:center}}
+#ende .paar{display:grid;gap:calc(2*var(--u));justify-items:center}
+#ende .text{display:flex;flex-direction:column;gap:calc(1.3*var(--u));align-items:center}
+/* Bühne */
+#buehne{position:fixed;inset:0;display:none;background:radial-gradient(#5a0c2c,#140a2c)}
+#buehne.an{display:block}
+#buehne video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+#buehne video.vorn{opacity:1}
+@media (min-aspect-ratio:1/1){#buehne video{object-fit:cover}}
+#spruch{position:absolute;left:0;right:0;bottom:0;padding:calc(6*var(--u)) calc(4*var(--u)) max(calc(2.6*var(--u)),env(safe-area-inset-bottom));text-align:center;font-weight:600;font-size:max(17px,calc(2.5*var(--u)));line-height:1.28;background:linear-gradient(#0000,#14062099 34%,#140620e6);text-wrap:balance}
+#spruch b{display:block;color:var(--gold);font-size:.72em;margin-bottom:.15em}
+@media (max-aspect-ratio:1/1){#buehne video{height:auto;aspect-ratio:16/9;top:50%;bottom:auto;transform:translateY(-62%)}#spruch{bottom:auto;top:calc(50% + 24vw);background:none;padding-top:0}}
+#weg{position:absolute;right:max(calc(2*var(--u)),env(safe-area-inset-right));top:max(calc(2*var(--u)),env(safe-area-inset-top));background:#140620b8}
+.ecke{position:fixed;z-index:5;left:max(6px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));display:flex;gap:6px}
+.ecke button{width:44px;height:44px;border-radius:50%;border:2px solid #f0c86999;background:#200a30d9;cursor:pointer;display:grid;place-items:center;padding:0}
+.ecke svg{width:22px;height:22px;fill:none;stroke:var(--creme);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#ton.aus .laut{display:none}#ton:not(.aus) .stumm{display:none}
+@media (max-height:460px){h1{font-size:calc(10*var(--u))}.mitte{gap:5px}.kugeln{margin-top:4px}#frage{padding:4px 0}#erg{margin-top:8px}:root{--rand:20px}}
+</style></head><body>
+<canvas id="bg" aria-hidden="true"></canvas>
+
+<section class="schirm an" id="start"><div class="mitte">
+  <h1>Das große<br>Quiz</h1>
+  <p class="unter">mit Nicola aus Weimar</p>
+  <button class="knopf" id="los">Quiz starten</button>
+  <p class="klein">20 zufällige Fragen aus 170. Für mehr als 80 Prozent der Punkte gibt es die Krone.</p>
+  <label class="klein" for="ort">Königreich <select id="ort"><option value="Ostendorf">Köln-Ostendorf</option><option value="Ossendorf">Köln-Ossendorf</option></select></label>
+  <p class="klein">Trickfilm mit Computerstimmen. Alle Sprüche sind frei erfunden.</p>
+</div></section>
+
+<section class="schirm" id="quiz">
+  <div class="kopf"><span id="nr"></span><span class="kat" id="kat"></span><b id="punkte"></b></div>
+  <div class="kugeln" id="kugeln" aria-hidden="true"></div>
+  <h2 id="frage"></h2>
+  <div id="antworten"></div>
+  <div id="erg" aria-live="polite"><div><p id="erklaerung"></p><div class="wert" id="wert"></div></div><button class="knopf" id="weiter">Weiter</button></div>
+</section>
+
+<section class="schirm" id="stand"><div class="mitte">
+  <h2 id="st-titel"></h2>
+  <div class="zahl" id="st-zahl">0</div>
+  <p class="unter" id="st-von"></p>
+  <div class="latte"><svg viewBox="0 0 60 44" aria-hidden="true"><path d="M6 36 2 10l15 11L30 3l13 18 15-11-4 26z" fill="#f0c052" stroke="#7d4a10" stroke-width="2" stroke-linejoin="round"/><path d="M6 36h48v6H6z" fill="#fff6e0" stroke="#7d4a10" stroke-width="2"/><circle cx="30" cy="27" r="4" fill="#d3183a"/><circle cx="16" cy="29" r="3" fill="#1450d8"/><circle cx="44" cy="29" r="3" fill="#0c9a4a"/></svg><i id="st-latte"></i><u></u></div>
+  <p class="unter" id="st-text"></p>
+  <button class="knopf" id="st-weiter">Weiter</button>
+</div></section>
+
+<section class="schirm" id="ende"><div class="mitte"><div class="paar">
+  <img class="bild" id="e-bild" alt="">
+  <div class="text"><p class="unter" id="e-oben"></p><div class="schrift" id="e-name"></div><h2 id="e-titel"></h2><p class="unter" id="e-punkte"></p>
+  <div class="reihe"><button class="knopf" id="nochmal">Noch einmal spielen</button><button class="knopf leise" id="replay">Krönung ansehen</button></div></div>
+</div></div></section>
+
+<div id="buehne"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div id="spruch" aria-live="polite"></div><button class="knopf leise" id="weg">Überspringen</button></div>
+
+<div class="ecke"><button id="ton" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="laut" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="stumm" d="m17 9.500 5 5m0-5-5 5"/></svg></button><button id="voll" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+
+<script type="application/json" id="daten">/*DATEN*/</script>
+<!--MEDIEN-->
+<script>
+/*LOGIK*/
+</script>
+</body></html>
