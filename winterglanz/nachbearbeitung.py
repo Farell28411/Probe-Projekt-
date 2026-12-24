@@ -60,7 +60,7 @@ def bild(n):
 if __name__ == '__main__':
     from multiprocessing import Pool
     cv2.setNumThreads(1); teil = ['-ss', str(a_/FPS)]
-    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{BW}x{BH}', '-r', str(FPS), '-i', '-', *teil, '-i', f'{W0}/ton/ton.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', ZIEL], stdin=subprocess.PIPE)
+    p = subprocess.Popen(['ffmpeg', '-y', '-v', 'error', '-f', 'rawvideo', '-pix_fmt', 'bgr24', '-s', f'{BW}x{BH}', '-r', str(FPS), '-i', '-', *teil, '-i', f'{W0}/ton/ton.wav', '-map', '0:v', '-map', '1:a', '-c:v', 'libx264', '-preset', 'medium', '-crf', '23', '-pix_fmt', 'yuv420p', '-c:a', 'aac', '-b:a', '192k', '-shortest', '-movflags', '+faststart', ZIEL], stdin=subprocess.PIPE)
     with Pool(4) as pool:
         for f in pool.imap(bild, range(a_, b_), 4): p.stdin.write(f.tobytes())
     p.stdin.close(); sys.exit(p.wait())
