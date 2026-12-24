@@ -1,0 +1,44 @@
+/* Publikum: sitzende Figuren als Instanzen, werden je Bild nur im Sichtfeld der Kamera gesetzt */
+import * as THREE from 'three';
+import {V,M,merge,TAU,rng,clamp,lerp,ss,hash} from './lib.js';
+import {JURY} from './set.js';
+const std=o=>new THREE.MeshStandardMaterial(o);
+const SKIN=['#f0c6a8','#e8b796','#d9a27c','#f2cdb2','#b87b52','#8f5a3a','#e6b18d'],HAIRC=['#2a1a12','#c89a55','#120c0a','#7a4426','#8d8780','#a5562c','#e0c080','#4a3020'],CL=['#b3122a','#1f5b40','#e9e2d2','#20386e','#7a1f4d','#c08a2e','#3a3a46','#8f2438','#2f6a6a','#f0ece4'];
+const S=(r,a=14,b=10)=>new THREE.SphereGeometry(r,a,b),C=(r,l,a=4,b=9)=>new THREE.CapsuleGeometry(r,l,a,b);
+export function buildCrowd(scene){const R=rng(21);const P=[];
+  for(let i=0;i<7;i++){const r=10.78+i*1.02,y=.22+.40*i,n=Math.floor(2.28*2*r/.66);for(let j=0;j<=n;j++){const a=-2.28+4.56*j/n+((i%2)*.5+(R()-.5)*.25)*.66/r;if(Math.abs(a-Math.PI/2)<.36&&i<2)continue;if(Math.abs(a)<.045)continue;P.push({x:Math.sin(a)*r,y,z:Math.cos(a)*r,yaw:Math.atan2(-Math.sin(a),-Math.cos(a)),s:R(),row:i,a,h:R()*5|0,acc:R()<.24?1:(R()<.13?2:0),k:.94+R()*.12,skin:SKIN[R()*7|0],hc:HAIRC[R()*8|0],cl:CL[R()*10|0],fem:R()<.55})}}
+  const N=P.length;for(const p of P){p.cS=new THREE.Color(p.skin);p.cH=new THREE.Color(p.hc);p.cC=new THREE.Color(p.cl);p.h=p.fem?[1,2,3,2,1][p.h]:[0,0,4,0,4][p.h];const c=V(-p.x,0,-p.z).normalize()}
+  const mk=(g,m,k=1,sh=false)=>{const im=new THREE.InstancedMesh(g,m,N*k);im.instanceColor=new THREE.InstancedBufferAttribute(new Float32Array(N*k*3),3);im.frustumCulled=false;im.receiveShadow=false;scene.add(im);return im};
+  const vc=o=>std({...o,vertexColors:true});
+  const torso=merge([{g:new THREE.LatheGeometry([[.001,-.02],[.15,0],[.155,.1],[.14,.22],[.165,.36],[.175,.44],[.14,.51],[.07,.55],[.001,.56]].map(p=>new THREE.Vector2(...p)),14),m:M(0,.45,0,0,0,0,1,1,.68)}]);
+  const legs=merge([1,-1].flatMap(s=>[{g:C(.075,.36),m:M(s*.10,.50,.21,Math.PI/2)},{g:C(.055,.32),m:M(s*.10,.27,.45)},{g:S(1),m:M(s*.10,.05,.52,0,0,0,.05,.045,.12),c:0x222222}]));
+  const head=merge([{g:S(1,18,14),m:M(0,0,0,0,0,0,.092,.128,.104)},{g:S(1,14,8),m:M(0,-.05,.012,0,0,0,.070,.078,.086)},{g:S(1,8,6),m:M(0,-.018,.104,0,0,0,.013,.018,.018)},{g:C(.045,.10),m:M(0,-.13,-.01)},...[1,-1].map(s=>({g:S(1,8,6),m:M(s*.093,-.005,0,0,0,0,.012,.026,.018)}))]);
+  const eye=[];for(const s of[1,-1]){eye.push({g:S(1,10,8),m:M(s*.034,.014,.090,0,0,0,.0185,.0165,.011),c:0xffffff},{g:S(1,8,6),m:M(s*.034,.014,.0985,0,0,0,.0092,.0098,.005),c:0x160d08},{g:C(.0042,.026,2,6),m:M(s*.036,.043,.095,0,0,Math.PI/2+s*.12),c:0x2a1a12})}
+  const smile=(o)=>{const sh=new THREE.Shape();sh.moveTo(-.030,.006);sh.quadraticCurveTo(0,-.004,.030,.006);sh.quadraticCurveTo(0,o,-.030,.006);const g=new THREE.ShapeGeometry(sh,8);const p=g.attributes.position;for(let i=0;i<p.count;i++)p.setZ(i,.0985-p.getX(i)**2*5.5-(p.getY(i)<0?.002:0));return g};
+  const face1=merge([...eye,{g:smile(-.028),m:M(0,-.062,0),c:0x8f1d26}]);const face2=merge([...eye,{g:smile(-.050),m:M(0,-.058,0),c:0x5a0d14},{g:new THREE.BoxGeometry(.040,.007,.004),m:M(0,-.057,.095),c:0xffffff}]);
+  const hG=[merge([{g:S(1,16,12),m:M(0,.030,-.018,-.25,0,0,.099,.118,.108)}]),
+    merge([{g:S(1,16,12),m:M(0,.028,-.020,-.25,0,0,.101,.120,.110)},{g:S(1,14,10),m:M(0,-.10,-.062,0,0,0,.108,.17,.062)},...[1,-1].map(s=>({g:C(.03,.17),m:M(s*.088,-.07,-.018)}))]),
+    merge([{g:S(1,16,12),m:M(0,.028,-.020,-.25,0,0,.102,.120,.110)},{g:S(.052),m:M(0,.12,-.075)}]),
+    merge(Array.from({length:60},(_,i)=>{const y=1-1.62*(i+.5)/60,r=Math.sqrt(1-y*y),a=i*2.39996;const z=Math.cos(a)*r;return{g:S(1,7,5),m:M(Math.sin(a)*r*.118,.045+y*.125,z*.112-.028-(z>.3&&y<.5?.10:0),0,0,0,.040)}})),
+    merge([{g:S(1,16,12),m:M(0,.036,-.016,-.34,0,0,.098,.108,.106)}])];
+  const hat=merge([{g:new THREE.TorusGeometry(.098,.026,8,20),m:M(0,.070,-.012,Math.PI/2-.22),c:0xf6f6f2},{g:new THREE.ConeGeometry(.100,.19,16),m:M(0,.16,-.03,-.22),c:0xc8102e},{g:new THREE.ConeGeometry(.055,.17,12),m:M(.055,.235,-.055,-.2,0,-1.15),c:0xc8102e},{g:S(.034),m:M(.145,.215,-.06),c:0xf6f6f2}]);
+  const ant=merge([{g:new THREE.TorusGeometry(.104,.008,6,20,Math.PI),m:M(0,.03,-.01),c:0xc8102e},...[1,-1].flatMap(s=>[{g:C(.011,.15),m:M(s*.085,.19,-.01,0,0,-s*.42),c:0x7a4a24},{g:C(.009,.06),m:M(s*.135,.20,-.01,0,0,-s*1.15),c:0x7a4a24},{g:C(.009,.05),m:M(s*.075,.245,-.01,0,0,s*.45),c:0x7a4a24}])]);
+  const upA=C(.045,.20,4,8);upA.translate(0,-.12,0);const foA=C(.036,.18,4,8);foA.translate(0,-.11,0);const ha=merge([{g:S(1,10,8),m:M(0,-.055,0,0,0,0,.018,.055,.038)},{g:C(.010,.03),m:M(0,-.04,.036,-.7)}]);
+  const o={torso:mk(torso,std({roughness:.75})),legs:mk(legs,vc({roughness:.8})),head:mk(head,std({roughness:.55})),f1:mk(face1,vc({roughness:.35,side:THREE.DoubleSide})),f2:mk(face2,vc({roughness:.35,side:THREE.DoubleSide})),hat:mk(hat,vc({roughness:.85})),ant:mk(ant,vc({roughness:.7})),up:mk(upA,std({roughness:.75}),2),fo:mk(foA,std({roughness:.75}),2),ha:mk(ha,std({roughness:.55}),2)};const hr=hG.map(g=>mk(g,std({roughness:.6})));
+  /* Armhaltungen */
+  const arm=(s,h)=>{// Ziel h im Körperraum
+    const Sh=V(s*.185,.90,0),T=V(h[0]*s,h[1],h[2]);const l1=.25,l2=.24;const d=T.clone().sub(Sh);const L=clamp(d.length(),.12,.485);d.normalize();const a=(l1*l1+L*L-l2*l2)/(2*L),hh=Math.sqrt(Math.max(0,l1*l1-a*a));const p=V(s*.7,-.6,-.35);p.addScaledVector(d,-p.dot(d)).normalize();const E=Sh.clone().addScaledVector(d,a).addScaledVector(p,hh),W=Sh.clone().addScaledVector(d,L);const f=(A,B)=>new THREE.Matrix4().compose(A,new THREE.Quaternion().setFromUnitVectors(V(0,-1,0),B.clone().sub(A).normalize()),V(1,1,1));return[f(Sh,E),f(E,W),f(W,W.clone().add(W.clone().sub(E))) ]};
+  const table=[];const add=(f)=>{table.push([1,-1].map(s=>arm(s,f(s))));return table.length-1};
+  const CLAP=[];for(let i=0;i<8;i++){const g=.035+.17*(i/7);CLAP.push(add(()=>[g,.86+.02*i/7,.30]))}const REST=add(()=>[.10,.60,.30]);const CHEER=[0,1,2].map(i=>add(()=>[.26+.05*i,1.34-.03*i,.10]));const UP=[0,1,2,3].map(i=>add(s=>s>0?[.20+.03*i,1.38+.01*i,.06]:[.10,.60,.30]));const FACE=add(s=>s>0?[.03,1.02,.17]:[.10,.60,.30]);
+  const fr=new THREE.Frustum(),pm=new THREE.Matrix4(),sp=new THREE.Sphere(V(),1.0),b=new THREE.Matrix4(),h=new THREE.Matrix4(),m=new THREE.Matrix4(),q=new THREE.Quaternion(),e=new THREE.Euler(),one=V(1,1,1);const W=new THREE.Color(1,1,1),LEG=new THREE.Color(0x1c1c28);
+  /* st: {clap:0..1, beat, cheer:0..1, vol:0..1 (Freiwillige), look:[x,y,z]} */
+  const update=(cam,t,st)=>{pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);fr.setFromProjectionMatrix(pm);const c={torso:0,legs:0,head:0,f1:0,f2:0,hat:0,ant:0,up:0,fo:0,ha:0},hc=[0,0,0,0,0];const put=(im,n,mt,col)=>{mt.toArray(im.instanceMatrix.array,n*16);col.toArray(im.instanceColor.array,n*3)};
+    P.forEach((p,i)=>{sp.center.set(p.x,p.y+.8,p.z);if(!fr.intersectsSphere(sp))return;const cl=hash(i*3.1)<st.clap,ch=hash(i*5.7+1)<st.cheer;const B=st.beat+(st.sync?0:p.s*3);const bob=cl||ch?Math.abs(Math.sin(Math.PI*B)):0;const sw=.045*Math.sin(t*(.8+.3*p.s)+p.s*20)+(st.sync?.05*Math.sin(Math.PI*st.beat+p.a*3):0);
+      e.set(.03+.05*Math.sin(t*.7+p.s*31)*.5,p.yaw+.06*Math.sin(t*.5+p.s*17),sw,'YXZ');b.compose(V(p.x,p.y+.012*bob,p.z),q.setFromEuler(e),V(p.k,p.k,p.k));put(o.torso,c.torso++,b,p.cC);if(p.row<2||true)put(o.legs,c.legs++,b,LEG);
+      let hy=0,hx=.02*Math.sin(t*1.1+p.s*9);if(st.look){const a=Math.atan2(st.look[0]-p.x,st.look[2]-p.z);let d=(a-p.yaw)%TAU;if(d>Math.PI)d-=TAU;if(d<-Math.PI)d+=TAU;hy=clamp(d,-1.1,1.1)*.8}
+      let pose=REST;const v=st.vol||0;if(v>0){const g=hash(i*9.7);const turn=Math.sin(t*.9+p.s*40);hy=lerp(hy,.75*Math.sign(turn)*ss(.2,.7,Math.abs(turn)),v*(g<.55?1:0));if(g>.93&&t>st.t0+p.s*4)pose=UP[Math.floor(1.99+1.9*Math.sin(t*5+p.s*9))];else if(g>.87)pose=FACE;hx+=v*(g<.3?.06:0)}
+      if(cl){const u=.5-.5*Math.cos(TAU*B);pose=CLAP[Math.round(u*7)]}if(ch)pose=CHEER[Math.floor(1.5+1.4*Math.sin(t*7+p.s*20))];
+      e.set(hx-(p.row>3?0:.02),hy,.05*Math.sin(t*.9+p.s*12),'YXZ');h.compose(V(0,1.105+(p.fem?-.01:.0),.015),q.setFromEuler(e),one);h.premultiply(b);put(o.head,c.head++,h,p.cS);const big=ch||(cl&&p.s>.45);put(big?o.f2:o.f1,big?c.f2++:c.f1++,h,W);put(hr[p.h],hc[p.h]++,h,p.cH);if(p.acc==1)put(o.hat,c.hat++,h,W);if(p.acc==2)put(o.ant,c.ant++,h,W);
+      const A=table[pose];for(let k=0;k<2;k++){m.multiplyMatrices(b,A[k][0]);put(o.up,c.up++,m,p.cC);m.multiplyMatrices(b,A[k][1]);put(o.fo,c.fo++,m,p.fem&&p.s>.5?p.cS:p.cC);m.multiplyMatrices(b,A[k][2]);put(o.ha,c.ha++,m,p.cS)}});
+    for(const k in c){o[k].count=c[k];o[k].visible=c[k]>0;o[k].instanceMatrix.needsUpdate=true;o[k].instanceColor.needsUpdate=true}hc.forEach((n,i)=>{hr[i].count=n;hr[i].visible=n>0;hr[i].instanceMatrix.needsUpdate=true;hr[i].instanceColor.needsUpdate=true})};
+  const meshes=[...Object.values(o),...hr];return{update,meshes,N}}

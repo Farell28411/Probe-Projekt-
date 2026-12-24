@@ -1,0 +1,7 @@
+import * as THREE from 'three';import {makeHosts,makeJury,makeDancers,standing} from './cast.js';import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});r.shadowMap.enabled=true;r.toneMapping=THREE.ACESFilmicToneMapping;document.body.appendChild(r.domElement);
+const s=new THREE.Scene();s.background=new THREE.Color(0x2a3050);const pm=new THREE.PMREMGenerator(r);s.environment=pm.fromScene(new RoomEnvironment(),.04).texture;s.environmentIntensity=.35;
+const k=new THREE.SpotLight(0xfff0dd,170,30,.7,.6);k.position.set(2,4.5,6);k.castShadow=true;k.shadow.mapSize.set(2048,2048);k.shadow.bias=-.0006;k.shadow.normalBias=.01;s.add(k,k.target);const b=new THREE.SpotLight(0x88aaff,120,30,.7,.6);b.position.set(-4,4,-5);s.add(b,b.target);
+const f=new THREE.Mesh(new THREE.PlaneGeometry(40,40),new THREE.MeshStandardMaterial({color:0x553344,roughness:.6}));f.rotation.x=-Math.PI/2;f.receiveShadow=true;s.add(f);
+const H=makeHosts(),J=makeJury(),D=makeDancers();const all={...H,...J,m0:D[0],m1:D[1],m2:D[2],f0:D[6],f1:D[7],f2:D[8]};for(const n in all)s.add(all[n].root);
+window.shot=(w,h,list,cam,look,fov)=>{r.setSize(w,h,false);for(const n in all)all[n].root.visible=false;for(const [n,x,z,yaw,ex] of list){all[n].root.visible=true;all[n].pose(standing(x,z,yaw,ex))}const c=new THREE.PerspectiveCamera(fov,w/h,.05,60);c.position.set(...cam);c.lookAt(...look);r.render(s,c);return r.domElement.toDataURL('image/jpeg',.92)};window.ready=1;

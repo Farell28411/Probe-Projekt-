@@ -1,0 +1,15 @@
+[
+ {"id": "d1", "who": "daniel", "text": "Guten Abend, meine Damen und Herren! Und herzlich willkommen zu unserer großen Weihnachtsgala!"},
+ {"id": "v1", "who": "victoria", "text": "Frohe Weihnachten, ihr Lieben! Was für eine Eröffnung! Ich habe immer noch Gänsehaut."},
+ {"id": "d2", "who": "daniel", "text": "Ich auch! Aber bei mir liegt das am Kunstschnee."},
+ {"id": "v2", "who": "victoria", "text": "Und jetzt kommt unsere Jury! Er ist extravagant, herrlich schrullig, und der bunteste Paradiesvogel unter dem Weihnachtsbaum."},
+ {"id": "v2n", "who": "victoria", "text": ["Hier kommt [[xˈɔɐxə ɡɔnzˈaːləs]]!", "Hier kommt der wunderbare Chorche Gonsales!"], "ref": ["Hier kommt Jorge Gonzalez", "Hier kommt der wunderbare Jorge Gonzalez"], "show": "Hier kommt Jorge González!"},
+ {"id": "d3", "who": "daniel", "text": "Sie ist temperamentvoll, lebensfroh, und hat ein Herz, so groß wie dieses Studio."},
+ {"id": "d3n", "who": "daniel", "text": ["Applaus für Motzi Mabuse!", "Hier kommt Motsi Mabuse!", "Applaus für [[mˈɔtsi mabˈuːzə]]!"], "ref": ["Applaus für Motsi Mabuse", "Hier kommt Motsi Mabuse"], "show": "Applaus für Motsi Mabuse!"},
+ {"id": "v3", "who": "victoria", "text": "Und er ist streng, ehrlich, direkt, und ein Perfektionist, bis in die letzte Zehenspitze."},
+ {"id": "v3n", "who": "victoria", "text": ["Hier kommt Joachim Lambi!", "Hier ist Joachim Lambi!", "Hier kommt [[jˈoːaxɪm lˈambi]]!"], "ref": ["Hier kommt Joachim Llambi", "Hier ist Joachim Llambi"], "show": "Hier kommt Joachim Llambi!"},
+ {"id": "d4", "who": "daniel", "text": "Bei ihm müssen sogar die Schneeflocken im Takt fallen."},
+ {"id": "v4", "who": "victoria", "text": ["Unsere Jury sitzt! Und jetzt seid ihr dran, liebes Publikum.", "So, die Jury hat Platz genommen! Und jetzt seid ihr dran, liebes Publikum."]},
+ {"id": "d5", "who": "daniel", "text": ["Gibt es hier jemanden, der freiwillig ein Lets Dänz Quiz machen will?", "Gibt es hier jemanden, der freiwillig ein [[lɛts dˈɛns kvˈɪs]] machen will?"], "ref": ["Gibt es hier jemanden, der freiwillig ein Let's Dance Quiz machen will"], "show": "Gibt es hier jemanden, der freiwillig ein Let's-Dance-Quiz machen will?"},
+ {"id": "v5", "who": "victoria", "text": ["Na, wer von euch traut sich?", "Na los, wer von euch traut sich?"]}
+]
