@@ -6,7 +6,8 @@ const misch=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.r
 const lager={lies(k){try{return JSON.parse(localStorage.getItem(k))}catch{return null}},schreib(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 /* ---------- Medien: liegen als Base64 in der Seite, werden erst bei Bedarf entpackt ---------- */
 const bytes=id=>{const b=atob($(id).textContent.trim()),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
-const urls={},film=id=>urls[id]??=URL.createObjectURL(new Blob([bytes('v_'+id)],{type:D.typ}));
+const urls={},film=id=>urls[id]??=D.ordner?D.ordner+id+D.endung:URL.createObjectURL(new Blob([bytes('v_'+id)],{type:D.typ}));
+const standbild=id=>D.ordner?D.ordner+id+'.jpg':D.bilder[id];
 /* ---------- Ton ---------- */
 let ac=null,bus={},puffer={},schleife=null,aus=lager.lies('quizTonAus')===true;
 function tonAn(){if(ac)return ac.resume();const A=window.AudioContext||window.webkitAudioContext;if(!A)return;ac=new A();const m=ac.createGain();m.gain.value=aus?0:1;m.connect(ac.destination);bus.haupt=m;for(const [k,v] of [['musik',.55],['effekt',.75],['stimme',1]]){const g=ac.createGain();g.gain.value=v;g.connect(m);bus[k]=g}return ac.resume()}
@@ -19,17 +20,21 @@ $('ton').classList.toggle('aus',aus);$('ton').onclick=()=>{aus=!aus;lager.schrei
 document.addEventListener('visibilitychange',()=>{if(ac)document.hidden?ac.suspend():ac.resume()});
 const de=document.documentElement;if(!(de.requestFullscreen||de.webkitRequestFullscreen))$('voll').remove();else $('voll').onclick=()=>{const el=document.fullscreenElement||document.webkitFullscreenElement;const p=el?(document.exitFullscreen||document.webkitExitFullscreen).call(document):(de.requestFullscreen||de.webkitRequestFullscreen).call(de);p?.catch?.(()=>{})};
 /* ---------- Bühne: spielt Szenen nacheinander ---------- */
-const V=[...document.querySelectorAll('#buehne video')];let vn=0,abbruch=null;
+const V=[...document.querySelectorAll('#buehne video')];let vn=0,abbruch=null;for(const v of V)v.setAttribute('webkit-playsinline','');
 $('weg').onclick=()=>abbruch?.();
+/* Startet ein Video nicht, bleibt das Standbild stehen; Stimme und Untertitel laufen trotzdem. Nach zwei Pannen nur noch Standbilder. */
+let pannen=0;
 async function szene(liste){let weg=false;const halt=[];const stopp=new Promise(r=>abbruch=()=>{weg=true;r()});$('spruch').replaceChildren();
-  for(const e of liste){if(weg)break;const {id,ton,begleit}=typeof e==='string'?{id:e}:e;const c=D.clips[id],v=V[vn^=1],alt=V[vn^1];let stimme=null;
-    v.src=film(id);v.currentTime=0;const t=c.text?await Promise.race([hol('s_'+(ton||id)),stopp]):null;if(weg)break;
-    const laeuft=new Promise(r=>{v.onplaying=r;setTimeout(r,2500)});v.play().catch(()=>{});await Promise.race([laeuft,stopp]);if(weg)break;
-    $('buehne').classList.add('an');v.classList.add('vorn');alt.classList.remove('vorn');
+  for(const e of liste){if(weg)break;const {id,ton,begleit}=typeof e==='string'?{id:e}:e;const c=D.clips[id],v=V[vn^=1],alt=V[vn^1];let stimme=null,mitFilm=pannen<2;
+    v.onended=v.onerror=v.onplaying=null;v.poster=standbild(id);if(mitFilm){v.src=film(id);try{v.currentTime=0}catch{}}
+    const t=c.text?await Promise.race([hol('s_'+(ton||id)),stopp]):null;if(weg)break;
+    if(mitFilm){await Promise.race([stopp,new Promise(r=>{let klar=false;const gut=()=>{if(!klar){klar=true;pannen=0;r()}},kaputt=()=>{if(!klar&&!weg){klar=true;pannen++;mitFilm=false;v.removeAttribute('src');v.load();r()}};
+      v.onplaying=gut;v.onerror=kaputt;setTimeout(kaputt,4000);v.play()?.catch?.(kaputt)})]);v.onplaying=v.onerror=null;if(weg)break}
+    $('buehne').classList.add('an');v.classList.add('vorn');alt.classList.remove('vorn');alt.pause();
     if(begleit)for(const [n,o] of begleit){const p=spiel(n,'effekt',o);halt.push(p)}
-    if(c.text){ducken(true);const txt=(ton==='k2o')?D.k2o:c.text;const b=document.createElement('b');b.textContent=NAMEN[c.who];$('spruch').replaceChildren(b,txt);if(t)stimme=await spiel('s_'+(ton||id),'stimme',{start:Math.max(0,c.lead-v.currentTime)})}else{ducken(false);$('spruch').replaceChildren()}
-    const fertig=new Promise(r=>{v.onended=r;setTimeout(r,(c.n/25+1.2)*1000)});await Promise.race([fertig,stopp]);if(weg)stimme?.stop(.12)}
-  ducken(false);if(weg)for(const p of halt)p.then(q=>q?.stop(.4));abbruch=null;$('buehne').classList.remove('an');for(const v of V){v.pause();v.classList.remove('vorn')}}
+    if(c.text){ducken(true);const txt=(ton==='k2o')?D.k2o:c.text;const b=document.createElement('b');b.textContent=NAMEN[c.who];$('spruch').replaceChildren(b,txt);if(t)stimme=await spiel('s_'+(ton||id),'stimme',{start:Math.max(0,c.lead-(mitFilm?v.currentTime:0))})}else{ducken(false);$('spruch').replaceChildren()}
+    const fertig=new Promise(r=>{v.onended=r;setTimeout(r,(c.n/25+(mitFilm?1.2:0))*1000)});await Promise.race([fertig,stopp]);if(weg)stimme?.stop(.12)}
+  ducken(false);if(weg)for(const p of halt)p.then(q=>q?.stop(.4));abbruch=null;$('buehne').classList.remove('an');for(const v of V){v.onended=v.onerror=v.onplaying=null;v.pause();v.classList.remove('vorn')}}
 /* ---------- Anzeige ---------- */
 const zeig=id=>{for(const s of document.querySelectorAll('.schirm'))s.classList.toggle('an',s.id===id);$(id).scrollTop=0};
 const klick=id=>new Promise(r=>{const b=$(id);b.onclick=()=>{b.onclick=null;r()};if(matchMedia('(hover:hover)').matches)b.focus({preventScroll:true})});
@@ -66,9 +71,9 @@ addEventListener('keydown',e=>{const k='1234abcd'.indexOf(e.key.toLowerCase());i
 $('ort').value=lager.lies('quizOrt')||'Ostendorf';
 $('los').onclick=async()=>{$('los').disabled=true;tonAn();spiel('tipp');for(const v of V)v.load();const ort=$('ort').value;lager.schreib('quizOrt',ort);for(let n=0;;n++)await partie(ort,n===0)};
 /* ---------- Hintergrund: die Quiz-Tafel ---------- */
-{const cv=$('bg'),c=cv.getContext('2d'),TAU=Math.PI*2,h1=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};const ruhig=matchMedia('(prefers-reduced-motion:reduce)');let W=0,H=0,dp=1,fest=null;
+{const cv=$('bg'),fix=document.body.dataset.fest?.split('x').map(Number),c=cv.getContext('2d'),TAU=Math.PI*2,h1=n=>{const s=Math.sin(n*127.1+311.7)*43758.5453;return s-Math.floor(s)};const ruhig=matchMedia('(prefers-reduced-motion:reduce)');let W=0,H=0,dp=1,fest=null;
 const flocke=(x,y,r,rot)=>{c.save();c.translate(x,y);c.rotate(rot);c.beginPath();for(let i=0;i<6;i++){c.rotate(TAU/6);c.moveTo(0,0);c.lineTo(0,r);for(const f of[.45,.72]){c.moveTo(0,r*f);c.lineTo(r*.2,r*(f+.17));c.moveTo(0,r*f);c.lineTo(-r*.2,r*(f+.17))}}c.stroke();c.restore()};
-const groesse=()=>{dp=Math.min(1.5,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dp;cv.height=H*dp;fest=null};
+const groesse=()=>{dp=Math.min(1.5,devicePixelRatio||1);[W,H]=fix||[innerWidth,innerHeight];cv.width=W*dp;cv.height=H*dp;fest=null};
 const mal=t=>{c.setTransform(dp,0,0,dp,0,0);const g=c.createRadialGradient(W/2,H*.45,10,W/2,H*.5,Math.hypot(W,H)*.55);g.addColorStop(0,'#9c1432');g.addColorStop(.45,'#5a0c2c');g.addColorStop(1,'#140a2c');c.fillStyle=g;c.fillRect(0,0,W,H);const R=Math.hypot(W,H)*.62;
   c.save();c.translate(W/2,H*.46);c.rotate(t*.05);const q=c.createRadialGradient(0,0,0,0,0,R);q.addColorStop(0,'rgba(255,190,110,.17)');q.addColorStop(1,'rgba(255,190,110,0)');c.fillStyle=q;c.beginPath();for(let i=0;i<18;i++){const a=i/18*TAU;c.moveTo(0,0);c.lineTo(Math.cos(a-.09)*R,Math.sin(a-.09)*R);c.lineTo(Math.cos(a+.09)*R,Math.sin(a+.09)*R)}c.fill();c.restore();
   c.lineCap='round';const n=Math.round(18+W*H/52000);for(let i=0;i<Math.min(44,n);i++){const s=h1(i*3.3);c.strokeStyle=`rgba(235,242,255,${.10+.20*s})`;c.lineWidth=1+1.1*s;flocke(((h1(i)*1.1+.02*Math.sin(t*.7+i))%1.1-.05)*W,((h1(i+.5)+t*(.018+.022*s))%1.15-.08)*H,(8+15*s)*Math.min(1.3,.55+W/2400),t*(s-.5)*.6+i)}

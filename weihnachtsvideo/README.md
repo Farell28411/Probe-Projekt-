@@ -2,7 +2,8 @@
 
 - Teil 1: `winterglanz_klein.mp4` – 2:22 Minuten, Kamerafahrt bis zur Quizfrage
 - Teil 2: `winterglanz2_klein.mp4` – 1:10 Minuten, Nicola aus Weimar meldet sich; endet auf der Quiz-Tafel
-- Teil 3: `das_grosse_quiz.html` – das Quiz zum Antippen; eine einzige Datei, läuft ohne Internet im Browser
+- Teil 3: `das_grosse_quiz.html` – das Quiz zum Antippen; eine einzige Datei, läuft ohne Internet im Browser (Computer, Android).
+  Für iPhone und iPad: `das_grosse_quiz.epub`, dasselbe Spiel als interaktives Buch für die App „Bücher“
 
 Beide Filme 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassungen liegen wegen ihrer Größe nicht im Repository; sie
 lassen sich mit den Schritten unten neu erzeugen.
@@ -45,7 +46,7 @@ und der Text ist frei erfunden.
 
 - `src/quizfilm.js` – kurze Szenen für das Quiz · `src/regalia.js` – Krone, Mantel, Punktetafeln
 - `quiz/vorlage.html`, `quiz/logik.js` – Oberfläche und Spielablauf · `quiz/texte.py` – alle Sprüche
-- `quiz/klang.py` – Musik und Stimmen als MP3 · `quiz/clips.py` – Szenen als kleine Videos · `quiz/bauen.py` – setzt alles zu einer Datei zusammen
+- `quiz/klang.py` – Musik und Stimmen als MP3 · `quiz/clips.py` – Szenen als kleine Videos · `quiz/bauen.py` – setzt alles zu einer Datei zusammen · `quiz/buch.py` – Fassung als EPUB
 - `src/film.js` – Drehbuch, Kamera, Licht, Einblendungen · `src/dance.js` – Choreografie und Schritte
 - `src/film2.js` – Drehbuch für Teil 2 (nutzt `film.js`) · `src/screen.js` – Bildschirm und Quiz-Tafel
 - `src/figure.js`, `src/cast.js` – Figuren · `src/set.js` – Studio · `src/crowd.js` – Publikum
@@ -71,7 +72,7 @@ Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py sti
 
 Für das Quiz: `quiz/texte.py`, `tts.py <modellordner> stimmen3 0/1 script_quiz.json`, `timeline.py stimmen3 script_quiz.json timeline_quiz.json`,
 `src/quizfilm.js` bündeln und mit 1280 × 720 rendern, `window.CLIPS` als `clips.json` speichern, dann `quiz/clips.py`, `quiz/klang.py` und
-`quiz/bauen.py` (Aufrufe stehen jeweils oben in der Datei).
+`quiz/bauen.py` oder `quiz/buch.py` (Aufrufe stehen jeweils oben in der Datei).
 
 ## Fremdbestandteile
 

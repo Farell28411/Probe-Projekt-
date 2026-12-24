@@ -1,9 +1,9 @@
 """Setzt das Quiz zu einer einzigen HTML-Datei zusammen.
 Aufruf: bauen.py <clips.json> <videoordner> <endung mp4|webm> <klangordner> <bilderordner> <schriftordner> <ausgabe.html>"""
 import sys,json,base64,os,glob
-cj,vd,ext,kd,bd,fd,out=sys.argv[1:]; here=os.path.dirname(os.path.abspath(__file__)); b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); R=lambda p:open(here+'/'+p,encoding='utf-8').read()
+cj,vd,ext,kd,bd,fd,out=sys.argv[1:8]; here=os.path.dirname(os.path.abspath(__file__)); b64=lambda p:base64.b64encode(open(p,'rb').read()).decode(); R=lambda p:open(here+'/'+p,encoding='utf-8').read()
 F=json.loads(R('fragen.json')); K=json.load(open(kd+'/klang.json')); C=json.load(open(cj)); T=json.loads(R('../audio/script_quiz.json'))
-D=dict(kategorien=F['kategorien'],fragen=[{k:f[k] for k in('n','k','q','a','f','e')} for f in F['fragen']],clips={c['id']:dict(who=c['who'],n=c['n'],lead=c['lead'],text=c['text']) for c in C},typ={'mp4':'video/mp4','webm':'video/webm'}[ext],schleife=K['schleife'],k2o=next(t['show'] for t in T if t['id']=='k2o'),bildSieg='data:image/jpeg;base64,'+b64(bd+'/sieg.jpg'),bildTrost='data:image/jpeg;base64,'+b64(bd+'/trost.jpg'))
+D=dict(kategorien=F['kategorien'],fragen=[{k:f[k] for k in('n','k','q','a','f','e')} for f in F['fragen']],clips={c['id']:dict(who=c['who'],n=c['n'],lead=c['lead'],text=c['text']) for c in C},typ={'mp4':'video/mp4','webm':'video/webm'}[ext],schleife=K['schleife'],k2o=next(t['show'] for t in T if t['id']=='k2o'),bilder={c['id']:'data:image/jpeg;base64,'+b64(f"{bd}/szenen/{c['id']}.jpg") for c in C},bildSieg='data:image/jpeg;base64,'+b64(bd+'/sieg.jpg'),bildTrost='data:image/jpeg;base64,'+b64(bd+'/trost.jpg'))
 ff=lambda fam,w,f,rng:"@font-face{font-family:'%s';font-weight:%s;font-display:block;src:url(data:font/woff2;base64,%s) format('woff2');unicode-range:%s}"%(fam,w,b64(glob.glob(fd+'/'+f)[0]),rng)
 LA='U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122'; LE='U+0100-02BA,U+1E00-1E9F'
 css=ff('Great Vibes',400,'great-vibes/files/great-vibes-latin-400-normal.woff2',LA)+''.join(ff('Montserrat',w,f'montserrat/files/montserrat-{s}-{w}-normal.woff2',r) for w in(500,600,700) for s,r in(('latin',LA),('latin-ext',LE)))
