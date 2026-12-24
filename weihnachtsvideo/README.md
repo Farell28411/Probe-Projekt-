@@ -1,16 +1,15 @@
-# Winterglanz – Weihnachts-Tanzgala (Animationsfilm in zwei Teilen und ein Quiz)
+# Let’s Dance: Weihnachtsgala mit Quiz (inoffizieller Fan-Trickfilm)
 
-- Teil 1: `winterglanz_klein.mp4` – 2:22 Minuten, Kamerafahrt bis zur Quizfrage
-- Teil 2: `winterglanz2_klein.mp4` – 1:10 Minuten, Nicola aus Weimar meldet sich; endet auf der Quiz-Tafel
-- Teil 3: `das_grosse_quiz.html` – das Quiz zum Antippen; eine einzige Datei, läuft ohne Internet im Browser (Computer, Android).
-  Für iPhone und iPad: `das_grosse_quiz.epub`, dasselbe Spiel als interaktives Buch für die App „Bücher“
+**Alles in einem:** Film 1 → Knopf „Ich will mitmachen“ → Film 2 → ohne Schnitt weiter ins Quiz
 
-Beide Filme 1280 × 720, 25 Bilder/s, mit Ton. Die Full-HD-Fassungen liegen wegen ihrer Größe nicht im Repository; sie
-lassen sich mit den Schritten unten neu erzeugen.
+- `lets_dance_gala.epub` – für iPhone und iPad, öffnet sich in der App „Bücher“
+- `lets_dance_gala.html` – für Computer und Android; eine einzige Datei, läuft ohne Internet im Browser (Filme etwas kleiner)
 
-Eigenständiger 3D-Trickfilm: eigene Show, eigenes Bühnenbild, eigene Musik. Die auftretenden Personen sind
-stilisierte Trickfiguren; die Stimmen sind neutrale Computerstimmen, **keine** Nachahmung der echten Personen,
-und der Text ist frei erfunden.
+Die beiden Filme einzeln (1280 × 720, 25 Bilder/s, mit Ton): `lets_dance_film1.mp4` (2:22 Minuten) und `lets_dance_film2.mp4` (1:10 Minuten).
+
+Privates Fan-Projekt, nicht von RTL oder der Sendung „Let’s Dance“ und nicht mit ihnen abgestimmt: eigenes Bühnenbild,
+eigene Musik, kein Original-Logo. Die auftretenden Personen sind stilisierte Trickfiguren; die Stimmen sind neutrale
+Computerstimmen, **keine** Nachahmung der echten Personen, und der Text ist frei erfunden.
 
 ## Ablauf Teil 1
 
@@ -21,7 +20,7 @@ und der Text ist frei erfunden.
 | 0:48 – 1:12 | Begrüßung durch Daniel Hartwich und Victoria Swarovski, Ankündigung der Jury |
 | 1:12 – 1:58 | Einzug: Jorge González, Motsi Mabuse, Joachim Llambi |
 | 1:58 – 2:08 | Frage nach Freiwilligen für das Quiz |
-| 2:08 – 2:22 | Schwenk über das Publikum, Ende |
+| 2:08 – 2:22 | Schwenk über das Publikum, Ende. In der Gesamtfassung bremst der Schwenk weich ab, das Publikum bewegt sich weiter, bis „Ich will mitmachen“ gedrückt wird |
 
 ## Ablauf Teil 2
 
@@ -32,6 +31,7 @@ und der Text ist frei erfunden.
 | 0:25 – 0:43 | Nicola stellt sich vor |
 | 0:43 – 0:57 | Daniel: „Das darfst du jetzt unter Beweis stellen“, strenger Blick von Joachim Llambi |
 | 0:57 – 1:10 | Der große Bildschirm fährt herunter, Quiz-Tafel füllt das Bild |
+| Gesamtfassung ab 1:07 | Die Kamera fährt aus der Tafel zurück zu den Moderatoren, sie erklären die Regeln, dann geht es wieder in die Tafel hinein: Dort steht die erste Frage |
 
 ## Teil 3: Das Quiz
 
@@ -46,6 +46,7 @@ und der Text ist frei erfunden.
 
 - `src/quizfilm.js` – kurze Szenen für das Quiz · `src/regalia.js` – Krone, Mantel, Punktetafeln
 - `quiz/vorlage.html`, `quiz/logik.js` – Oberfläche und Spielablauf · `quiz/texte.py` – alle Sprüche
+- `quiz/filmton.py`, `quiz/filme.py` – Ton und Videos der Gesamtfassung
 - `quiz/klang.py` – Musik und Stimmen als MP3 · `quiz/clips.py` – Szenen als kleine Videos · `quiz/bauen.py` – setzt alles zu einer Datei zusammen · `quiz/buch.py` – Fassung als EPUB
 - `src/film.js` – Drehbuch, Kamera, Licht, Einblendungen · `src/dance.js` – Choreografie und Schritte
 - `src/film2.js` – Drehbuch für Teil 2 (nutzt `film.js`) · `src/screen.js` – Bildschirm und Quiz-Tafel
@@ -64,7 +65,7 @@ python audio/timeline.py stimmen                    # schreibt src/timeline.json
 python audio/music.py stimmen arbeit ton.wav
 esbuild src/film.js --bundle --loader:.woff2=dataurl --outfile=film.bundle.js
 node render.cjs film.bundle.js bilder 1920 1080 25 0 1
-ffmpeg -framerate 25 -i bilder/%05d.jpg -i ton.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k winterglanz.mp4
+ffmpeg -framerate 25 -i bilder/%05d.jpg -i ton.wav -c:v libx264 -crf 19 -pix_fmt yuv420p -c:a aac -b:a 192k film1.mp4
 ```
 
 Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py stimmen2 script2.json timeline2.json`,
@@ -73,6 +74,10 @@ Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py sti
 Für das Quiz: `quiz/texte.py`, `tts.py <modellordner> stimmen3 0/1 script_quiz.json`, `timeline.py stimmen3 script_quiz.json timeline_quiz.json`,
 `src/quizfilm.js` bündeln und mit 1280 × 720 rendern, `window.CLIPS` als `clips.json` speichern, dann `quiz/clips.py`, `quiz/klang.py` und
 `quiz/bauen.py` oder `quiz/buch.py` (Aufrufe stehen jeweils oben in der Datei).
+
+Für die Gesamtfassung gibt es zusätzliche Bilder: Mit `window.VERBUND=1` rendern `film.js` und `film2.js` die Nahtstellen ohne
+Auf- und Abblende, mit `window.KAMERA=1` entsteht die Warteschleife. `window.uebergang('raus'|'rein', sekunden)` aus `quizfilm.js`
+liefert die Kamerafahrten aus der Tafel heraus (3,6 s) und wieder hinein (2,4 s).
 
 ## Fremdbestandteile
 

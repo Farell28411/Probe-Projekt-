@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8">
-<title>Das große Quiz</title>
+<title>Let’s Dance: Weihnachtsgala mit Quiz</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#140a2c">
 <style>
@@ -14,7 +14,8 @@ html,body{height:100%;overflow:hidden;background:var(--nacht);color:var(--creme)
 .schirm.an{display:flex}
 .mitte{margin:auto;text-align:center;display:flex;flex-direction:column;align-items:center;gap:calc(1.25*var(--u));max-width:100%}
 h1,.schrift{font-family:"Great Vibes",cursive;font-weight:400;line-height:1.05;color:#ffe3a1;text-shadow:0 0 calc(2.4*var(--u)) #ff8a1a99,0 2px 0 #7a2b00}
-h1{font-size:calc(11.6*var(--u));line-height:.86;padding:.12em .1em .1em}
+h1{font-size:calc(13.5*var(--u));line-height:.86;padding:.16em .1em .12em}
+@media (min-aspect-ratio:1/1){.hoch{display:none}}
 h2{font-size:max(22px,calc(4*var(--u)));line-height:1.12;font-weight:700}
 .unter{font-weight:600;font-size:max(15px,calc(2.1*var(--u)))}
 button,select{font:inherit;color:inherit}
@@ -76,31 +77,46 @@ select{background:#2a0a26;border:2px solid #f0c86988;border-radius:10px;padding:
 #ende .paar{display:grid;gap:calc(2*var(--u));justify-items:center}
 #ende .text{display:flex;flex-direction:column;gap:calc(1.3*var(--u));align-items:center}
 /* Bühne */
-#buehne{position:fixed;inset:0;display:none;background:radial-gradient(#5a0c2c,#140a2c)}
-#buehne.an{display:block}
-#buehne video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
-#buehne video.vorn{opacity:1}
-@media (min-aspect-ratio:1/1){#buehne video{object-fit:cover}}
-#spruch{position:absolute;left:0;right:0;bottom:0;padding:calc(6*var(--u)) calc(4*var(--u)) max(calc(2.6*var(--u)),env(safe-area-inset-bottom));text-align:center;font-weight:600;font-size:max(17px,calc(2.5*var(--u)));line-height:1.28;background:linear-gradient(#0000,#14062099 34%,#140620e6);text-wrap:balance}
-#spruch b{display:block;color:var(--gold);font-size:.72em;margin-bottom:.15em}
-@media (max-aspect-ratio:1/1){#buehne video{height:auto;aspect-ratio:16/9;top:50%;bottom:auto;transform:translateY(-62%)}#spruch{bottom:auto;top:calc(50% + 24vw);background:none;padding-top:0}}
-#weg{position:absolute;right:max(calc(2*var(--u)),env(safe-area-inset-right));top:max(calc(2*var(--u)),env(safe-area-inset-top));background:#140620b8}
+#buehne,#kino{position:fixed;inset:0;display:none;background:radial-gradient(#5a0c2c,#140a2c)}
+#buehne.an,#kino.an{display:block}
+/* Am Ende einer Szene blendet die Bühne weich auf die Quizseite über */
+#buehne.geht,#kino.geht{display:block;opacity:0;pointer-events:none;transition:opacity .4s ease-out}
+#kino.geht{transition-duration:.7s}
+#buehne video,#kino video{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;opacity:0}
+#buehne video.vorn,#kino video.vorn{opacity:1}
+#kino #film2{transition:opacity .35s}
+@media (min-aspect-ratio:1/1){#buehne video,#kino video{object-fit:cover}}
+#mitmachen{position:absolute;left:50%;bottom:max(calc(8*var(--u)),env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;font-size:max(22px,calc(3.6*var(--u)));opacity:0;visibility:hidden}
+#kino.ruf #mitmachen{opacity:1;visibility:visible;transition:opacity .6s;animation:ruf 1.8s 1s ease-in-out infinite}
+#mitmachen:active{transform:translate(-50%,.16em)}
+@keyframes ruf{0%,100%{box-shadow:0 .22em 0 #7d4a10,0 .5em 1.4em #0008,0 0 0 0 #ffe3a1cc}60%{box-shadow:0 .22em 0 #7d4a10,0 .5em 1.4em #0008,0 0 0 .9em #ffe3a100}}
+#kino.ruf #kweg,#kino.ruf #kpause{display:none}
+#kpause{position:absolute;inset:0;margin:auto;width:max(84px,calc(12*var(--u)));height:max(84px,calc(12*var(--u)));border:0;border-radius:50%;cursor:pointer;display:none;place-items:center;background:linear-gradient(#ffeeb8,#f0c052 55%,#d1922a);box-shadow:0 .3em 1.4em #000a}
+#kino.pause #kpause{display:grid}#kpause svg{width:60%;fill:#3b0a14}
+@keyframes auf{from{opacity:0;transform:translateY(14px)}}
+#quiz.neu #frage,#quiz.neu .a{animation:auf .45s ease-out backwards}#quiz.neu .a{animation-delay:.12s}#quiz.neu .a:nth-child(2){animation-delay:.19s}#quiz.neu .a:nth-child(3){animation-delay:.26s}#quiz.neu .a:nth-child(4){animation-delay:.33s}
+@media (prefers-reduced-motion:reduce){#quiz.neu #frage,#quiz.neu .a,#kino.ruf #mitmachen{animation:none}}
+.spruch{position:absolute;left:0;right:0;bottom:0;padding:calc(6*var(--u)) calc(4*var(--u)) max(calc(2.6*var(--u)),env(safe-area-inset-bottom));text-align:center;font-weight:600;font-size:max(17px,calc(2.5*var(--u)));line-height:1.28;background:linear-gradient(#0000,#14062099 34%,#140620e6);text-wrap:balance}
+.spruch b{display:block;color:var(--gold);font-size:.72em;margin-bottom:.15em}
+@media (max-aspect-ratio:1/1){#buehne video,#kino video{height:auto;aspect-ratio:16/9;top:50%;bottom:auto;transform:translateY(-62%)}.spruch{bottom:auto;top:calc(50% + 24vw);background:none;padding-top:0}#mitmachen{bottom:auto;top:calc(50% + 26vw);font-size:max(20px,calc(2.9*var(--u)));padding:.8em 1.5em}#kpause{transform:translateY(-6.8vw)}}
+.spruch:empty{background:none}
+.knopf.weg{position:absolute;right:max(calc(2*var(--u)),env(safe-area-inset-right));top:max(calc(2*var(--u)),env(safe-area-inset-top));background:#140620b8}
 .ecke{position:fixed;z-index:5;left:max(6px,env(safe-area-inset-left));top:max(6px,env(safe-area-inset-top));display:flex;gap:6px}
 .ecke button{width:44px;height:44px;border-radius:50%;border:2px solid #f0c86999;background:#200a30d9;cursor:pointer;display:grid;place-items:center;padding:0}
 .ecke svg{width:22px;height:22px;fill:none;stroke:var(--creme);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 #ton.aus .laut{display:none}#ton:not(.aus) .stumm{display:none}
-@media (max-height:460px){h1{font-size:calc(10*var(--u))}.mitte{gap:5px}.kugeln{margin-top:4px}#frage{padding:4px 0}#erg{margin-top:8px}:root{--rand:20px}}
+@media (max-height:460px){h1{font-size:calc(12*var(--u))}#start .klein{line-height:1.25}.mitte{gap:5px}.kugeln{margin-top:4px}#frage{padding:4px 0}#erg{margin-top:8px}:root{--rand:20px}}
 </style></head><body>
 <canvas id="bg" aria-hidden="true"></canvas>
 
 <section class="schirm an" id="start"><div class="mitte">
-  <h1>Das große<br>Quiz</h1>
-  <p class="unter">mit Nicola aus Weimar</p>
-  <div class="reihe"><button class="knopf" id="los">Quiz starten</button><button class="knopf leise" id="tontest">Ton testen</button></div>
+  <h1>Let’s <br class="hoch">Dance</h1>
+  <p class="unter">Die große Weihnachtsgala mit Quiz</p>
+  <button class="knopf" id="los">Film starten</button>
+  <div class="reihe"><button class="knopf leise" id="tontest">Ton testen</button><button class="knopf leise" id="direkt">Direkt zum Quiz</button></div>
   <p class="klein" id="tontext" aria-live="polite">Kein Ton? Stummmodus am Gerät ausschalten und hier testen.</p>
-  <p class="klein">20 zufällige Fragen aus 170. Für mehr als 80 Prozent der Punkte gibt es die Krone.</p>
   <label class="klein" for="ort">Königreich <select id="ort"><option value="Ostendorf">Köln-Ostendorf</option><option value="Ossendorf">Köln-Ossendorf</option></select></label>
-  <p class="klein">Trickfilm mit Computerstimmen. Alle Sprüche sind frei erfunden.</p>
+  <p class="klein">Inoffizieller Fan-Trickfilm mit Computerstimmen. Alle Sprüche sind frei erfunden.</p>
 </div></section>
 
 <section class="schirm" id="quiz">
@@ -123,10 +139,14 @@ select{background:#2a0a26;border:2px solid #f0c86988;border-radius:10px;padding:
 <section class="schirm" id="ende"><div class="mitte"><div class="paar">
   <img class="bild" id="e-bild" alt="">
   <div class="text"><p class="unter" id="e-oben"></p><div class="schrift" id="e-name"></div><h2 id="e-titel"></h2><p class="unter" id="e-punkte"></p>
-  <div class="reihe"><button class="knopf" id="nochmal">Noch einmal spielen</button><button class="knopf leise" id="replay">Krönung ansehen</button></div></div>
+  <div class="reihe"><button class="knopf" id="nochmal">Noch einmal spielen</button><button class="knopf leise" id="replay">Krönung ansehen</button><button class="knopf leise" id="vonvorn">Zum Anfang</button></div></div>
 </div></div></section>
 
-<div id="buehne"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div id="spruch" aria-live="polite"></div><button class="knopf leise" id="weg">Überspringen</button></div>
+<div id="kino"><video id="film1" playsinline="playsinline" preload="auto"></video><video id="warten" muted="muted" loop="loop" playsinline="playsinline" preload="auto"></video><video id="film2" playsinline="playsinline" preload="auto"></video><div class="spruch" id="kspruch" aria-live="polite"></div>
+<button class="knopf leise weg" id="kweg">Überspringen</button><button id="kpause" aria-label="Weiter abspielen"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></button>
+<button class="knopf" id="mitmachen">Ich will mitmachen</button></div>
+
+<div id="buehne"><video muted playsinline preload="auto"></video><video muted playsinline preload="auto"></video><div class="spruch" id="spruch" aria-live="polite"></div><button class="knopf leise weg" id="weg">Überspringen</button></div>
 
 <div class="ecke"><button id="ton" aria-label="Ton an oder aus"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="laut" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="stumm" d="m17 9.500 5 5m0-5-5 5"/></svg></button><button id="voll" aria-label="Vollbild"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
 

@@ -1,4 +1,4 @@
-/* Studio „Winterglanz“: eigenes Bühnenbild – Lichterzelt, Adventskranz-Leuchter, Showtreppe mit Lichterbögen, Winterpanorama, Jury-Schlitten */
+/* Studio: eigenes Bühnenbild – Lichterzelt, Adventskranz-Leuchter, Showtreppe mit Lichterbögen, Winterpanorama, Jury-Schlitten */
 import * as THREE from 'three';
 import {V,M,merge,TAU,rng,clamp,lerp,ss,tex,hash} from './lib.js';
 const std=o=>new THREE.MeshStandardMaterial(o);const basic=(c,k=1)=>new THREE.MeshBasicMaterial({color:new THREE.Color(c).multiplyScalar(k)});
@@ -38,7 +38,7 @@ export function buildSet(scene){
   [[3.0,-14.5],[3.75,-14.15],[4.55,-13.8]].forEach(([r,z],k)=>{const y0=STEP.h*STEP.n-.2;const cv=new THREE.CatmullRomCurve3(Array.from({length:25},(_,i)=>{const a=Math.PI*(i/24);return V(-Math.cos(a)*r,y0+.6+Math.sin(a)*r*1.02,z)}));const pts=[V(-r,k?0:y0,z),...cv.points,V(r,k?0:y0,z)];const c2=new THREE.CatmullRomCurve3(pts);const t=new THREE.Mesh(new THREE.TubeGeometry(c2,90,.10,10),std({...GOLD,color:[0xe2b04a,0xc8102e,0xe2b04a][k],metalness:k==1?.3:1}));t.castShadow=true;scene.add(t);for(let i=0;i<46+k*8;i++){const p=c2.getPoint((i+.5)/(46+k*8));bulbs.push(M(p.x,p.y,p.z+.12,0,0,0,.055));bulbC.push(i%2?'#ffe2a0':'#fff4d6')}});
   // Stern + Schriftzug
   const sg=new THREE.ExtrudeGeometry(starShape(.85,.36),{depth:.14,bevelEnabled:true,bevelSize:.05,bevelThickness:.05,bevelSegments:2});const star=new THREE.Mesh(sg,std({color:0xffd36e,emissive:0xffb540,emissiveIntensity:1.5,metalness:.4,roughness:.3}));star.position.set(0,8.35,-13.75);scene.add(star);S.star=star;
-  const lt=tex(2048,512,(c,w,h)=>{c.clearRect(0,0,w,h);c.textAlign='center';c.font='330px "Great Vibes"';c.shadowColor='#ff9a2a';c.shadowBlur=46;c.fillStyle='#ffedc2';c.fillText('Winterglanz',w/2,350);c.shadowBlur=14;c.fillText('Winterglanz',w/2,350)});
+  const lt=tex(2048,512,(c,w,h)=>{c.clearRect(0,0,w,h);c.textAlign='center';c.font='330px "Great Vibes"';c.shadowColor='#ff9a2a';c.shadowBlur=46;c.fillStyle='#ffedc2';c.fillText('Let’s Dance',w/2,350);c.shadowBlur=14;c.fillText('Let’s Dance',w/2,350)});
   const sign=new THREE.Mesh(new THREE.PlaneGeometry(7.6,1.9),new THREE.MeshBasicMaterial({map:lt,transparent:true,depthWrite:false,color:new THREE.Color(1.7,1.5,1.25)}));sign.position.set(0,6.75,-13.35);scene.add(sign);S.sign=sign;
   /* --- Winterpanorama --- */
   const pano=tex(4096,1024,(c,w,h)=>{const g=c.createLinearGradient(0,0,0,h);g.addColorStop(0,'#050a26');g.addColorStop(.5,'#16296a');g.addColorStop(.78,'#5a58a8');g.addColorStop(1,'#c58fae');c.fillStyle=g;c.fillRect(0,0,w,h);const q=rng(3);

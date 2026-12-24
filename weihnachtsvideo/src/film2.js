@@ -1,4 +1,4 @@
-/* Winterglanz, Teil 2 – Nicola meldet sich freiwillig; endet auf der Quiz-Tafel. Nutzt Studio, Figuren und Bildausgabe aus film.js */
+/* Teil 2 – Nicola meldet sich freiwillig; endet auf der Quiz-Tafel. Nutzt Studio, Figuren und Bildausgabe aus film.js */
 import * as THREE from 'three';
 import * as F from './film.js';import LINES from './timeline2.json';
 import {V,TAU,ss,lerp,clamp,angLerp,wob,glitterU} from './lib.js';import {makeNicola} from './cast.js';import {buildScreen,quizCard,SCR} from './screen.js';import {lane,pathFn,walk,blink} from './dance.js';import {JURY} from './set.js';
@@ -80,9 +80,9 @@ function draw(t){const {S,L,cam,crowd,H,JU,D}=F;const c=F.pick(SHOTS,DUR,t);F.se
   nicolaFirst(t);const cs=crowdState(t);D.forEach((f,k)=>f.pose(lane(k,t,{clap:cs.clap>.1,beat:t*1.7+k*.13,look:t>60?[0,3,-9]:[N.P.x,1,N.P.z]})));J.forEach(j=>F.jury(JU[j.id],j,t+300,juryTweak(j.id,t)));
   const aud=t<C.host||t>=C.seat&&t<C.jury,jy=t>=C.jury&&t<C.trio||t>=C.llambi&&t<C.intro;L.key.intensity=290;L.key.position.set(2.5,9.4,12.5);L.key.target.position.set(0,0,1.5);L.key.angle=.74;if(aud){L.key.position.set(1.5,8.8,.5);L.key.target.position.set(SP[0]*.8,0,SP[1]*.8);L.key.intensity=230}if(t>=C.walk&&t<C.jury){L.key.position.set(.5,8.8,-4.5);L.key.target.position.set(-1,0,6);L.key.intensity=lerp(340,190,(t-C.walk)/5)}if(jy){L.key.position.set(0,8.5,3.5);L.key.target.position.set(9.8,0,0);L.key.intensity=250}
   L.rim.intensity=190;L.rim.target.position.set(0,0,2.5);L.mid.intensity=aud?52:26;L.wash.color.setHSL(.93,.9,.6);L.wash.intensity=30;L.wash.target.position.set(1,0,0);const party=ss(59,60,t);S.beams.forEach((m,k)=>{const sp=lerp(.35,.9,party);m.rotation.set(.45*sin(t*sp+k*1.3)-.2*cos(k),0,.5*cos(t*sp*.8+k*2.1));m.material.uniforms.c.value.setHSL([.10,.60,.95][k%3],.8,.62);m.material.uniforms.k.value=aud?.12:.22*(1-ss(62.5,64,t)*.8)});
-  crowd.update(cam,t,cs);F.present(c,t,false,1,ss(0,.7,t));const q=ss(C.fill,C.fill+.5,t);if(q>0){card.width=F.W0;card.height=F.H0;quizCard(card.getContext('2d'),F.W0,F.H0,t,1);F.ctx.save();F.ctx.globalAlpha=q;F.ctx.drawImage(card,0,0);F.ctx.restore()}F.lowerThirds(t,LT)}
-const card=document.createElement('canvas');
+  crowd.update(cam,t,cs);F.present(c,t,false,1,window.VERBUND?1:ss(0,.7,t));const q=ss(C.fill,C.fill+.5,t);if(q>0){card.width=F.W0;card.height=F.H0;const kc=card.getContext('2d');quizCard(kc,F.W0,F.H0,t,1);if(window.VERBUND&&t>66.15){card2.width=F.W0;card2.height=F.H0;quizCard(card2.getContext('2d'),F.W0,F.H0,t-20*TAU/18/.10,1);kc.globalAlpha=ss(66.2,66.9,t);kc.drawImage(card2,0,0);kc.globalAlpha=1}F.ctx.save();F.ctx.globalAlpha=q;F.ctx.drawImage(card,0,0);F.ctx.restore()}F.lowerThirds(t,LT)}
+const card=document.createElement('canvas'),card2=document.createElement('canvas');
 function nicolaFirst(t){const {H}=F;/* Nicola braucht Daniels Arm, Victoria braucht Nicolas Mund */host(H.daniel,'daniel',t);nicola(N,t);host(H.victoria,'victoria',t)}
 window.probe=t=>{nicolaFirst(t);return[['nicola',N],['daniel',F.H.daniel],['victoria',F.H.victoria]].map(([n,f])=>[n,...[f.head.position,f.wr[0],f.wr[1],f.an[0],f.an[1],f.hipj[0]].map(v=>[v.x,v.y,v.z])])};
-let R0=0;window.init=init2;window.draw=draw;window.DUR=DUR;window.shot=async(w,h,t,q=.92)=>{if(!R0){await init2(w,h);R0=1}draw(t);return F.out.toDataURL('image/jpeg',q)};
+let R0=0;window.init=init2;window.draw=draw;window.schild=F.schildTest(draw);window.DUR=DUR;window.shot=async(w,h,t,q=.92)=>{if(!R0){await init2(w,h);R0=1}draw(t);return F.out.toDataURL('image/jpeg',q)};
 window.grab=async(t,q)=>{draw(t);const b=await new Promise(z=>F.out.toBlob(z,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};

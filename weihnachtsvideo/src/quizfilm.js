@@ -1,7 +1,7 @@
 /* Szenen für das Quiz: je gesprochener Zeile ein kurzer Clip. window.CLIPS = [{id,start,n}], window.grab(t) wie im Film */
 import * as THREE from 'three';
 import * as F from './film.js';import LINES from './timeline_quiz.json';
-import {V,TAU,ss,lerp,clamp,wob,hash,glitterU} from './lib.js';import {makeNicola} from './cast.js';import {buildScreen,quizCard} from './screen.js';import {lane,blink} from './dance.js';import {JURY} from './set.js';import {makeCrown,makeCape,makePaddle} from './regalia.js';
+import {V,TAU,ss,lerp,clamp,wob,hash,glitterU} from './lib.js';import {makeNicola} from './cast.js';import {buildScreen,quizCard,SCR} from './screen.js';import {lane,blink} from './dance.js';import {JURY} from './set.js';import {makeCrown,makeCape,makePaddle} from './regalia.js';
 const {talk,speaking,mixA,locW,seg,J}=F;const sin=Math.sin,cos=Math.cos;const FPS=25,LEAD=.32,TAIL=.62;
 const JOKE='c1 c2 c3 c4 c5 c6 c7 c8 c9 g1 g3 g4 g5 i3'.split(' '),JOY='s1 s2 h1 k1 g2'.split(' '),SAD='b1 b2 b3 h3 v1 v2'.split(' '),TENSE='z1 f0 h0 i1'.split(' ');
 /* --- Ablauf: alle Clips hintereinander auf einer Zeitachse --- */
@@ -62,15 +62,30 @@ const camV=[seg([-.42,1.56,5.95],[-.34,1.54,5.70],[.36,1.45,3.4],[.36,1.45,3.4],
 const camJ={jorge:seg([6.35,1.62,-1.35],[6.6,1.60,-1.45],[9.9,1.40,-1.80],[9.9,1.42,-1.80],27,25),motsi:seg([6.4,1.55,-.35],[6.65,1.52,-.25],[9.9,1.33,0],[9.9,1.36,0],22.5,21),llambi:seg([6.4,1.60,1.45],[6.65,1.56,1.55],[9.9,1.34,1.80],[9.9,1.37,1.82],22.5,21)};
 function camera(c,u,i){if(c.id==='k2')return seg([.15,1.62,6.6],[-.05,1.66,5.35],[0,1.50,3.4],[0,1.66,3.4],30,27)(ss(0,1,u)*.6+u*.4);if(c.id==='k3')return seg([-.35,1.52,6.0],[-.22,1.52,5.6],[.10,1.48,3.4],[.08,1.50,3.4],26,25)(u);if(c.id==='kz'){const e=ss(0,1,u)*.5+u*.5;return{p:[lerp(-.6,.5,e),lerp(1.4,3.0,e),lerp(6.2,10.2,e)],l:[0,lerp(1.5,1.75,e),lerp(3.4,1.5,e)],f:lerp(33,42,e)}}
   if(c.who==='jury')return seg([4.75,1.62,.16],[5.0,1.60,0],[9.9,1.36,-.16],[9.9,1.38,-.16],34,33)(u);if(camJ[c.who])return camJ[c.who](u);const L=c.who==='daniel'?camD:camV;return L[i%3](u)}
+/* --- Übergänge ohne Schnitt: 'raus' = von der Quiz-Tafel zurück zu den Moderatoren (endet genau auf dem ersten Bild von i1),
+   'rein' = nach i3 wieder in die Tafel hinein, Titel und Kugeln verschwinden; danach steht dort die erste Frage --- */
+export const RAUS=3.6,REIN=2.4,HALT=.3;const FIT={p:[0,SCR.y,SCR.z+.07+SCR.h/2/Math.tan(17.5*Math.PI/180)],l:[0,SCR.y,SCR.z],f:35};
+const richt=c=>{const d=[0,1,2].map(i=>c.l[i]-c.p[i]),n=Math.hypot(...d);return{yaw:Math.atan2(d[0],-d[2]),pit:Math.asin(d[1]/n)}};
+const flug=(A,B,M,u)=>{const C=new THREE.CatmullRomCurve3([A.p,...M,B.p].map(p=>V(...p)),false,'centripetal');const e=u*u*u*(u*(6*u-15)+10),p=C.getPoint(e),a=richt(A),b=richt(B),y=lerp(a.yaw,b.yaw,e),q=lerp(a.pit,b.pit,e);return{p:[p.x,p.y,p.z],l:[p.x+sin(y)*cos(q)*8,p.y+sin(q)*8,p.z-cos(y)*cos(q)*8],f:lerp(A.f,B.f,e)}};
+/* Uhr der Tafel beim Herausfahren: beginnt mit derselben Strahlenstellung wie Film 2 bei 67,0 s und läuft in die Uhr von i1 ein */
+const TAFEL0=67.0-20*TAU/18/.10;const tafelUhr=x=>{const u=x/RAUS;return lerp(TAFEL0+x,x-RAUS,ss(0,1,u))};
+let UE=null;
 async function init(w,h){await F.init(w,h);N=makeNicola();F.scene.add(N.root);scr=buildScreen(F.scene);crown=makeCrown();cape=makeCape();F.scene.add(crown,cape.G);pads={};for(const j of J){pads[j.id]={r:makePaddle('10',true),w:makePaddle('0',false)};F.scene.add(pads[j.id].r,pads[j.id].w)}F.D.forEach(f=>f.root.visible=true)}
-function draw(t){const c=clipAt(t),i=CLIPS.filter(q=>q.who===c.who).indexOf(c),u=clamp((t-c.start)/c.d);const {S,L,cam,crowd,H,JU,D}=F;const jy=c.who==='jury'||!!camJ[c.who];const k=camera(c,u,i);F.setCam(k,t);glitterU.t.value=t;S.update(t,0);S.snow.uniforms.h.value=F.H0;S.snow.uniforms.k.value=.7;
-  const burst=c.id==='k2'?landT(c)+.1:c.id==='kz'?c.start-1.2:c.id==='k3'?c.start-3.5:1e9;S.confetti(t-burst);scr.G.visible=!jy;if(!jy)scr.update(t,1,1);
+function draw(t){const c=UE?UE.c:clipAt(t),i=CLIPS.filter(q=>q.who===c.who).indexOf(c),u=clamp((t-c.start)/c.d);const {S,L,cam,crowd,H,JU,D}=F;const jy=c.who==='jury'||!!camJ[c.who];const k=UE?UE.k:camera(c,u,i);F.setCam(k,t);glitterU.t.value=t;S.update(t,0);S.snow.uniforms.h.value=F.H0;S.snow.uniforms.k.value=.7;
+  const burst=c.id==='k2'?landT(c)+.1:c.id==='kz'?c.start-1.2:c.id==='k3'?c.start-3.5:1e9;S.confetti(t-burst);scr.G.visible=!jy;if(!jy)scr.update(UE?UE.uhr:t,1,UE?UE.karte:1);
   nicola(N,t,c);host(H.daniel,'daniel',t,c);if(c.mood==='king'){nicola(N,t,c)}host(H.victoria,'victoria',t,c);
   const cs={clap:0,cheer:0,beat:t*3.4,sync:false,vol:0,look:jy?[9.9,1,0]:[0,1,3.4],t0:-9};if(c.mood==='right'){cs.clap=.75;cs.cheer=.12}if(c.mood==='joy'||c.id==='k4'){cs.clap=.8;cs.cheer=.2}if(c.mood==='crown'){const q=ss(landT(c)-.1,landT(c)+.4,t);cs.clap=.9*q;cs.cheer=.5*q}if(c.mood==='king'||c.mood==='party'){cs.clap=.9;cs.cheer=.55}
   D.forEach((f,q)=>f.pose(lane(q,t,{clap:cs.clap>.1,beat:t*1.7+q*.13,look:jy?[9.9,1,0]:[0,1,3.4]})));for(const id in pads)pads[id].r.visible=pads[id].w.visible=false;J.forEach(j=>F.jury(JU[j.id],j,t+300,tweak(j.id,t,c)));
   L.key.intensity=jy?250:290;L.key.angle=.74;if(jy){L.key.position.set(0,8.5,3.5);L.key.target.position.set(9.8,0,0)}else{L.key.position.set(2.5,9.4,12.5);L.key.target.position.set(0,0,1.5)}L.rim.intensity=190;L.rim.target.position.set(0,0,2.5);L.mid.intensity=26;L.wash.color.setHSL(.93,.9,.6);L.wash.intensity=30;L.wash.target.position.set(1,0,0);const party=c.mood==='party'||c.mood==='crown'?1:.2;S.beams.forEach((m,q)=>{const sp=lerp(.35,.9,party);m.rotation.set(.45*sin(t*sp+q*1.3)-.2*cos(q),0,.5*cos(t*sp*.8+q*2.1));m.material.uniforms.c.value.setHSL([.10,.60,.95][q%3],.8,.62);m.material.uniforms.k.value=.16});
-  crowd.update(cam,t,cs);F.present(k,t,false,1,1)}
-let R0=0;window.CLIPS=CLIPS.map(c=>({id:c.id,who:c.who,start:c.start,n:c.n,lead:c.l?LEAD:0,text:c.l?c.l.text:''}));window.DUR=DUR;window.init=init;window.shot=async(w,h,t,q=.92)=>{if(!R0){await init(w,h);R0=1}draw(t);return F.out.toDataURL('image/jpeg',q)};
+  crowd.update(cam,t,cs);F.present(k,t,false,1,1);if(UE&&UE.voll>0){tafel.width=F.W0;tafel.height=F.H0;quizCard(tafel.getContext('2d'),F.W0,F.H0,UE.uhr,UE.karte);F.ctx.save();F.ctx.globalAlpha=UE.voll;F.ctx.drawImage(tafel,0,0);F.ctx.restore()}}
+const tafel=document.createElement('canvas');
+/* x = Sekunden seit Beginn des Übergangs */
+function uebergang(art,x){const nur=['i1','i2','i3'].map(id=>CLIPS.find(c=>c.id===id));F.setLines(nur.map(c=>c.l));const [a,,b]=nur;
+  if(art==='raus'){UE={c:a,uhr:tafelUhr(x),karte:1,voll:1-ss(0,HALT,x),k:flug(FIT,camera(a,0,0),[[.05,3.55,2.2],[.25,2.75,4.7]],clamp((x-HALT*.6)/(RAUS-HALT*.6)))};draw(x-RAUS)}
+  else{const E=camera(b,1,1),t=b.start+b.d+x;UE={c:b,uhr:t,karte:lerp(1,.01,clamp((x-.75)/1.35)),voll:ss(REIN-.45,REIN-.15,x),k:flug(E,FIT,[[.12,2.5,5.0],[.05,3.45,2.4]],clamp(x/(REIN-.2)))};draw(t)}
+  UE=null;F.setLines(CLIPS.filter(c=>c.l).map(c=>c.l))}
+window.uebergang=async(art,x,q=.94)=>{uebergang(art,x);return F.out.toDataURL('image/jpeg',q).split(',')[1]};
+let R0=0;window.CLIPS=CLIPS.map(c=>({id:c.id,who:c.who,start:c.start,n:c.n,lead:c.l?LEAD:0,text:c.l?c.l.text:''}));window.DUR=DUR;window.init=init;window.schild=F.schildTest(draw);window.shot=async(w,h,t,q=.92)=>{if(!R0){await init(w,h);R0=1}draw(t);return F.out.toDataURL('image/jpeg',q)};
 window.clipShot=async(w,h,id,f,q)=>{const c=CLIPS.find(c=>c.id===id);return window.shot(w,h,c.start+c.d*f,q)};
 window.grab=async(t,q)=>{draw(t);const b=await new Promise(z=>F.out.toBlob(z,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
 /* Prüfung: kleinster Abstand der Moderatorenhände (Handfläche und Fingerspitzen) zu Nicolas Kopf und Oberkörper */

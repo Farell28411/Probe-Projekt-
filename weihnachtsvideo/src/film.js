@@ -1,4 +1,4 @@
-/* Winterglanz – Drehbuch, Kamera, Licht, Bildausgabe. window.frame(t) zeichnet das Bild zum Zeitpunkt t (Sekunden). */
+/* Teil 1 – Drehbuch, Kamera, Licht, Bildausgabe. window.frame(t) zeichnet das Bild zum Zeitpunkt t (Sekunden). */
 import * as THREE from 'three';
 import {RoomEnvironment} from 'three/examples/jsm/environments/RoomEnvironment.js';
 import f1 from '@fontsource/great-vibes/files/great-vibes-latin-400-normal.woff2';import f2 from '@fontsource/montserrat/files/montserrat-latin-600-normal.woff2';
@@ -62,7 +62,7 @@ const SHOTS=[[0,t=>spline(FLY,t)],
  [89.55,t=>stair(t,1)],[94.3,t=>desk(t,1)],[98.25,seg([-.65,1.55,5.8],[-.5,1.53,5.55],[.40,1.46,3.4],[.42,1.46,3.4],28)],[103.65,seg([.3,1.5,6.5],[.1,1.5,6.7],[0,1.45,3.3],[0,1.5,3],32)],
  [105.35,t=>stair(t,2)],[110.45,seg([.3,1.5,6.0],[.2,1.5,5.8],[-.05,1.44,3.4],[-.05,1.44,3.4],30)],[113.4,t=>desk(t,2)],[116.75,seg([5.0,1.62,.35],[5.4,1.58,.05],[9.9,1.27,0],[9.9,1.28,0],37,36)],
  [117.95,seg([-.3,1.55,6.6],[-.1,1.52,6.1],[0,1.40,3.4],[.05,1.42,3.4],31)],[123.0,seg([.55,1.58,5.95],[.35,1.55,5.6],[-.30,1.48,3.4],[-.26,1.48,3.4],30)],[126.65,seg([-.2,1.5,6],[-.2,1.5,6],[.2,1.45,3.4],[.2,1.45,3.4],30)],
- [PAN0+.65,t=>{const u=clamp((t-PAN0-.65)/(DUR-PAN0-.65));const e=lerp(u,ss(0,1,u),.35);const a=lerp(-2.02,2.02,e);const r=5.4;return{p:[Math.sin(a)*r,1.85+.10*Math.sin(t*.7),Math.cos(a)*r],l:[Math.sin(a+.13)*12.2,1.66,Math.cos(a+.13)*12.2],f:35}}]];
+ [PAN0+.65,t=>{t=bremse(t);const u=clamp((t-PAN0-.65)/(DUR-PAN0-.65));const e=lerp(u,ss(0,1,u),.35);const a=lerp(-2.02,2.02,e);const r=5.4;return{p:[Math.sin(a)*r,1.85+.10*Math.sin(t*.7),Math.cos(a)*r],l:[Math.sin(a+.13)*12.2,1.66,Math.cos(a+.13)*12.2],f:35}}]];
 function stair(t,k){const j=J[k];const q=PA.at(Math.max(0,(t-j.go)*j.v));const y=rampY(q.x,q.z);const u=clamp((t-j.t0)/(j.cut-j.t0>6?5.2:j.cut-j.t0));const sd=k===1?1:-1;const w=1-ss(0,.5,u);return{p:[sd*lerp(2.6,1.5,u),lerp(1.3,1.45,u),lerp(-4.6,-2.4,u)],l:[0,lerp(y+1.02,y+2.1,w*.9),q.z],f:lerp(40,46,w)}}
 function desk(t,k){const j=J[k];const u=clamp((t-j.cut)/4);return{p:mixA([[4.3,4.7,4.7][k],[2.75,1.7,1.7][k],[-1.2,2.2,2.7][k]],[[5.4,5.6,5.6][k],[1.9,1.72,1.72][k],[-.5,1.6,2.4][k]],u),l:mixA([9.7,1.2,[-3.2,-2.0,-1.0][k]],[9.9,1.36,[-1.7,-.35,1.1][k]],ss(0,1,u)),f:lerp(36,[24,26,26][k],u)}}
 /* --- Aufbau --- */
@@ -86,10 +86,12 @@ function crowdState(t){const beat=(t-DANCE)*2;const c={clap:0,cheer:0,beat,sync:
 /* --- Bauchbinden & Titel --- */
 const LT=[[49.2,53.3,'Daniel Hartwich  &  Victoria Swarovski','MODERATION'],[74.6,78.2,'Jorge González','JURY  ·  DER PARADIESVOGEL'],[90.9,94.1,'Motsi Mabuse','JURY  ·  DAS TEMPERAMENTBÜNDEL'],[107.0,110.2,'Joachim Llambi','JURY  ·  DER PERFEKTIONIST']];
 function overlay(t){const k=H0/720;ctx.save();ctx.scale(k,k);const w=W0/k;
-  const a=ss(.7,1.7,t)*(1-ss(4.3,5.2,t));if(a>0){ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#fff3d2';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=22;ctx.font='122px "Great Vibes"';ctx.fillText('Winterglanz',w/2,588);ctx.font='600 21px Montserrat';ctx.shadowBlur=10;const s='DIE GROSSE WEIHNACHTSGALA DES TANZES'.split('').join('\u200a');ctx.letterSpacing='5px';ctx.fillText(s,w/2,634);ctx.letterSpacing='0px'}ctx.restore();lowerThirds(t,LT)}
+  const a=ss(.7,1.7,t)*(1-ss(4.3,5.2,t));if(a>0){ctx.globalAlpha=a;ctx.textAlign='center';ctx.fillStyle='#fff3d2';ctx.shadowColor='rgba(0,0,0,.75)';ctx.shadowBlur=22;ctx.font='122px "Great Vibes"';ctx.fillText('Let’s Dance',w/2,588);ctx.font='600 21px Montserrat';ctx.shadowBlur=10;const s='DIE GROSSE WEIHNACHTSGALA DES TANZES'.split('').join('\u200a');ctx.letterSpacing='5px';ctx.fillText(s,w/2,634);ctx.letterSpacing='0px'}ctx.restore();lowerThirds(t,LT)}
 export function lowerThirds(t,LT){const k=H0/720;ctx.save();ctx.scale(k,k);
   for(const [t0,t1,n,r] of LT){const u=ss(t0,t0+.55,t)*(1-ss(t1-.4,t1,t));if(u<=0)continue;ctx.shadowBlur=0;ctx.globalAlpha=u;ctx.textAlign='left';ctx.font='46px "Great Vibes"';const tw=Math.max(ctx.measureText(n).width,(ctx.font='600 14px Montserrat',ctx.letterSpacing='2px',ctx.measureText(r).width))+74;ctx.letterSpacing='0px';const x=64-28*(1-u),y=586;const g=ctx.createLinearGradient(x,0,x+tw+40,0);g.addColorStop(0,'rgba(110,8,28,.94)');g.addColorStop(.8,'rgba(60,8,40,.88)');g.addColorStop(1,'rgba(40,8,48,0)');ctx.save();ctx.beginPath();ctx.rect(x,y-8,(tw+40)*u,98);ctx.clip();ctx.fillStyle=g;ctx.fillRect(x,y,tw+40,90);ctx.fillStyle='#e9bd62';ctx.fillRect(x,y,5,90);ctx.fillRect(x,y+88,(tw+40)*.9,2);ctx.fillStyle='#fff6df';ctx.font='46px "Great Vibes"';ctx.fillText(n,x+28,y+44);ctx.font='600 14px Montserrat';ctx.letterSpacing='2px';ctx.fillStyle='#f0cd84';ctx.fillText(r,x+30,y+76);ctx.restore();ctx.letterSpacing='0px'}ctx.restore()}
 export function setCam(c,t){const hh=.004;cam.position.set(c.p[0]+hh*wob(t*.9,1),c.p[1]+hh*wob(t*.8,2),c.p[2]);cam.fov=c.f;cam.up.set(0,1,0);cam.lookAt(...c.l);cam.updateProjectionMatrix();cam.updateMatrixWorld(true)}
+/* window.VERBUND = zusammenhängende Fassung mit Knopf, ohne Auf- und Abblende an den Nahtstellen: Der Schlussschwenk bremst weich ab und steht ab DUR+1,3 s still. window.KAMERA hält die Kamera fest (Warteschleife). */
+const bremse=t=>{const L=2.6,Z=DUR-1.3;if(window.KAMERA)return DUR;if(!window.VERBUND||t<=Z)return t;const s=clamp(t-Z,0,L);return Z+s-s*s/(2*L)};
 export const pick=(SHOTS,DUR,t)=>{let i=0;while(i<SHOTS.length-1&&SHOTS[i+1][0]<=t+1e-6)i++;const [s0,fn]=SHOTS[i],s1=i<SHOTS.length-1?SHOTS[i+1][0]:DUR;const c=fn.seg?fn(clamp((t-s0)/(s1-s0))):fn(t);return c};
 function draw(t){const c=pick(SHOTS,DUR,t);setCam(c,t);
   glitterU.t.value=t;const b=(t-DANCE)*2;S.update(t,b);S.wreath.visible=!c.top;S.confetti(t-b2t(56));S.snowObj.visible=true;S.snow.uniforms.h.value=H0;S.snow.uniforms.k.value=c.f<33?.75:1;
@@ -99,12 +101,14 @@ function draw(t){const c=pick(SHOTS,DUR,t);setCam(c,t);
   const show=dance||(t>72.6&&t<82.7)||(t>89.5&&t<98.2)||(t>105.3&&t<110.4);const pre=1-ss(15.4,16.05,t);const bk=Math.exp(-2.2*(((b%2)+2)%2)*.5);L.key.intensity=lerp(330,190,dance?pre:0);L.key.target.position.set(c.top?0:(t>=113.4&&t<117.9?6:0),0,dance?.4:(show?-6:1.5));L.key.position.set(2.5,9.4,dance?11:(show?6:12.5));L.key.angle=.74;if(!dance&&!show){L.key.intensity=290}if(t>=78.5&&t<82.7||t>=94.3&&t<98.2||t>=113.4&&t<117.9){L.key.position.set(0,8.5,3.5);L.key.target.position.set(9.8,0,-1);L.key.intensity=250}L.rim.intensity=dance?210:190;L.rim.target.position.set(0,0,dance?1:2.5);L.mid.intensity=pan?62:(t<16?46:26);
   const hue=dance&&t>16?[.94,.62,.12,.56][Math.floor(b/8)%4<0?0:Math.floor(b/8)%4]:.93;L.wash.color.setHSL(hue,.9,.6);L.wash.intensity=dance&&t>16?70+60*bk:30;L.wash.target.position.set(1,0,0);
   S.beams.forEach((m,k)=>{const sp=dance?1.1:.35;m.rotation.set(.45*Math.sin(t*sp+k*1.3)-.2*Math.cos(k),0,.5*Math.cos(t*sp*.8+k*2.1));m.material.uniforms.c.value.setHSL(dance?[.95,.12,.58,.09,.62][(k+Math.floor(Math.max(0,b)/8))%5]:[.10,.60][k%2],.8,.62);m.material.uniforms.k.value=(dance?.40+.35*bk*(t>16?1:0):.22)*(c.top?.0:1)*(pan?.35:1)});
-  crowd.update(cam,t,cs);present(c,t,pan,pan?1.12:1.0,ss(0,.7,t)*(1-ss(DUR-1.1,DUR-.15,t)));overlay(t)}
+  crowd.update(cam,t,cs);present(c,t,pan,pan?1.12:1.0,ss(0,.7,t)*(window.VERBUND?1:1-ss(DUR-1.1,DUR-.15,t)));overlay(t)}
 /* Spiegelung, Hauptbild, Nachbearbeitung */
 export function present(c,t,pan,ex,fade){
   // Spiegelung im Parkett
   const cp=cam.position;vcam.position.set(cp.x,-cp.y,cp.z);vcam.up.set(0,-1,0);vcam.fov=cam.fov;vcam.lookAt(c.l[0],-c.l[1],c.l[2]);vcam.updateProjectionMatrix();vcam.updateMatrixWorld(true);S.reflU.uVP.value.multiplyMatrices(vcam.projectionMatrix,vcam.matrixWorldInverse);
   const vis=[...crowd.meshes,...S.floor,S.snowObj,...S.beams];const sv=vis.map(m=>m.visible);vis.forEach(m=>m.visible=false);R.setRenderTarget(S.refl);R.clear();if(!pan)R.render(scene,vcam);vis.forEach((m,k)=>m.visible=sv[k]);const au=R.shadowMap.autoUpdate;R.shadowMap.autoUpdate=pan;R.setRenderTarget(rt);R.clear();R.render(scene,cam);R.shadowMap.autoUpdate=true;
   post(ex,fade,t);ctx.globalAlpha=1;ctx.drawImage(R.domElement,0,0)}
-window.init=init;window.draw=draw;window.DUR=DUR;window.shot=async(w,h,t,q=.92)=>{if(!R)await init(w,h);draw(t);return out.toDataURL('image/jpeg',q)};
+/* Prüfung: Auf welchen Bildern ist die Leuchtschrift zu sehen? */
+export const schildTest=dr=>{const n=[];return t=>{const g=v=>{S.sign.visible=v;dr(t);return ctx.getImageData(0,0,W0,H0).data};const a=g(true).slice(),b=g(false);S.sign.visible=true;let m=0,z=0;for(let i=0;i<a.length;i+=4){const d=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1]);if(d>5)z++;if(d>m)m=d}return[m,z]}};
+window.init=init;window.draw=draw;window.schild=schildTest(draw);window.DUR=DUR;window.shot=async(w,h,t,q=.92)=>{if(!R)await init(w,h);draw(t);return out.toDataURL('image/jpeg',q)};
 window.grab=async(t,q)=>{draw(t);const b=await new Promise(z=>out.toBlob(z,'image/jpeg',q));const a=new Uint8Array(await b.arrayBuffer());let s='';for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
