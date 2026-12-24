@@ -28,6 +28,7 @@ und die deutschen Piper-Stimmen *kerstin-low* und *thorsten-low* (beide CC0).
     python besetzung.py arbeit/fig && python ausduennen.py arbeit/fig arbeit/figk
     python bilder.py arbeit/tex
     python regie.py arbeit arbeit/final 0-2021 896 3
+    VOLL=1 python regie.py arbeit arbeit/final 1452-1566 896 3   # Jurypult ohne Zwischenbild-Interpolation
     python nachbearbeitung.py arbeit arbeit/final winterglanz.mp4
 
 Texte stehen oben in `ton.py`, Namen und Aussehen in `besetzung.py`. Der Endrender braucht auf 4 CPU-Kernen knapp zwei Stunden.

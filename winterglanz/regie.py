@@ -274,5 +274,5 @@ for n in BILDER:
             if einstellung(m/FPS) == e: bild_(m/FPS, letzte != e); letzte = e
         neu = letzte != e
     bild_(t, neu); letzte = e; t2 = time.time()
-    if '-' in SEL and e in (2, 6, 7, 8) and n % 2 and einstellung((n-1)/FPS) == e == einstellung((n+1)/FPS): continue
+    if '-' in SEL and not os.environ.get('VOLL') and e in (2, 6, 7, 8) and n % 2 and einstellung((n-1)/FPS) == e == einstellung((n+1)/FPS): continue
     C.seed = n; C.samples = SAM+(1 if e == 0 else 0); S.render.filepath = ziel[:-4]+f'.tmp{os.getpid()}.png'; bpy.ops.render.render(write_still=True); os.replace(S.render.filepath, ziel); json.dump(dict(cam=[list(q) for q in KAM.matrix_world.inverted()] if False else dict(p=list(KAM.location), q=list(KAM.rotation_quaternion), f=kd.lens), str=[dict(p=list(o.location), q=list(o.rotation_quaternion), c=i % 4) for i, (o, _) in enumerate(STR)]), open(ziel[:-4]+'.json', 'w')); print(f'BILD {n} pose {t2-t1:.2f}s render {time.time()-t2:.2f}s', flush=True)
