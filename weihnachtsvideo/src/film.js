@@ -64,7 +64,7 @@ const SHOTS=[[0,t=>spline(FLY,t)],
  [117.95,seg([-.3,1.55,6.6],[-.1,1.52,6.1],[0,1.40,3.4],[.05,1.42,3.4],31)],[123.0,seg([.55,1.58,5.95],[.35,1.55,5.6],[-.30,1.48,3.4],[-.26,1.48,3.4],30)],[126.65,seg([-.2,1.5,6],[-.2,1.5,6],[.2,1.45,3.4],[.2,1.45,3.4],30)],
  [PAN0+.65,t=>{const u=clamp((t-PAN0-.65)/(DUR-PAN0-.65));const e=lerp(u,ss(0,1,u),.35);const a=lerp(-2.02,2.02,e);const r=5.4;return{p:[Math.sin(a)*r,1.85+.10*Math.sin(t*.7),Math.cos(a)*r],l:[Math.sin(a+.13)*12.2,1.66,Math.cos(a+.13)*12.2],f:35}}]];
 function stair(t,k){const j=J[k];const q=PA.at(Math.max(0,(t-j.go)*j.v));const y=rampY(q.x,q.z);const u=clamp((t-j.t0)/(j.cut-j.t0>6?5.2:j.cut-j.t0));const sd=k===1?1:-1;const w=1-ss(0,.5,u);return{p:[sd*lerp(2.6,1.5,u),lerp(1.3,1.45,u),lerp(-4.6,-2.4,u)],l:[0,lerp(y+1.02,y+2.1,w*.9),q.z],f:lerp(40,46,w)}}
-function desk(t,k){const j=J[k];const u=clamp((t-j.cut)/4);return{p:mixA([4.7,1.7,[1.6,2.2,2.7][k]],[5.6,1.72,[.6,1.6,2.4][k]],u),l:mixA([9.7,1.2,[-2.9,-2.0,-1.0][k]],[9.9,1.36,[-1.7,-.35,1.1][k]],ss(0,1,u)),f:lerp(36,[24,26,26][k],u)}}
+function desk(t,k){const j=J[k];const u=clamp((t-j.cut)/4);return{p:mixA([[4.3,4.7,4.7][k],[2.75,1.7,1.7][k],[-1.2,2.2,2.7][k]],[[5.4,5.6,5.6][k],[1.9,1.72,1.72][k],[-.5,1.6,2.4][k]],u),l:mixA([9.7,1.2,[-3.2,-2.0,-1.0][k]],[9.9,1.36,[-1.7,-.35,1.1][k]],ss(0,1,u)),f:lerp(36,[24,26,26][k],u)}}
 /* --- Aufbau --- */
 let R,scene,cam,vcam,S,crowd,H,JU,D,L,rt,post,ctx,out,W0,H0;
 async function init(w,h){W0=w;H0=h;for(const [n,u] of[['Great Vibes',f1],['Montserrat',f2]]){const f=new FontFace(n,`url(${u})`);await f.load();document.fonts.add(f)}
