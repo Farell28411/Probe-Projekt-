@@ -58,4 +58,4 @@ Für Teil 2: `tts.py <modellordner> stimmen2 0/1 script2.json`, `timeline.py sti
 
 ## Fremdbestandteile
 
-Stimmen: Piper „Thorsten“ und „Kerstin“ (CC0), „Eva“ (Datensatz M-AILABS, © Munich Artificial Intelligence Laboratories GmbH) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)
+Stimmen: Piper „Thorsten“ und „Kerstin“ (CC0), „Eva“ (Datensatz M-AILABS, freie Nutzung auch kommerziell; © 2017–2019 the original creators @ M-AILABS, © 2020 I. Celeste Aurora Solak) · Klänge: FluidR3 GM (MIT) · 3D: three.js (MIT) · Schriften: Great Vibes, Montserrat (OFL)
